@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-0", "Node-1"],
+  "confidence": 0.98,
+  "reasoning": "Node-0 (WA-Seattle) and Node-1 (CA-PaloAlto) both report simultaneous, critical LOS alarms — a hallmark signature of a bidirectional fiber cut between them per Rule [1]. Their timestamps are nearly identical (within 13 ms), supporting co-occurrence. All other alarms (AIS, R-LOF, OPR-ABNORMAL, etc.) are downstream or cascading effects: AIS appears at Nodes 7, 8, 11 (all downstream of the Node-0→Node-1 segment), and R-LOF appears later (≥0.9s after LOS), confirming it is a tertiary symptom per Rules [2] and [3]. Transient LOS at Nodes 2 and 3 are likely unrelated (later timestamps, isolated, no mutual adjacency). No upstream transmitter failure is indicated because both ends report LOS — implying signal loss on the shared fiber span, not unilateral equipment failure."
+}
+```

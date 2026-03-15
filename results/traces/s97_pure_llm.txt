@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-11"],
+  "confidence": 0.95,
+  "reasoning": "Node-11 reports a critical POWER-FAIL alarm at the exact same timestamp (11:37:00.000) as multiple downstream nodes (Node-8, Node-10, Node-12, Node-13, and transiently Node-9) report LOS or AIS — all within ~1ms. This synchronous, cascading signal loss across geographically dispersed nodes strongly indicates a common upstream failure point. Node-11 (NY-Ithaca) is a likely hub or optical line amplifier site; its power failure would extinguish downstream optical signals. Other alarms (LASER-BIAS-HIGH, BER-TH-CROSS) are secondary/late-arriving warnings not time-synchronized with the core event and thus not root causes."
+}
+```

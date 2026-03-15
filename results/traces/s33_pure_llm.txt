@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-12", "Node-13"],
+  "confidence": 0.95,
+  "reasoning": "Multiple geographically dispersed nodes (Node-4, Node-9, Node-12, Node-13) simultaneously report LOS — a hallmark of physical layer disruption. Critically, Node-12 and Node-13 both show LOS at nearly identical timestamps (t=10:33:00.037–0.040), along with correlated OPR-ABNORMAL and LASER-BIAS-HIGH/BER-TH-CROSS on Node-13 — consistent with sudden signal loss followed by recovery attempts or reflections. Node-12 also shows TEMP-HIGH, possibly due to laser driver instability after loss of downstream load, but not primary cause. AIS alarms on Node-2, Node-5, and Node-0 for lightpath LP-7 indicate upstream failure propagating downstream — pointing to a break between the origin of LP-7 and its first affected node. Since Node-12 and Node-13 are adjacent in typical US optical backbone topology (NJ ↔ DC corridor) and exhibit synchronized, symmetric LOS, this strongly indicates a bidirectional fiber cut on the link between them."
+}
+```

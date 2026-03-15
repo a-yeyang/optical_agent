@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-4", "Node-6"],
+  "confidence": 0.95,
+  "reasoning": "Simultaneous LOS alarms at Node-4 (CO-Boulder) and Node-6 (NE-Lincoln) at identical timestamps (within 37ms), both accompanied by OPR-ABNORMAL, strongly indicate a bidirectional fiber cut between them. AIS alarms downstream (Node-5, Node-10, Node-13) on lightpaths LP-37/LP-39 confirm upstream signal loss propagation, consistent with a physical layer break. Transient LOS at Node-11 and isolated warnings (BER, TEMP, LASER-BIAS) at Node-3 are secondary effects or unrelated noise — no LOS or AIS originates there, and timing doesn't align. No node shows standalone failure indicators (e.g., power loss, control plane crash, or sustained LOS without upstream AIS)."
+}
+```

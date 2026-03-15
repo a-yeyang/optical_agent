@@ -1,0 +1,22 @@
+Looking at the alarm logs, I need to identify the root cause using the reference knowledge.
+
+Key observations:
+- Critical LOS alarms appear at Node-10 (MI-AnnArbor) and Node-13 (DC-CollegePark) at nearly identical timestamps (11:07:00.008 and 11:07:00.020)
+- According to Reference [2], if TWO adjacent nodes both report LOS alarms pointing at each other, it strongly indicates a fiber cut on the link between them
+- Node-10 and Node-13 are both reporting LOS, which suggests they are adjacent nodes with a bidirectional fiber link between them
+- There are multiple AIS alarms downstream from these nodes (Node-5, Node-9, Node-4, etc.), which is consistent with AIS being propagated downstream from an upstream fault
+- The R-LOF alarms appear later (at 11:07:00.862 and later) and are described in Reference [1] as tertiary alarms that should NOT be treated as root causes
+- The TEMP-HIGH and LASER-BIAS-HIGH warnings are not critical and don't explain the widespread LOS/AIS pattern
+
+The timing pattern shows LOS alarms first (at ~008-020ms), then AIS alarms (starting at ~130ms), then R-LOF alarms (starting at ~862ms), which matches the expected propagation sequence: LOS → AIS → R-LOF.
+
+Since Node-10 and Node-13 both have simultaneous LOS alarms, and according to the diagnosis rule in Reference [2], this strongly indicates a fiber cut on the link between them.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-10", "Node-13"],
+  "confidence": 0.95,
+  "reasoning": "Node-10 and Node-13 both report simultaneous LOS alarms, which according to Reference [2] strongly indicates a fiber cut on the link between them. All other alarms (AIS, R-LOF) are downstream cascading effects consistent with this root cause."
+}
+```

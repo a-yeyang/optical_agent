@@ -1,0 +1,20 @@
+Based on all the diagnostic information gathered, I can now determine the root cause:
+
+1. Node-8 and Node-11 both have mutual LOS alarms pointing at each other, and the link status check confirmed MUTUAL LOS DETECTED between them. This is the classic signature of a fiber cut on the link between these two nodes.
+
+2. For Node-5 and Node-6, both have LOS alarms but their common neighbor Node-4 shows no alarms at all. Since Node-4 has no alarms (including no POWER-FAIL), and the link status checks show Node-4 doesn't have LOS, this suggests the LOS alarms on Node-5 and Node-6 are likely due to the same fiber cut affecting multiple paths, or possibly separate issues. However, the mutual LOS between Node-8 and Node-11 is the clearest and most definitive evidence.
+
+3. The OPR-ABNORMAL alarms co-occurring with LOS on Nodes 5, 6, 8, and 11 support the fiber cut diagnosis, as per reference [1] which states that OPR-ABNORMAL and LOS together confirm a severe signal interruption rather than gradual degradation.
+
+4. No POWER-FAIL alarms were found on any node, ruling out node failure as the primary cause.
+
+The strongest evidence is the mutual LOS between Node-8 and Node-11, which according to reference [2] "strongly indicates a fiber cut on the link between them."
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [8, 11],
+  "confidence": 0.95,
+  "reasoning": "Node-8 and Node-11 both report mutual LOS alarms pointing at each other, and the link status check confirmed MUTUAL LOS DETECTED. This is the definitive signature of a fiber cut according to diagnostic rule [2]. No POWER-FAIL alarms were found, ruling out node failure. The co-occurring OPR-ABNORMAL alarms support a severe signal interruption rather than gradual degradation."
+}
+```

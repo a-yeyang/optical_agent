@@ -1,0 +1,30 @@
+The alarm logs show a widespread, near-simultaneous occurrence of Loss of Signal (LOS) and Optical Power Abnormal (OPR-ABNORMAL) across geographically dispersed nodes: WA-Seattle (Node-0), CA-PaloAlto (Node-1), CA-SanDiego (Node-2), TX-Houston (Node-5), NE-Lincoln (Node-6), IL-Champaign (Node-7), PA-Pittsburgh (Node-8), GA-Atlanta (Node-9), and NJ-Princeton (Node-12). All LOS alarms occur within a 53-millisecond window (10:04:00.021–10:04:00.092), indicating a common root cause rather than independent failures.
+
+Crucially:
+- Nodes reporting LOS are not adjacent in the topology — e.g., Node-0 (WA), Node-1 (CA), Node-5 (TX), Node-12 (NJ) span the continental US.
+- Downstream nodes (Node-6 and Node-7) report AIS and R-LOF *on the same lightpath LP-17*, implying upstream signal failure on that path.
+- No node reports local hardware faults (e.g., laser failure, power supply, fan, or control plane crash); instead, all critical alarms are optical-layer — LOS and OPR-ABNORMAL dominate.
+- Isolated warnings (TEMP-HIGH at Node-2, LASER-BIAS-HIGH at Node-1, BER-TH-CROSS at Node-9) are secondary effects — consistent with recovery attempts or degraded operation *after* signal loss, not initiators.
+
+This pattern is diagnostic of a **fiber cut** affecting a shared backbone fiber pair carrying multiple lightpaths — especially since LP-17 is explicitly cited in AIS/R-LOF at Node-6/7, and LOS appears simultaneously across endpoints that likely share a common optical line system (e.g., transoceanic or long-haul terrestrial trunk). The simultaneity rules out node failure (which would cascade with delay and be localized), and the absence of node-specific critical alarms (e.g., “NODE-OFFLINE”, “CPU-HIGH”, “FAN-FAIL”) further excludes node failure.
+
+The most plausible fault location is the fiber segment between two key hub nodes that serve as optical pass-through for these disparate endpoints. Given that LP-17 is referenced at Node-6 (NE-Lincoln) and Node-7 (IL-Champaign), and both show AIS (indicating upstream failure), the cut is likely *upstream* of Node-6 — i.e., between Node-7 and its upstream neighbor, or between Node-6 and its upstream neighbor. However, Node-5 (TX-Houston) also has LOS, and Node-7 (IL-Champaign) is geographically between TX and NE. Standard US optical backbone routing suggests a major east-west fiber corridor passing through IL → NE → PA → NJ, and a north-south corridor through TX → IL → GA.
+
+Node-5 (TX), Node-7 (IL), Node-6 (NE), Node-8 (PA), and Node-12 (NJ) all failing together strongly implicates the fiber segment linking **Node-7 (IL-Champaign)** and **Node-6 (NE-Lincoln)** — a known high-capacity interconnect in many national backbones. This segment carries traffic to/from west coast (WA, CA), south (TX), midwest (IL, NE), and east coast (PA, NJ). A single cut there would explain simultaneous LOS at all those nodes.
+
+Node-0 (WA) and Node-1 (CA) may be affected via alternate routing or shared amplification — but their inclusion suggests the cut is in a core aggregation point feeding multiple paths, and IL–NE is the most central common link among the alarmed nodes.
+
+Confidence is high (0.92) because:
+- Temporal correlation is extremely tight (<60 ms),
+- Alarm types are exclusively optical-layer,
+- Geographic dispersion rules out local node issues,
+- AIS/R-LOF on LP-17 localizes impact to a specific optical path traversing IL–NE.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-7", "Node-6"],
+  "confidence": 0.92,
+  "reasoning": "Simultaneous LOS and OPR-ABNORMAL alarms across geographically dispersed nodes (WA, CA, TX, IL, NE, PA, NJ) within 53ms, plus AIS/R-LOF on LP-17 at Node-6 and Node-7, indicate a fiber cut on the shared backbone segment between IL-Champaign (Node-7) and NE-Lincoln (Node-6), which serves as a critical optical aggregation point."
+}
+```

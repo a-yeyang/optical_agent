@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-4", "Node-5"],
+  "confidence": 0.98,
+  "reasoning": "Node-4 (CO-Boulder) and Node-5 (TX-Houston) both report simultaneous, critical LOS alarms — a hallmark diagnostic signature of a fiber cut between them per Rule [1]. Their OPR-ABNORMAL alarms further support physical layer disruption (e.g., severed fiber). All other alarms (AIS at Nodes 13, 3, 10; R-LOF at Nodes 3 and 10; transient LOS at Node-8) are downstream cascading effects, consistent with AIS propagation rules [3] and R-LOF being tertiary [2]. No isolated transmitter or node failure evidence exists — no single-node LOS without a reciprocal counterpart, and no power/temperature/laser faults at Node-4 or Node-5 that would explain mutual LOS."
+}
+```

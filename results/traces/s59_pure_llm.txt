@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-10", "Node-11"],
+  "confidence": 0.92,
+  "reasoning": "Multiple geographically dispersed nodes (CA, UT, NY, DC) simultaneously report LOS and OPR-ABNORMAL, indicating a common upstream failure point rather than isolated node failures. Node-10 (MI-AnnArbor) shows precursor warnings — LASER-BIAS-HIGH and TEMP-HIGH — suggesting it was operating near limits just before the outage, likely due to reflected power or impedance mismatch caused by a fiber break downstream. Node-11 (NY-Ithaca), adjacent to Node-10 in typical east-west optical topology, is the first downstream node showing LOS; its simultaneous LOS with upstream nodes (Node-1, Node-3, Node-13) implies bidirectional signal loss consistent with a cut between Node-10 and Node-11 — a critical span whose failure would isolate eastern nodes (NY, DC) from western ones (CA, UT) and trigger cascading LOS across the chain."
+}
+```

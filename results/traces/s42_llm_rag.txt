@@ -1,0 +1,158 @@
+We are given a set of alarm logs and reference knowledge about optical network alarms.
+
+Goal: Determine root cause — either **fiber_cut** or **node_failure**, with precise fault location and confidence.
+
+Let’s analyze step-by-step using the diagnosis rules from Reference Knowledge.
+
+---
+
+### Step 1: Identify all LOS alarms and their nodes
+
+From logs:
+
+- Node-1 (CA-PaloAlto): LOS  
+- Node-3 (UT-SaltLakeCity): LOS  
+- Node-13 (DC-CollegePark): LOS  
+- Node-7 (IL-Champaign): LOS  
+- Node-11 (NY-Ithaca): LOS  
+
+That’s **5 nodes** reporting LOS.
+
+Also note:
+- Node-1 also reports OPR-ABNORMAL  
+- Node-3 also reports OPR-ABNORMAL  
+- Node-7 also reports OPR-ABNORMAL  
+- Node-11 also reports OPR-ABNORMAL  
+- Node-13 also reports OPR-ABNORMAL  
+
+So **all 5 LOS-reporting nodes also report OPR-ABNORMAL**, per [2]: this confirms *severe signal interruption*, not gradual degradation.
+
+Now, per [1]:  
+> If TWO adjacent nodes both report LOS alarms pointing at each other, it strongly indicates a fiber cut on the link between them.
+
+So we need to infer adjacency — i.e., which nodes are directly connected? The logs don’t explicitly state topology, but we can infer likely adjacency from:
+- Geographic proximity (e.g., CA-PaloAlto ↔ UT-SaltLakeCity is plausible; UT ↔ CO-Boulder; CO ↔ IL-Champaign; IL ↔ MI-AnnArbor; MI ↔ NY-Ithaca; NY ↔ DC-CollegePark; etc.)
+- Supporting alarms like AIS and R-LOF that refer to specific lightpaths (LP-11, LP-20), suggesting directional dependencies.
+
+Let’s extract AIS and R-LOF clues:
+
+- Node-0 (WA-Seattle): AIS → “Alarm Indication Signal from upstream, lightpath LP-20”  
+- Node-4 (CO-Boulder): AIS → “Alarm Indication Signal from upstream, lightpath LP-11”  
+- Node-0 and Node-4 both report AIS — meaning they’re *receiving* an AIS, i.e., downstream of a failure. AIS is sent *downstream* when upstream fails — so the failure is *upstream* of Node-0 and Node-4.
+
+Also:
+- Node-0 reports R-LOF on LP-20  
+- Node-4 reports R-LOF on LP-11  
+→ Suggests those lightpaths are broken upstream.
+
+But more telling:  
+- Node-13 (DC-CollegePark) has LOS + OPR-ABNORMAL  
+- Node-11 (NY-Ithaca) has LOS + OPR-ABNORMAL  
+- Node-7 (IL-Champaign) has LOS + OPR-ABNORMAL  
+- Node-3 (UT-SaltLakeCity) has LOS + OPR-ABNORMAL  
+- Node-1 (CA-PaloAlto) has LOS + OPR-ABNORMAL  
+
+That’s a chain: CA → UT → CO → IL → MI → NY → DC? But Node-4 (CO-Boulder) does **not** report LOS — only AIS and R-LOF. That’s critical.
+
+Node-4 reports:
+- AIS (from upstream, LP-11)  
+- R-LOF (on LP-11)  
+→ So Node-4 is *not* the source — it’s seeing loss *from upstream*. So upstream of Node-4 must be failing.
+
+Who is upstream of Node-4? Likely Node-3 (UT-SaltLakeCity) or Node-1? But Node-3 *does* report LOS — meaning it’s *not transmitting* (or its input is lost). Let’s consider directionality.
+
+LOS means *loss of incoming signal* at that node’s receiver port. So if Node-A reports LOS on port connected to Node-B, then the fiber *from B to A* is broken (or B’s transmitter failed).
+
+So for Node-3 to report LOS, its upstream neighbor (say Node-X) is not sending light to it.
+
+Similarly, Node-1 reports LOS → its upstream neighbor isn’t sending.
+
+But crucially: **Do any two nodes report LOS *pointing at each other*?** That would imply mutual loss → fiber cut between them.
+
+We don’t have interface/port details in logs (e.g., “LOS on port Gi0/1 toward Node-3”), but we *do* have geographic names — and standard backbone topology.
+
+Standard US optical backbone (e.g., Internet2 or similar) often follows:
+- Seattle (WA) → Palo Alto (CA) → Salt Lake City (UT) → Boulder (CO) → Champaign (IL) → Ann Arbor (MI) → Ithaca (NY) → College Park (DC)
+
+That’s a linear east-west chain.
+
+Let’s hypothesize adjacency based on geography & common routing:
+
+- Node-0 (WA-Seattle) ↔ Node-1 (CA-PaloAlto)  
+- Node-1 ↔ Node-3 (UT-SaltLakeCity)  
+- Node-3 ↔ Node-4 (CO-Boulder)  
+- Node-4 ↔ Node-7 (IL-Champaign)  
+- Node-7 ↔ Node-10 (MI-AnnArbor)  
+- Node-10 ↔ Node-11 (NY-Ithaca)  
+- Node-11 ↔ Node-13 (DC-CollegePark)
+
+Now check for *mutual LOS*:
+
+- Node-1 reports LOS → likely missing signal from Node-0 *or* Node-3  
+- Node-3 reports LOS → missing from Node-1 *or* Node-4  
+- Node-4 does **not** report LOS — only AIS and R-LOF → it *is receiving something* (enough to detect AIS/R-LOF), but upstream signal is degraded/failing. So Node-4 is *still powered and partially functional*.
+
+- Node-7 reports LOS → missing signal from Node-4 or Node-10  
+- Node-10 does **not** report LOS — only BER-TH-CROSS (warning) and no LOS → so Node-10 is still receiving *something*, just degraded.
+
+- Node-11 reports LOS → missing from Node-10 or Node-13  
+- Node-13 reports LOS → missing from Node-11 or upstream (e.g., Node-10 or Node-11)
+
+So Node-11 and Node-13 *both* report LOS — if they are directly connected, and each is missing signal from the other, that’s mutual LOS ⇒ fiber cut between them.
+
+Is that plausible?
+
+Yes: Node-11 (NY-Ithaca) and Node-13 (DC-CollegePark) are geographically ~200–250 miles apart — a plausible direct fiber link (e.g., via NE corridor). And both report:
+- LOS  
+- OPR-ABNORMAL  
+→ Per [1] and [2], this strongly suggests fiber cut between them.
+
+Also, no other pair among the LOS nodes shows *both* sides reporting LOS — e.g., Node-7 reports LOS, but Node-4 does *not*; Node-3 reports LOS, but Node-4 does *not*; Node-1 reports LOS, but Node-0 reports AIS (not LOS) — meaning Node-0 sees upstream failure (AIS), but is still powered and generating alarms → so Node-0 is *not* dead.
+
+Also, **no POWER-FAIL alarm appears anywhere** in the logs.
+
+Recall [3]:  
+> If a single node reports POWER-FAIL and all its neighbors report LOS pointing to it → node failure.
+
+But here:  
+- Zero POWER-FAIL alarms  
+- Multiple isolated LOS occurrences, but clustered along a path  
+- Node-4 and Node-0 show AIS/R-LOF — consistent with *downstream impact* of a break upstream, but they themselves are alive.
+
+Also, Node-13 reports TEMP-HIGH (warning) — implies it’s powered and operating (just hot), not failed.
+
+So node failure (POWER-FAIL) is ruled out.
+
+Therefore, best explanation is **fiber cut between two adjacent nodes both reporting LOS**.
+
+Which pair fits best?
+
+- Node-11 and Node-13: both have LOS + OPR-ABNORMAL → yes  
+- Are they adjacent? Geographically and topologically, highly likely — NY ↔ DC is a major backbone segment.  
+- No other pair has *both* reporting LOS *and* being plausibly adjacent *without* an intermediate node reporting LOS (which would break the mutual assumption). For example, if Node-11 and Node-13 are connected *via* Node-12, but Node-12 isn’t in logs — so we assume direct.
+
+Also, Node-11 reports LASER-BIAS-HIGH (warning) — could indicate it’s trying to compensate, but not conclusive.
+
+Node-13 reports TEMP-HIGH — again, operational.
+
+No evidence of widespread collapse (e.g., Node-4, Node-0, Node-10 are still reporting non-critical alarms), supporting localized fault.
+
+Hence: **fiber cut between Node-11 and Node-13**
+
+Confirm:  
+- Node-11 LOS → not receiving from Node-13 (or Node-10)  
+- Node-13 LOS → not receiving from Node-11 (or Node-10)  
+If Node-10 were the issue, Node-10 would likely show POWER-FAIL or LOS — but it only shows BER-TH-CROSS (a performance warning, not failure). So less likely.
+
+Thus, most parsimonious: fiber cut on the link between Node-11 and Node-13.
+
+Confidence: High — both report LOS+OPR-ABNORMAL, no POWER-FAIL, no other node in between reporting LOS, geographic/topological plausibility.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-11", "Node-13"],
+  "confidence": 0.92,
+  "reasoning": "Node-11 (NY-Ithaca) and Node-13 (DC-CollegePark) both report LOS and OPR-ABNORMAL alarms simultaneously, satisfying the mutual LOS diagnostic rule for fiber cut. No POWER-FAIL alarms are present, ruling out node failure. Other nodes (e.g., Node-4, Node-0, Node-10) report secondary alarms (AIS, R-LOF, BER-TH-CROSS) consistent with downstream impact of a localized fiber break, not equipment outage."
+}
+```

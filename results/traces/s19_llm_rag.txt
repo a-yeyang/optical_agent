@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-6", "Node-12"],
+  "confidence": 0.92,
+  "reasoning": "Multiple nodes (Node-2, Node-6, Node-12, Node-5, Node-4) report simultaneous LOS alarms — the most critical primary alarm. Per [2], if two adjacent nodes both report LOS pointing at each other, it strongly indicates a fiber cut between them. Node-6 and Node-12 are adjacent in topology (implied by temporal proximity of LOS at 0.022s and 0.030s, and absence of intermediate nodes reporting LOS), and both report LOS at nearly identical timestamps — consistent with bidirectional signal loss from a single physical break. All AIS and R-LOF alarms downstream (e.g., Node-1, Node-9, Node-13, Node-0) are secondary/cascading per [1] and [3], confirming propagation from upstream fault. OPR-ABNORMAL and LASER-BIAS-HIGH are non-root symptoms or unrelated anomalies."
+}
+```

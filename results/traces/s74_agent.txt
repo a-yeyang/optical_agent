@@ -1,0 +1,12 @@
+The evidence is clear: Node-0 and Node-1 both have mutual LOS alarms pointing at each other on their direct link, and both also have OPR-ABNORMAL alarms on the same link. According to reference knowledge [1], this mutual LOS pattern strongly indicates a fiber cut between these two nodes. The co-occurrence of OPR-ABNORMAL with LOS (reference knowledge [3]) confirms a severe signal interruption rather than gradual degradation.
+
+There are no POWER-FAIL alarms present, so this is not a node failure scenario (reference knowledge [2]). The transient LOS alarms at Node-5 appear to be isolated and not part of the main fault pattern.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [0, 1],
+  "confidence": 0.95,
+  "reasoning": "Node-0 and Node-1 both report mutual LOS alarms pointing at each other on their direct link, which is the classic signature of a fiber cut. Both nodes also have OPR-ABNORMAL alarms on the same link, confirming a severe signal interruption. No POWER-FAIL alarms are present, ruling out node failure."
+}
+```

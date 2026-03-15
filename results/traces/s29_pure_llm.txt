@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-7", "Node-8"],
+  "confidence": 0.92,
+  "reasoning": "LOS (Loss of Signal) alarms occur simultaneously at Node-7 (IL-Champaign) and Node-8 (PA-Pittsburgh), both critical and timestamped within 12ms — strongly indicative of a bidirectional fiber break between them. Supporting evidence: concurrent OPR-ABNORMAL (optical power abnormal) at both nodes, and downstream AIS/R-LOF alarms at Node-11 (NY-Ithaca) on lightpaths LP-6 and LP-25 — consistent with upstream signal loss propagating through the chain. No isolated node-level hardware alarms (e.g., laser failure, module temp, or bias current issues) dominate; LASER-BIAS-HIGH and TEMP-HIGH are secondary/derivative symptoms. BER-TH-CROSS at Node-6 suggests degraded but not failed signal — likely downstream of the cut, not root cause."
+}
+```

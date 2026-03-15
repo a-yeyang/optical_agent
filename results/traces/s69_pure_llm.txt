@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-10", "Node-13"],
+  "confidence": 0.92,
+  "reasoning": "Multiple critical LOS alarms at Node-10 and Node-13 occur simultaneously (within 37 microseconds), indicating a common upstream failure point. Both nodes also report OPR-ABNORMAL, consistent with sudden loss of optical power due to severed fiber. AIS alarms on LP-10 and LP-28 propagate downstream from these nodes (e.g., Node-5, Node-9, Node-4), confirming signal loss originates between or at these endpoints. Transient LOS at Node-7 and R-LOF/BER events are secondary effects of the primary break. No single-node hardware failure (e.g., laser, temp) explains the correlated, bidirectional LOS and power anomalies across geographically dispersed nodes — pointing to a physical fiber cut between Node-10 and Node-13."
+}
+```

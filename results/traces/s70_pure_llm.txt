@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-0", "Node-1"],
+  "confidence": 0.95,
+  "reasoning": "Simultaneous Critical LOS alarms at Node-0 (WA-Seattle) and Node-1 (CA-PaloAlto) — adjacent nodes on the same fiber span — strongly indicate a bidirectional fiber cut between them. Supporting evidence includes concurrent OPR-ABNORMAL alarms at both ends (consistent with zero received power), and downstream AIS and R-LOF on Node-3 for lightpath LP-8, implying signal loss propagating from the upstream failure point. Transient LOS at Node-7 and LASER-BIAS-HIGH at Node-6 are secondary effects (e.g., power transients or control-loop responses), not root causes."
+}
+```

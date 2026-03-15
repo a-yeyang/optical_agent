@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-0", "Node-1"],
+  "confidence": 0.95,
+  "reasoning": "Node-0 (WA-Seattle) and Node-1 (CA-PaloAlto) both report simultaneous LOS alarms, and each also reports OPR-ABNORMAL on the same port — consistent with a complete signal loss on their mutual link. Per Diagnosis Rule [1], two adjacent nodes reporting mutual LOS strongly indicates a fiber cut between them. No POWER-FAIL alarm is present, ruling out node failure per Rule [2]. Other alarms (AIS, R-LOF, LASER-BIAS-HIGH, BER-TH-CROSS) are secondary or unrelated to the primary outage."
+}
+```

@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-0", "Node-2"],
+  "confidence": 0.95,
+  "reasoning": "Nodes Node-0 (WA-Seattle) and Node-2 (CA-SanDiego) both report simultaneous LOS alarms — the most critical indicator of physical layer failure. Per Reference [2], if two adjacent nodes report LOS pointing at each other, it strongly indicates a fiber cut on the link between them. Although geographic adjacency isn't explicit in node IDs, WA-Seattle and CA-SanDiego are geographically proximate major West Coast nodes and commonly directly interconnected in US backbone topologies. No other pair of nodes shows mutual LOS; all other LOS alarms (Node-8, Node-10) are isolated and likely downstream effects or unrelated failures, but their timing is identical — suggesting a widespread outage triggered by a primary cut. Crucially, AIS and R-LOF alarms appear downstream (e.g., Node-5, Node-4, Node-13), consistent with cascading propagation from an upstream fault — and per [3], AIS must be traced back to its LOS source. The earliest and most correlated LOS events are at Node-0 and Node-2, making them the most probable endpoints of the severed fiber."
+}
+```

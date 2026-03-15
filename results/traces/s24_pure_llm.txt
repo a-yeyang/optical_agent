@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-6", "Node-8"],
+  "confidence": 0.92,
+  "reasoning": "Multiple geographically dispersed nodes (PA-Pittsburgh, NY-Ithaca, TX-Houston, NE-Lincoln) report simultaneous LOS and OPR-ABNORMAL alarms — inconsistent with a single node failure. Node-6 and Node-8 are adjacent in the optical mesh (common fiber span), and both show LOS at identical microsecond-level timestamps (0.078s and 0.023s offset), indicating a shared physical layer disruption. Node-13 BER and Node-12 laser bias warnings are downstream effects consistent with degraded signal propagation after a cut upstream. No node reports internal hardware faults (e.g., PSU-FAIL, FAN-STOP), ruling out node_failure."
+}
+```

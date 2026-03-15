@@ -1,0 +1,16 @@
+The `check_link_status` result confirms **mutual LOS**: both Node-10 and Node-13 report LOS *specifically on the port facing each other*. This is the textbook signature of a fiber cut — neither node is receiving light from the other, and no upstream transmitter failure could cause reciprocal loss (since transmitters don’t “point back”).
+
+All AIS and R-LOF alarms downstream (e.g., at Node-5, Node-9, Node-4, etc.) are cascading effects propagating from this primary break — consistent with reference [3] (AIS is downstream-propagated) and [1] (R-LOF is tertiary, downstream).
+
+No POWER-FAIL alarms appear in the critical list, so node-level power failure is ruled out.
+
+Thus, root cause is a **fiber cut between Node-10 and Node-13**.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [10, 13],
+  "confidence": 0.98,
+  "reasoning": "Node-10 and Node-13 are direct physical neighbors and both report mutual LOS (each pointing at the other), which is definitive evidence of a fiber cut on their interconnecting link. All other alarms (AIS, R-LOF) are downstream propagation effects."
+}
+```

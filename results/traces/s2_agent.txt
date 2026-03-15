@@ -1,0 +1,22 @@
+The link status between Node-3 and Node-10 also shows that neither node's LOS is pointing at the other. This means Node-3's LOS must be pointing at Node-4 (its remaining neighbor), and Node-10's LOS must be pointing at either Node-11 or Node-13.
+
+However, looking back at the critical alarms summary, it specifically stated:
+- Node-1 LOS is "on port toward Node-2"
+- Node-2 LOS is "on port toward Node-1" 
+- Node-3 LOS is just "Loss of Signal detected on optical interface" (no direction specified)
+- Node-10 LOS is just "Loss of Signal detected on optical interface" (no direction specified)
+
+Given that we have confirmed mutual LOS between Node-1 and Node-2, which is the classic signature of a fiber cut according to reference knowledge [1], and this is the only pair of nodes showing mutual LOS, this is most likely the root cause.
+
+The other LOS alarms at Node-3 and Node-10 could be secondary effects or separate issues, but the mutual LOS between Node-1 and Node-2 is the strongest evidence of a fiber cut. The fact that Node-3 is connected to Node-1 means it would lose connectivity to Node-1's side of the network, and Node-10 being connected to Node-3 could be affected downstream.
+
+Since the question asks for the root cause, and we have definitive evidence of mutual LOS between Node-1 and Node-2, this points to a fiber cut between these two nodes.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [1, 2],
+  "confidence": 0.95,
+  "reasoning": "Node-1 and Node-2 both report mutual LOS alarms pointing at each other, which is the definitive signature of a fiber cut according to diagnostic rule [1]. The link status check confirmed mutual LOS detection on this link."
+}
+```

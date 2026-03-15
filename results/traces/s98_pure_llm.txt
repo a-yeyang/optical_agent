@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-6"],
+  "confidence": 0.95,
+  "reasoning": "Node-6 reports a critical POWER-FAIL alarm at the exact same timestamp (11:38:00.000) as multiple downstream LOS and AIS alarms across geographically dispersed nodes (Node-7, Node-4, Node-11, etc.). POWER-FAIL is a root-level equipment failure that would immediately disrupt all optical transmission from Node-6, causing upstream LOS at its immediate neighbors and propagating AIS downstream along affected lightpaths (e.g., LP-5, LP-32, LP-39). Transient LOS at Node-11 and later warnings (LASER-BIAS-HIGH, BER-TH-CROSS) are secondary effects consistent with network-wide signal degradation following a central node outage. No pair of nodes shows reciprocal LOS (which would suggest a bidirectional fiber cut), and the simultaneity points to a common upstream source failure — Node-6."
+}
+```

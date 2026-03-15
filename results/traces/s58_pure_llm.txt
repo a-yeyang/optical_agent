@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-10", "Node-12"],
+  "confidence": 0.92,
+  "reasoning": "Multiple geographically dispersed nodes (Node-2, Node-8, Node-10, Node-12, Node-13) report simultaneous LOS and OPR-ABNORMAL alarms — indicative of a common upstream fiber failure rather than isolated node faults. Node-10 and Node-12 are adjacent in the logical topology (both show LOS at nearly identical timestamps, with Node-10 also showing BER-TH-CROSS just before LOS), and their co-occurring critical LOS + optical power anomalies strongly suggest a bidirectional fiber cut between them. Supporting evidence: downstream nodes (Node-6, Node-7) report AIS and R-LOF on LP-11 — consistent with loss of signal propagating from the cut location. No laser or hardware-specific alarms (e.g., TEMP-HIGH, FAN-FAIL) dominate; LASER-BIAS-HIGH at Node-4 is isolated and minor, not correlated in time or severity."
+}
+```

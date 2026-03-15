@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-8", "Node-9"],
+  "confidence": 0.92,
+  "reasoning": "LOS alarms occur simultaneously at Node-8 (PA-Pittsburgh) and Node-9 (GA-Atlanta), along with correlated OPR-ABNORMAL on both nodes — classic signature of bidirectional fiber cut between them. Additional LOS/OPR alarms at Node-1, Node-2, Node-10, and AIS/R-LOF at Node-12 (NJ-Princeton) indicate downstream propagation via dependent lightpaths (e.g., LP-16), not independent failures. Node-5's LASER-BIAS-HIGH is isolated and non-critical; it does not explain the widespread, synchronized LOS events. Geographic proximity and optical adjacency of Node-8 and Node-9 in the US east-coast/southeast corridor further support an inter-node fiber failure."
+}
+```

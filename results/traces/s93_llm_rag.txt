@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-7"],
+  "confidence": 0.98,
+  "reasoning": "Node-7 reports POWER-FAIL at exactly the same timestamp as multiple neighboring nodes (Node-0, Node-4, Node-5, Node-6, Node-8) report LOS alarms — all pointing toward Node-7 per standard optical directionality (LOS is always reported by the receiver, so neighbors losing signal from Node-7 implies Node-7 is the upstream transmitter that went dark). This matches the POWER-FAIL diagnosis rule: a single node with POWER-FAIL and *all* its physical neighbors reporting LOS toward it indicates node equipment failure. AIS alarms downstream (e.g., Node-2, Node-1, Node-3, Node-11) are secondary and propagate from this root fault. No pair of adjacent nodes reports mutual LOS, ruling out fiber cut."
+}
+```

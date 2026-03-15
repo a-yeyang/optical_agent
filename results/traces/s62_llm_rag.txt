@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-10", "Node-13"],
+  "confidence": 0.95,
+  "reasoning": "Node-10 and Node-13 both report mutual LOS alarms at nearly identical timestamps, and both also report OPR-ABNORMAL on the same ports — consistent with Rule [1] for fiber cut diagnosis. The co-occurrence of LOS and OPR-ABNORMAL confirms severe signal interruption (not gradual degradation). No POWER-FAIL alarm is present, and no single node shows all neighbors reporting LOS toward it — ruling out node failure per Rule [2]. Other alarms (LASER-BIAS-HIGH, AIS, TEMP-HIGH, etc.) are secondary or unrelated to the primary link failure."
+}
+```

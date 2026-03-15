@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-6", "Node-7"],
+  "confidence": 0.95,
+  "reasoning": "Nodes Node-6 (NE-Lincoln) and Node-7 (IL-Champaign) both report simultaneous LOS and OPR-ABNORMAL alarms — a strong indicator of a complete signal interruption on their mutual link. Per Rule [1], two adjacent nodes reporting LOS pointing at each other strongly indicates a fiber cut between them. Their co-occurring OPR-ABNORMAL alarms (per [2]) confirm severe, abrupt signal loss — not gradual degradation. Other LOS alarms (e.g., Node-5, Node-11) are isolated and lack reciprocal LOS from neighbors, so they’re likely downstream effects or unrelated; no node shows POWER-FAIL with all neighbors reporting LOS toward it (ruling out node failure per [3])."
+}
+```

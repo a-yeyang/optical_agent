@@ -1,0 +1,14 @@
+Both Node-6 and Node-1 have LOS and OPR-ABNORMAL alarms on the same interfaces, which according to reference [2] confirms a severe signal interruption rather than gradual degradation.
+
+However, the key insight is that Node-10 and Node-13 show mutual LOS, which is the strongest indicator of a fiber cut. The other LOS alarms at Node-6 and Node-1 could be secondary effects or separate issues, but the mutual LOS between Node-10 and Node-13 is definitive evidence of a fiber cut on that specific link.
+
+Given that the mutual LOS detection is the most reliable indicator for fiber cuts (reference [1]), and we have confirmed this with the link status check, I can conclude that the root cause is a fiber cut between Node-10 and Node-13.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [10, 13],
+  "confidence": 0.95,
+  "reasoning": "Node-10 and Node-13 both report mutual LOS alarms pointing at each other, and the link status check confirms mutual LOS detection, which is the strongest indicator of a fiber cut according to diagnostic reference [1]."
+}
+```

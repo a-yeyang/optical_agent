@@ -1,0 +1,74 @@
+We are given alarm logs from multiple nodes and reference knowledge about how to diagnose LOS, OPR-ABNORMAL, and POWER-FAIL alarms.
+
+Goal: Determine root cause — either **fiber_cut** (between two adjacent nodes) or **node_failure**, and identify fault location(s) with confidence and reasoning.
+
+Step-by-step analysis:
+
+1. **Identify all LOS alarms and their nodes:**
+   - Node-6 (NE-Lincoln): LOS  
+   - Node-7 (IL-Champaign): LOS  
+   - Node-1 (CA-PaloAlto): LOS  
+   - Node-11 (NY-Ithaca): LOS  
+
+2. **Check for *pairs of adjacent nodes reporting LOS toward each other* → indicates fiber cut (Ref [1]).**  
+   But we don’t have topology info in the logs — however, the *diagnosis rule* says:  
+   > If TWO adjacent nodes both report LOS alarms pointing at each other, it strongly indicates a fiber cut on the link between them.
+
+   So we need to infer adjacency. Let’s look for *co-occurring LOS + OPR-ABNORMAL on same node*:  
+   - Node-6: LOS + OPR-ABNORMAL ✅  
+   - Node-7: LOS + OPR-ABNORMAL ✅  
+   - Node-1: LOS + OPR-ABNORMAL ✅  
+   - Node-11: LOS + OPR-ABNORMAL ✅  
+
+   Per Ref [2]: When LOS and OPR-ABNORMAL appear together, it confirms *severe signal interruption*, not gradual degradation — consistent with fiber cut or upstream transmitter failure.
+
+3. **Check for POWER-FAIL — which would indicate node failure.**  
+   There is **no POWER-FAIL alarm** in the logs.  
+   So Ref [3]’s condition (POWER-FAIL + all neighbors reporting LOS toward it) does **not apply**, because no node reports POWER-FAIL.
+
+   Therefore, node failure due to power loss is ruled out.
+
+4. **Could it be a single upstream node failure (e.g., transmitter dead)?**  
+   That would cause LOS at *all downstream neighbors*, but only if they’re directly connected to that failed transmitter.  
+   However, here we see LOS at:
+   - Node-1 (CA-PaloAlto)  
+   - Node-6 (NE-Lincoln)  
+   - Node-7 (IL-Champaign)  
+   - Node-11 (NY-Ithaca)  
+
+   These are geographically dispersed (CA, NE, IL, NY), unlikely all fed by *one* upstream node — unless it's a core hub. But no evidence of a common upstream node failing (e.g., no shared upstream node reporting alarms, and no POWER-FAIL or laser failure at a central node).
+
+5. **Look for supporting evidence of *multiple independent cuts* vs. *one cut affecting multiple paths*.**  
+   But note: LOS + OPR-ABNORMAL occur in *four separate nodes*, and crucially — **Node-6 and Node-7 both report LOS and OPR-ABNORMAL at nearly identical timestamps** (within 43 ms), suggesting a shared event.
+
+   Also, Node-6 and Node-7 are likely adjacent: Their names suggest geographic proximity (Nebraska–Lincoln and Illinois–Champaign are neighboring states, ~500 km apart — plausible optical link). No other pair has such tight temporal correlation *and* dual LOS+OPR.
+
+   Compare:
+   - Node-6 & Node-7: LOS at `00.003` and `00.010`, OPR at `00.116` and `00.096` → highly synchronized.
+   - Node-1 & Node-11: LOS at `00.046` and `00.097`, OPR at `00.203` and `00.219` — also close, but less tightly coupled than 6/7; could be secondary effects or separate events.
+
+   However, per Ref [1], the *strongest diagnostic signature* is **two adjacent nodes both reporting LOS pointing at each other**. Since logs don’t specify direction (e.g., “LOS on port X toward Node-Y”), we rely on co-occurrence + adjacency inference.
+
+   In practice, network monitoring systems often log LOS with implied direction (i.e., Node-A’s LOS means “no signal from its upstream neighbor”). So if Node-6 and Node-7 each have LOS, and they are known to be directly connected (standard topology assumption unless contradicted), then mutual LOS implies fiber cut between them.
+
+6. **What about other alarms?**  
+   - Node-4 reports AIS (Alarm Indication Signal), R-LOF, TEMP-HIGH — these are *downstream effects* (AIS means “I’m receiving no valid signal from upstream, so I’m sending alarm downstream”), consistent with upstream fiber cut or node failure. But Node-4 itself has no LOS — it’s *reporting AIS*, meaning its *own* receiver is working but upstream is dead. So Node-4 is likely downstream of a cut — e.g., if cut is between Node-6 and Node-7, and traffic flows 6→7→4, then Node-4 sees AIS from Node-7. But Node-7 has LOS — meaning Node-7 isn’t receiving from Node-6 → supports cut between 6 and 7.
+
+   - Node-0 and Node-3 have minor/warning alarms (BER-TH-CROSS, LASER-BIAS-HIGH) — not critical, not correlated in time, likely unrelated.
+
+7. **Conclusion:**  
+   - No POWER-FAIL → rules out node equipment power failure (Ref [3]).  
+   - Multiple LOS+OPR-ABNORMAL alarms, most tightly synchronized between Node-6 and Node-7 → best match for Ref [1]’s fiber-cut signature.  
+   - Other LOS alarms (Node-1, Node-11) may be due to cascading effects or separate cuts — but the *strongest, most diagnostic pair* is Node-6 & Node-7.  
+   - Therefore, root cause is **fiber_cut** between Node-6 and Node-7.
+
+Confidence: High — mutual LOS+OPR within milliseconds, no contradictory POWER-FAIL, matches canonical diagnosis rule.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-6", "Node-7"],
+  "confidence": 0.92,
+  "reasoning": "Node-6 and Node-7 both report synchronized LOS and OPR-ABNORMAL alarms, satisfying the diagnostic rule for a fiber cut between adjacent nodes. No POWER-FAIL alarm is present, ruling out node failure. Other LOS alarms may be secondary effects, but the 6–7 pair is the strongest and most temporally correlated evidence."
+}
+```

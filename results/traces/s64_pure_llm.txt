@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-1", "Node-2"],
+  "confidence": 0.96,
+  "reasoning": "Simultaneous critical LOS and OPR-ABNORMAL alarms at Node-1 (CA-PaloAlto) and Node-2 (CA-SanDiego) within milliseconds, with no upstream/downstream propagation delay, strongly indicates a bidirectional fiber cut between them. AIS and R-LOF on LP-11 at downstream nodes (Node-5, Node-13) are consistent with loss of signal originating from this segment. Transient LOS at other nodes (Node-6, Node-8) are likely secondary effects or false triggers due to network-wide power/protocol ripple, not primary faults. Temperature and laser bias warnings are unrelated operational anomalies."
+}
+```

@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [3, 4],
+  "confidence": 0.95,
+  "reasoning": "Node-3 (UT-SaltLakeCity) and Node-4 (CO-Boulder) both report mutual LOS alarms pointing directly at each other, and the link status check confirms MUTUAL LOS DETECTED. This is the strongest diagnostic indicator of a fiber cut between them per reference [1]. The other LOS alarms (Nodes 2, 7, 8) do not show mutual LOS with any neighbor, suggesting they are downstream effects or unrelated isolated issues — but the mutual LOS between 3 and 4 is definitive and primary."
+}
+```

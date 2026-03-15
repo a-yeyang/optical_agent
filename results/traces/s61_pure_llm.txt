@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-8", "Node-11"],
+  "confidence": 0.92,
+  "reasoning": "Simultaneous Critical LOS alarms at Node-8 (PA-Pittsburgh) and Node-11 (NY-Ithaca) at identical microsecond timestamps (11:01:00.019 and .030) strongly indicate a common physical disruption between them. Multiple downstream nodes (Node-7, Node-6, Node-1, Node-0, Node-12, Node-3) report AIS and R-LOF on lightpaths (LP-20, LP-21, LP-37) that likely traverse the same fiber segment — consistent with upstream signal loss propagating downstream. Transient LOS at Node-12 and Node-3 further suggest ripple effects or marginal recovery attempts. No node shows self-reported hardware failure (e.g., laser failure, power supply), and OPR-ABNORMAL at Node-8/11 aligns with sudden optical power drop from severed fiber. Node-8 and Node-11 are geographically adjacent in the east-coast/midwest corridor and commonly linked in backbone topologies."
+}
+```

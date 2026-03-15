@@ -1,0 +1,42 @@
+The alarm logs show a cascade of LOS (Loss of Signal) and AIS (Alarm Indication Signal) events occurring nearly simultaneously (~microsecond resolution), indicating a sudden, widespread signal failure—not gradual degradation.
+
+Key observations:
+
+- Critical LOS alarms at Node-3 (UT-SaltLakeCity), Node-4 (CO-Boulder), Node-7 (IL-Champaign), Node-8 (PA-Pittsburgh), and Node-11 (NY-Ithaca) — all within 100 ms, suggesting a common upstream disruption.
+- Multiple AIS alarms across geographically dispersed nodes (Node-2, -5, -13, -1, -6) referencing specific lightpaths (LP-31, LP-15, LP-24, LP-19). AIS indicates the node is receiving *no valid signal* from upstream and is propagating an alarm downstream — consistent with a break *upstream* of those nodes.
+- OPR-ABNORMAL (optical power abnormal) appears concurrently at Nodes 3, 4, 7, 8, 11 — again pointing to loss of input power, not local transmitter failure.
+- R-LOF (Remote Loss of Frame) and BER-TH-CROSS appear later (~1 sec after first alarms) and are secondary effects — they occur *after* signal loss begins and reflect failed recovery or residual noise — not root cause.
+- TEMP-HIGH and LASER-BIAS-HIGH at Node-7 are likely *consequences* of the node attempting to compensate for low input (e.g., AGC ramp-up or laser bias drift under no-signal condition), not primary faults.
+
+Crucially:  
+- No single node shows *only* local failures (e.g., no isolated laser failure, no isolated power supply fault, no isolated temperature alarm without LOS/AIS).  
+- LOS occurs at multiple non-adjacent nodes spanning the continental US (UT → CO → IL → PA → NY), implying a shared fiber segment or hub failure.  
+- However, AIS propagation patterns reveal dependencies:  
+  - LP-15 affects Node-2 (CA-SanDiego) and Node-5 (TX-Houston) → suggests LP-15 originates or passes through a common upstream point.  
+  - LP-31 affects Node-5 and Node-13 (DC-CollegePark).  
+  - LP-24 affects Node-1 (CA-PaloAlto) and LP-19 affects Node-6 (NE-Lincoln).  
+
+But the *first and most critical* alarms are LOS at Node-3, Node-4, Node-7, Node-8, Node-11 — all within 100 ms, and all in a rough eastward chain. Node-3 (UT) and Node-4 (CO) are adjacent; Node-7 (IL) is further east; Node-8 (PA) and Node-11 (NY) continue eastward. This strongly suggests a fiber cut on the main west-to-east backbone — likely between Node-4 (CO-Boulder) and Node-7 (IL-Champaign), because:
+- Node-4 reports LOS *and* OPR-ABNORMAL — meaning it lost signal *from its upstream neighbor*, but also cannot send downstream (so downstream nodes like Node-7 see LOS).
+- Node-7 also reports LOS and OPR-ABNORMAL — consistent with losing input from Node-4.
+- Node-8 and Node-11 similarly lose input — implying the failure propagates eastward.
+- Yet Node-5 (TX-Houston) and Node-2 (CA-SanDiego) report AIS on LP-15 — which may be a *different* path (southbound), but still affected because LP-15 likely originates from or transits through the same disrupted segment (e.g., a hub at Node-4 or Node-7).
+
+However, note: Node-4 and Node-3 both report LOS at nearly identical timestamps. That implies the failure is *between* them — i.e., the fiber span connecting Node-3 ↔ Node-4 is severed. Why? Because if Node-3 failed, Node-4 would see LOS (yes), but Node-3 itself wouldn’t report LOS — it would more likely report laser fault, bias high, or no output — but here Node-3 *also* reports LOS, meaning it lost signal *from its own upstream*, or — more likely — it’s a bidirectional fiber cut: both directions fail simultaneously, so each end detects LOS on its receive port.
+
+Standard optical line systems use a single fiber pair (or single fiber with WDM) — a physical cut breaks both directions. So simultaneous LOS at two adjacent nodes (Node-3 and Node-4) is the classic signature of a fiber cut on the link between them.
+
+All other downstream nodes (Node-7, -8, -11, etc.) then see cascading LOS/AIS as the signal dies further down the chain.
+
+No node shows exclusive control-plane or power-supply alarms (e.g., “PSU-FAIL”, “CTRL-LOST”, “FAN-FAIL”) — ruling out broad node failure.
+
+Therefore, root cause is a fiber cut on the link between Node-3 (UT-SaltLakeCity) and Node-4 (CO-Boulder).
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-3", "Node-4"],
+  "confidence": 0.98,
+  "reasoning": "Simultaneous LOS alarms at adjacent nodes Node-3 and Node-4 indicate a bidirectional fiber cut on the interconnecting span; all downstream LOS/AIS alarms (Node-7, -8, -11, etc.) are cascading effects of this upstream break."
+}
+```

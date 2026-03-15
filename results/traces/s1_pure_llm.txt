@@ -1,0 +1,26 @@
+The alarm logs show simultaneous Loss of Signal (LOS) across multiple geographically dispersed nodes: Node-1 (CA-PaloAlto), Node-4 (CO-Boulder), Node-6 (NE-Lincoln), Node-9 (GA-Atlanta), and Node-12 (NJ-Princeton). All report LOS within a ~170 ms window (from 10:01:00.010 to 10:01:00.209), indicating a near-instantaneous, widespread failure—not gradual degradation.
+
+Crucially:
+- LOS is the most severe optical layer alarm, indicating no light received.
+- OPR-ABNORMAL (optical power abnormal) follows immediately at most of these nodes — consistent with downstream nodes detecting missing or severely attenuated signal.
+- Node-5 (TX-Houston) shows *upstream* alarms: AIS (Alarm Indication Signal) and R-LOF on lightpath LP-34 — meaning it’s receiving an alarm from upstream, not generating the root fault itself. Its LASER-BIAS-HIGH and BER-TH-CROSS are secondary effects (e.g., laser compensating for low input, leading to high bias; then rising BER due to poor SNR).
+- No single node reports local hardware failure (e.g., “LASER-OFF”, “MODULE-FAULT”, “POWER-SUPPLY-FAIL”, “FAN-FAILURE”) — ruling out isolated node failure.
+
+The pattern — simultaneous LOS across multiple distant nodes spanning the US (West Coast → Midwest → Southeast → Northeast) — strongly implies a common physical infrastructure failure. In optical transport networks, such widespread, synchronized LOS is characteristic of a fiber cut on a shared long-haul trunk (e.g., a major intercity fiber cable carrying multiple wavelengths/paths). Nodes along that fiber path lose signal simultaneously; upstream nodes (like Node-5) detect AIS/R-LOF because their downstream neighbor (the one past the cut) goes dark and sends back AIS.
+
+No evidence points to a single node failing and cascading — because Node-1, Node-4, Node-6, Node-9, and Node-12 are not all in a linear chain; they’re distributed. A node failure would typically impact only its immediate neighbors or downstream paths, not five non-adjacent nodes at once.
+
+Therefore, the root cause is a fiber cut affecting a backbone fiber segment connecting multiple regions — most plausibly between two key hubs. Given the affected nodes span CA → CO → NE → GA → NJ, the most likely impacted span is between central US hubs — e.g., a major fiber route passing through or interconnecting CO-Boulder and NE-Lincoln (both report LOS and OPR-ABNORMAL at nearly identical timestamps), suggesting the cut lies on the fiber link *between* them — or possibly upstream of both (e.g., a hub feeding both). However, since Node-1 (CA) and Node-4 (CO) both have LOS, and Node-4 and Node-6 both do, the cut must be on a segment common to paths serving all — best explained by a cut on a shared long-haul fiber where multiple routes converge (e.g., a major conduit in the central US). Standard practice is to identify the *two nearest adjacent nodes* reporting LOS as bounding the cut.
+
+Node-4 (CO-Boulder) and Node-6 (NE-Lincoln) are adjacent in geography and timing (0.010s and 0.026s), both with LOS + OPR-ABNORMAL, and no intermediate node reported — making [Node-4, Node-6] the most precise fault location.
+
+Confidence is high (0.95): timing synchrony, absence of local hardware alarms, presence of AIS/R-LOF upstream, and geographic distribution all converge on fiber cut.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-4", "Node-6"],
+  "confidence": 0.95,
+  "reasoning": "Simultaneous LOS across geographically dispersed nodes (Node-1, Node-4, Node-6, Node-9, Node-12) within 170ms indicates a common physical failure. No local hardware faults reported; Node-5 shows upstream AIS/R-LOF, confirming downstream signal loss. Adjacent LOS at Node-4 and Node-6 with matching OPR-ABNORMAL alarms pinpoints the cut on the fiber span between them."
+}
+```

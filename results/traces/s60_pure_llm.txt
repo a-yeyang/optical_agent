@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-1", "Node-2"],
+  "confidence": 0.95,
+  "reasoning": "Multiple geographically dispersed nodes (CA-PaloAlto/Node-1 and CA-SanDiego/Node-2) simultaneously report LOS (Loss of Signal) at identical microsecond-level timestamps, indicating a common upstream failure. Node-11 (NY-Ithaca) shows transient LOS — consistent with a reflected or delayed effect from a cut near the West Coast. AIS alarms downstream (e.g., TX-Houston, DC-CollegePark, GA-Atlanta) on multiple lightpaths (LP-13, LP-30, LP-3) indicate propagation of failure along shared fiber routes originating from the West Coast segment. No node reports local hardware failure (e.g., no laser shutdown, PSU fault, or controller crash); instead, OPR-ABNORMAL on Nodes 1 and 2 confirms loss of inbound optical power — hallmark of a physical fiber break between or near these two nodes. Node-0’s LASER-BIAS-HIGH is isolated and non-critical; it does not correlate temporally or causally with the cascade."
+}
+```

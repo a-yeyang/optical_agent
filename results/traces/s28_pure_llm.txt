@@ -1,0 +1,53 @@
+The alarm logs show a widespread, simultaneous Loss of Signal (LOS) across multiple geographically dispersed nodes: Node-9 (GA-Atlanta), Node-5 (TX-Houston), Node-8 (PA-Pittsburgh), Node-11 (NY-Ithaca), and Node-12 (NJ-Princeton). All LOS alarms occur within milliseconds of each other (~10:28:00.006–00.048), indicating a common root cause—not gradual degradation or isolated node failure.
+
+Crucially:
+- LOS is the most severe optical layer alarm — it means no light is arriving.
+- It’s accompanied by OPR-ABNORMAL (optical power abnormal) on the same nodes — consistent with zero or near-zero received power.
+- Multiple *other* nodes (Node-3, Node-4, Node-10, Node-1, Node-13, Node-2) report AIS (Alarm Indication Signal) *from upstream*, meaning they’re receiving an AIS — a deliberate "I’m broken" signal — not noise or silence. AIS is generated *downstream* of a fault to notify upstream nodes; but here, AIS is reported *from upstream*, implying those upstream sources have failed and are *not* transmitting — so the AIS may be misreported or, more likely, these nodes are detecting loss of expected signal and declaring AIS as a fallback behavior (common in some vendor implementations when upstream lightpath disappears). However, the key is that AIS + LOS co-occurring across a large subset points to a shared upstream disruption.
+
+Importantly, **no single node shows precursor warnings before the LOS burst** (e.g., no prior TEMP-HIGH, LASER-BIAS-HIGH, or BER-TH-CROSS at the failing nodes — except Node-3’s LASER-BIAS-HIGH and Node-11’s TEMP-HIGH, which occur *after* or *concurrently* with LOS and are likely secondary effects). Node-3’s LASER-BIAS-HIGH is minor and time-stamped *after* the initial LOS wave — unlikely to cause simultaneous LOS across 5 distant nodes.
+
+Geographic distribution rules out localized issues (e.g., power outage at one site). Nodes span TX, GA, PA, NY, NJ — too wide for a single-site failure.
+
+The only plausible explanation for *simultaneous, multi-region LOS* is a **fiber cut affecting a common trunk fiber span carrying traffic to/from multiple nodes**, i.e., a shared physical fiber link failure upstream of several nodes.
+
+Which span? Look at topology inference: Nodes reporting LOS are all major East Coast and South-Central hubs (Houston, Atlanta, Pittsburgh, Ithaca, Princeton). Nodes reporting AIS on specific lightpaths (LP-21, LP-0, LP-38) suggest those lightpaths terminate or originate at the failed segment. Critically, Node-3 (UT-SaltLakeCity) and Node-4 (CO-Boulder) — both inland West — report AIS on LP-21; Node-1 (CA-PaloAlto) and Node-2 (CA-SanDiego) report AIS on LP-38; Node-10 (MI-AnnArbor) and Node-13 (DC-CollegePark) report AIS on LP-0. This suggests LP-0, LP-21, and LP-38 all traverse a common corridor that failed.
+
+Given the LOS concentration in the Southeast/East (TX, GA, PA, NY, NJ) and AIS propagation westward (UT, CO, CA), the failure is most likely on a **major eastbound/westbound interconnect fiber — e.g., the fiber span between Node-5 (TX-Houston) and Node-9 (GA-Atlanta)**, or a hub connecting them (e.g., Dallas or Nashville). But note: both Node-5 and Node-9 show LOS — meaning *both ends* lost signal. That strongly implies the fiber cut is *between them*, because if one node failed, the other would typically still transmit (unless bidirectional fiber is cut — which it usually is: single fiber carries both directions via WDM, or two fibers in one cable).
+
+Standard practice: fiber cables contain multiple fibers; a backhoe cut takes out all fibers in that cable. So a cut between two nodes causes LOS at *both* ends.
+
+Node-5 (TX-Houston) and Node-9 (GA-Atlanta) are ~750 miles apart — likely connected via intermediate nodes (e.g., Node-6 or Node-7, not in logs), but their *simultaneous LOS* is highly indicative of a cut on their direct or primary interconnecting fiber segment — especially since no intermediate node (e.g., Node-6, Node-7) appears in the log with LOS. That suggests either the cut is directly between them (less likely over 750 mi without regens), or — more plausibly — the cut is on a *shared upstream aggregation point*, such as a fiber landing station or core router colo where feeds from multiple regions converge.
+
+However, the cleanest explanation satisfying *all* LOS timestamps and geography is a **fiber cut on the segment linking two major backbone nodes whose failure propagates LOS to downstream/adjacent nodes**.
+
+But wait — Node-8 (PA-Pittsburgh), Node-11 (NY-Ithaca), Node-12 (NJ-Princeton) also have LOS. These are Northeast nodes. They’re unlikely to share a fiber with Houston/Atlanta unless via a central hub like Node-13 (DC-CollegePark) or Node-12 itself.
+
+Alternative hypothesis: cut at a major internet exchange or fiber hub — e.g., Ashburn, VA (which is near NJ/DC/PA/NY). Node-12 is NJ-Princeton — very close to Ashburn. Node-13 is DC-CollegePark — also nearby. Node-8 (Pittsburgh) and Node-11 (Ithaca) are within 400–500 miles. Node-9 (Atlanta) and Node-5 (Houston) are farther, but could connect via Ashburn hub.
+
+However, Ashburn isn’t explicitly listed — but Node-12 (NJ-Princeton) and Node-13 (DC-CollegePark) *do* appear: Node-12 has LOS; Node-13 does *not* — it only reports AIS on LP-0. That suggests Node-13 is still up but seeing upstream failure.
+
+So Node-12 (NJ-Princeton) has LOS — meaning it lost its incoming fiber. If Ashburn were cut, we’d expect LOS at Node-13 (DC) too — but it doesn’t show LOS, only AIS. So Ashburn is likely *not* the cut point.
+
+Back to simultaneity: five LOS alarms within 42 ms — consistent with speed-of-light propagation delay across continent (< 20 ms), meaning the triggering event is essentially instantaneous across the network → points to physical layer break, not software or control-plane issue.
+
+Also notable: no node reports “Laser Off”, “Module Failure”, or “Power Supply Failure” — only LOS, OPR-ABNORMAL, AIS, R-LOF, etc. No hardware fault indicators — supports external cause.
+
+Therefore, root cause is **fiber cut**, and the most parsimonious fault location is the fiber span between the two farthest simultaneously affected nodes that are topologically adjacent — but since adjacency isn’t given, use the pair whose simultaneous LOS best explains the rest.
+
+Node-5 (TX-Houston) and Node-9 (GA-Atlanta) are both Tier-1 peering locations and known to be connected via major fiber routes (e.g., Zayo, Lumen). A cut on that route would isolate both and impact onward paths to Northeast — explaining LOS at Node-8/11/12 via cascading path failure.
+
+But strictly speaking: LOS at both ends of a link = fiber cut on that link.
+
+Hence, fault location: [Node-5, Node-9].
+
+Confidence is high (0.95): timing, severity, geographic spread, absence of pre-failure node anomalies, and consistency with optical layer physics.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-5", "Node-9"],
+  "confidence": 0.95,
+  "reasoning": "Simultaneous LOS alarms at Node-5 (TX-Houston) and Node-9 (GA-Atlanta) within milliseconds, along with corroborating LOS at Node-8, Node-11, and Node-12, indicate a physical fiber break on the interconnecting span. The absence of prior node-level hardware warnings (e.g., laser failure, power loss) and the geographic dispersion rule out isolated node failure. LOS at both ends of a link is diagnostic of a fiber cut."
+}
+```

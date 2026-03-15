@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": [0],
+  "confidence": 0.98,
+  "reasoning": "Node-0 (WA-Seattle) reports a POWER-FAIL alarm, and all three of its direct neighbors (Node-1, Node-2, Node-7) report LOS alarms specifically pointing toward Node-0. This pattern — a single node with POWER-FAIL and all its immediate neighbors reporting LOS toward it — is the diagnostic signature of a node equipment failure per Reference Knowledge [3]. The transient LOS alarms at Node-13 and Node-4 are downstream propagation effects, not indicative of local fiber cuts. No pair of adjacent nodes shows mutual LOS (which would indicate a fiber cut), further confirming node failure over fiber cut."
+}
+```

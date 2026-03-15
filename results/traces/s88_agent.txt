@@ -1,0 +1,21 @@
+✅ All three neighbors report LOS *specifically toward Node-4*, and Node-4 itself reports POWER-FAIL.
+
+This perfectly matches the diagnostic rule in reference [3]:  
+> If a single node reports POWER-FAIL and all its physical neighbors report LOS alarms pointing toward that node, the root cause is a node equipment failure.
+
+No evidence of mutual LOS (e.g., Node-A reports LOS toward Node-B *and* Node-B reports LOS toward Node-A), which would indicate a fiber cut. Here, Node-4 is silent (POWER-FAIL), not reporting any LOS — it’s dead.
+
+The AIS alarms at Nodes 10 and 13 are downstream effects — consistent with signal loss propagating along lightpaths (e.g., LP-10, LP-34) that likely traverse Node-4 or depend on its functionality.
+
+Therefore, root cause is **node failure** at Node-4.
+
+Confidence is high (0.95) — all evidence converges: one POWER-FAIL + all direct neighbors reporting directional LOS toward it, with no contradictory mutual LOS elsewhere.
+
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": [4],
+  "confidence": 0.95,
+  "reasoning": "Node-4 reports POWER-FAIL, and all its three physical neighbors (Nodes 3, 5, 6) report Critical LOS alarms specifically directed toward Node-4 — matching the signature of a complete node power failure. No mutual LOS pairs exist to suggest fiber cut, and downstream AIS alarms are consistent with propagation from this upstream failure."
+}
+```

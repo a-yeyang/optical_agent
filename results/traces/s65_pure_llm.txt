@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-12", "Node-13"],
+  "confidence": 0.97,
+  "reasoning": "Simultaneous critical LOS and OPR-ABNORMAL alarms at Node-12 (NJ-Princeton) and Node-13 (DC-CollegePark) indicate bidirectional signal loss between them — a hallmark of a physical fiber cut. All downstream AIS and R-LOF alarms (e.g., on LP-21, LP-24, LP-32 across multiple nodes) are consistent with upstream signal failure propagating through the optical mesh. Transient LOS at Node-11 and Node-7 suggest ripple effects or monitoring path dependencies, not primary failure points. No node-wide hardware or power failures are indicated; laser bias and BER warnings are secondary effects."
+}
+```

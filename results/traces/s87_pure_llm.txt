@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-7"],
+  "confidence": 0.95,
+  "reasoning": "Node-7 reports a Critical POWER-FAIL alarm at the exact same timestamp (11:27:00.000) as multiple downstream nodes (Node-8, Node-6, Node-0, Node-5) report simultaneous LOS — indicating loss of optical transmission originating from a common upstream source. Node-7 is the only node with a critical power failure; all other critical alarms (LOS) are downstream and time-synchronized, consistent with a sudden transmitter or line-card outage at Node-7. AIS alarms at Nodes 9, 1, 11, 4 further confirm upstream signal loss propagating through lightpaths dependent on Node-7’s output. Temperature, BER, and laser-bias warnings are secondary effects or unrelated transient conditions."
+}
+```

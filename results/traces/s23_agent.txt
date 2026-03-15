@@ -1,0 +1,18 @@
+The evidence shows a clear mutual LOS condition between Node-8 (PA-Pittsburgh) and Node-9 (GA-Atlanta), where both nodes report LOS alarms pointing directly at each other. According to reference knowledge [1], this mutual LOS is the strongest indicator of a fiber cut on the link between them.
+
+The other critical LOS alarms at Node-0 (WA-Seattle) and Node-10 (MI-AnnArbor) are isolated — we don't have evidence that their neighbors are reciprocally reporting LOS toward them. Node-0 connects to Nodes 1, 2, and 7; Node-10 connects to Nodes 3, 11, and 13 — none of those neighbors appear in the critical alarm list. Also, Node-7 (which connects to Node-0) only has a TEMP-HIGH warning, not LOS, ruling out a node failure there. Similarly, no neighbors of Node-10 report LOS, so its LOS is likely downstream of the primary fault or secondary/propagated.
+
+The co-occurrence of OPR-ABNORMAL with LOS at Nodes 8, 9, 0, and 10 further supports severe signal interruption (not gradual degradation), consistent with a physical break.
+
+No POWER-FAIL alarms are present anywhere, so node failure (reference [3]) is ruled out.
+
+Therefore, the root cause is a fiber cut between Node-8 and Node-9.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-8", "Node-9"],
+  "confidence": 0.95,
+  "reasoning": "Mutual LOS alarms between Node-8 and Node-9 confirm a fiber cut on their interconnecting link, per diagnostic rule [1]. No POWER-FAIL alarms exist, and other LOS alarms (Node-0, Node-10) lack reciprocal reports from their neighbors, indicating they are secondary effects or unrelated isolated issues."
+}
+```

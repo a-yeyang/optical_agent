@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-4"],
+  "confidence": 0.98,
+  "reasoning": "Node-4 reports POWER-FAIL at exactly the same timestamp as LOS alarms at all its immediate physical neighbors (Node-3, Node-5, Node-6), which is the diagnostic signature of a node equipment power failure per Reference Knowledge [3]. The AIS alarms downstream (e.g., at Node-10 and Node-13) are secondary indications propagating from the upstream fault — consistent with AIS behavior described in [2]. No pair of adjacent nodes report mutual LOS (ruling out fiber cut per [1]), and transient LOS at Node-0 and Node-9 are likely downstream effects or unrelated noise."
+}
+```

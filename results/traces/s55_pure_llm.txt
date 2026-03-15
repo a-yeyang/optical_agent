@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-1", "Node-2"],
+  "confidence": 0.92,
+  "reasoning": "Multiple geographically dispersed nodes (CA-PaloAlto, CA-SanDiego, UT-SaltLakeCity, TX-Houston, MI-AnnArbor) simultaneously report LOS and OPR-ABNORMAL at microsecond-level synchronization — indicative of a common upstream fiber break rather than independent node failures. Node-0 and Node-7 report AIS and R-LOF on lightpath LP-19, confirming downstream propagation of failure from an upstream point. Palo Alto (Node-1) and San Diego (Node-2) are adjacent coastal California nodes on likely eastbound fiber routes; their simultaneous LOS suggests a cut in the shared fiber segment between them or immediately upstream — consistent with known terrestrial fiber paths along I-5 corridor. No power supply, laser, or control-plane alarms (e.g., no 'NODE-OFFLINE', 'CPU-HIGH', 'TEMP-HIGH') are present to support node failure."
+}
+```

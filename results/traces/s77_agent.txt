@@ -1,0 +1,25 @@
+Perfect — mutual LOS confirmed on the link between Node-0 and Node-1. Per reference knowledge [2], this is the strongest indicator of a fiber cut.
+
+Now, what about the other Critical alarms?
+
+- Node-9 (GA-Atlanta): LOS (transient) — “transient” suggests it may be a brief disturbance or secondary effect; not sustained like Nodes 0/1.
+- Node-6 (NE-Lincoln): LOS (transient) — same reasoning.
+
+Also, Node-3 and Node-7 show AIS and R-LOF — consistent with downstream impact from upstream failures. For example:
+- Node-3 receives AIS on LP-4, LP-17, LP-26 → likely those lightpaths originate from or traverse Node-0/Node-1.
+- Node-7 shows AIS on LP-3/LP-6 and R-LOF — and Node-7 is a neighbor of Node-0 (per topology), so it may be receiving degraded/no signal from Node-0.
+
+No POWER-FAIL alarms appear in logs — so node failure (e.g., power outage or hardware death) is unlikely. All Critical alarms are LOS, not POWER-FAIL.
+
+Therefore, root cause is a fiber cut between Node-0 and Node-1.
+
+Confidence is high: mutual LOS at identical timestamps, direct adjacency confirmed, no conflicting POWER-FAIL evidence, and all other alarms cascade logically downstream.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [0, 1],
+  "confidence": 0.98,
+  "reasoning": "Node-0 and Node-1 are mutual physical neighbors and both report simultaneous Critical LOS alarms pointing at each other — definitive signature of a fiber cut per diagnostic rule [2]. No POWER-FAIL alarms present, and all AIS/R-LOF alarms downstream are consistent with cascading effects from this primary fault."
+}
+```

@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-5"],
+  "confidence": 0.95,
+  "reasoning": "Node-5 (TX-Houston) reports a critical POWER-FAIL alarm at the exact same timestamp (11:29:00.000) as multiple downstream nodes report LOS — a hallmark of upstream signal loss. Node-5 is a likely hub or upstream transmitter for paths terminating in Node-13, Node-9, Node-4, Node-2, etc. The simultaneous LOS across geographically dispersed nodes (DC, GA, CO, CA) suggests a common upstream source failure rather than distributed fiber cuts. AIS alarms at Nodes 12, 0, 6, and 7 further confirm upstream signal degradation/loss on specific lightpaths (LP-30, LP-4, LP-18), consistent with Node-5 being a key transponder or ROADM node feeding those paths. Transient LOS at Nodes 10 and 1 (11:29:00.429–0.443) may reflect propagation delay or recovery attempts. No correlated fiber-cut indicators (e.g., bidirectional LOS pairs on adjacent nodes) are present."
+}
+```

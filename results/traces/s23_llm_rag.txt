@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-8", "Node-9"],
+  "confidence": 0.95,
+  "reasoning": "Node-8 and Node-9 both report simultaneous LOS alarms pointing at each other (per log timestamps within 50ms), satisfying the diagnostic rule in [1] for a fiber cut between adjacent nodes. Both also report co-occurring OPR-ABNORMAL alarms, confirming severe signal interruption (not gradual degradation) per [2]. Other LOS alarms (e.g., Node-10, Node-0) are downstream or upstream effects — Node-10’s LOS likely stems from loss of signal from Node-9 (if topology is linear or tree-like), and Node-0’s LOS is isolated and paired with OPR-ABNORMAL but lacks a reciprocal LOS from its direct neighbor, so it's not part of the primary fault pair. No POWER-FAIL alarm is present, ruling out node failure per [3]."
+}
+```

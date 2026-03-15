@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-11", "Node-8"],
+  "confidence": 0.92,
+  "reasoning": "Multiple geographically dispersed nodes (NY-Ithaca, PA-Pittsburgh, NE-Lincoln, CO-Boulder) report simultaneous LOS or transient LOS at microsecond-level synchronization — indicative of a common upstream failure point. Node-11 and Node-8 both show persistent Critical LOS (not transient), and both exhibit correlated Major OPR-ABNORMAL (optical power abnormal), suggesting bidirectional signal loss on the same fiber span between them. AIS alarms downstream (e.g., Node-7, Node-0, Node-1, Node-10) on lightpaths LP-27 and LP-15 indicate propagation of failure from upstream — consistent with a physical break in the fiber link connecting Node-11 and Node-8, which lies on the primary path for those lightpaths. No node shows isolated hardware faults (e.g., no widespread TEMP-HIGH, LASER-BIAS-HIGH, or BER-TH-CROSS as primary alarms); the single TEMP-HIGH at Node-1 is secondary and time-aligned with AIS, confirming it's a consequence, not cause."
+}
+```

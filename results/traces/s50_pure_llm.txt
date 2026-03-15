@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-11", "Node-12"],
+  "confidence": 0.95,
+  "reasoning": "LOS alarms occur simultaneously at Node-11 and Node-12, along with correlated OPR-ABNORMAL (optical power abnormal) alarms at both nodes — a classic signature of bidirectional fiber cut between them. Other affected nodes (Node-7, Node-9) show delayed LOS/OPR alarms, indicating cascading signal loss downstream/upstream due to the break in the primary optical path between Node-11 and Node-12. Node-0's LASER-BIAS-HIGH and Node-12's BER-TH-CROSS are secondary effects or unrelated minor issues; they lack simultaneity and critical severity, reducing their likelihood as root cause."
+}
+```

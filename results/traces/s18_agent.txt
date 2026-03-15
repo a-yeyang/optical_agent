@@ -1,0 +1,19 @@
+Looking at the evidence, I have identified a clear pattern:
+
+- Node-1 and Node-2 show mutual LOS alarms pointing at each other, and the link status check confirmed "MUTUAL LOS DETECTED -- high probability of fiber cut on this link!"
+- According to the diagnosis rules [2], when TWO adjacent nodes both report LOS alarms pointing at each other, it strongly indicates a fiber cut on the link between them.
+
+The other nodes (4, 7, and 9) also have LOS alarms, but they don't show mutual LOS with any specific neighbor in the data I've gathered. However, the key diagnostic pattern is the mutual LOS between Node-1 and Node-2, which is the textbook indicator of a fiber cut.
+
+The OPR-ABNORMAL alarms co-occurring with LOS on these nodes further support a complete signal interruption rather than gradual degradation, consistent with a fiber cut.
+
+There's no evidence of POWER-FAIL alarms, so this is not a node failure scenario [3].
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-1", "Node-2"],
+  "confidence": 0.95,
+  "reasoning": "Node-1 and Node-2 show mutual LOS alarms pointing at each other, which according to diagnostic rule [2] strongly indicates a fiber cut on the link between them. The check_link_status confirmed mutual LOS detection."
+}
+```

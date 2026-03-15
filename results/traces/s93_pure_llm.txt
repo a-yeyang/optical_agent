@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-7"],
+  "confidence": 0.98,
+  "reasoning": "Node-7 reports a critical POWER-FAIL alarm at the exact same timestamp (11:33:00.000) as the first wave of LOS and AIS alarms across the network. POWER-FAIL is a root-level equipment failure that would immediately disrupt all downstream optical transmission, explaining the simultaneous LOS at geographically dispersed nodes (Node-0, Node-4, Node-5, Node-6, Node-8) and widespread AIS alarms (indicating upstream signal loss on multiple lightpaths). Transient LOS at Nodes-4 and -5 suggest brief propagation effects or recovery attempts, but the timing correlation and severity of POWER-FAIL at Node-7 — a central node likely in the optical path — strongly indicate it as the primary failure point, not a distributed fiber cut."
+}
+```

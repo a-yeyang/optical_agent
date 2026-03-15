@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-12"],
+  "confidence": 0.95,
+  "reasoning": "Node-12 reports a Critical POWER-FAIL alarm at the exact same timestamp as multiple downstream LOS alarms across geographically dispersed nodes (Node-7, Node-13, Node-8, Node-11, Node-5), indicating it is a central hub whose failure caused cascading signal loss. Additional warnings on Node-12 (BER-TH-CROSS, LASER-BIAS-HIGH) and its unique power failure — unlike transient LOS elsewhere — confirm it is the originating fault point, not a fiber cut (which would typically affect only adjacent nodes in a linear path)."
+}
+```

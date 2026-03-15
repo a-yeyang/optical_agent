@@ -1,0 +1,14 @@
+Node-0 and Node-12 are not neighbors of each other or of Node-4/Node-6, so their LOS alarms are likely secondary effects or separate issues. However, looking at the alarm log pattern, I notice there are multiple AIS alarms at Node-3, Node-5, and Node-13, which are downstream from various paths. According to diagnostic rule [3], AIS is a downstream-propagated signal that indicates the fault is upstream.
+
+The mutual LOS between Node-4 and Node-6 is the strongest evidence of a fiber cut, and it's the most direct root cause indicator. The other LOS alarms at Node-0 and Node-12 might be related to the same event if they're part of interconnected paths, but the mutual LOS between 4 and 6 is definitive for a fiber cut on that specific link.
+
+Given that the mutual LOS detection is explicit in the link status check and matches the diagnostic rule perfectly, I can confidently identify the root cause.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [4, 6],
+  "confidence": 0.95,
+  "reasoning": "Node-4 and Node-6 are direct neighbors with mutual LOS alarms pointing at each other (Node-4's LOS is 'on port toward Node-6' and Node-6's LOS is 'on port toward Node-4'). The link status check confirmed mutual LOS, which is the definitive signature of a fiber cut according to diagnostic rule [1]."
+}
+```

@@ -1,0 +1,21 @@
+The alarm logs show a synchronized onset of critical LOS (Loss of Signal) alarms at Node-8 (PA-Pittsburgh) and Node-12 (NJ-Princeton) at nearly identical timestamps (~11:08:00.02–0.046), followed by AIS (Alarm Indication Signal) at downstream nodes (Node-9, Node-7) on specific lightpaths (LP-36, LP-20, LP-38), and transient LOS at Node-10 and Node-13. AIS indicates upstream signal failure — i.e., the node *receiving* AIS has lost its incoming optical signal from the preceding node in the path. Crucially:
+
+- Node-8 and Node-12 both report **simultaneous critical LOS**, not just OPR-ABNORMAL or transient events.
+- Node-8 and Node-12 are geographically distant (Pittsburgh ↔ Princeton), but both are major optical hubs — and their simultaneous LOS strongly suggests a **common upstream failure point or a fiber cut between them**, rather than independent node failures.
+- Node-9 (Atlanta) reports AIS *from upstream* on LP-36 — meaning the signal *to* Node-9 is lost, implying the break is upstream of Node-9 *on that lightpath*. Similarly, Node-7 (Champaign) reports AIS on LP-20 and LP-38 — again pointing to upstream signal loss.
+- Transient LOS at Node-10 (Ann Arbor) and Node-13 (College Park) suggest ripple effects or secondary impacts — consistent with a primary fiber disruption propagating through mesh paths.
+- No node shows self-reported hardware failure (e.g., LASER-OFF, FAN-FAIL, PSU-FAIL); the only non-optical alarm is a warning at Node-5 (Houston) — unrelated in time and type (LASER-BIAS-HIGH is gradual, not correlated with the 11:08:00 cascade).
+- OPR-ABNORMAL at Node-8 and Node-12 is secondary to LOS (no signal → no power to measure), not the root cause.
+
+The simultaneity and geographic separation of LOS at Node-8 and Node-12 imply they are on opposite ends of a severed fiber link — i.e., the fiber between them is cut. In a typical mesh topology, Pittsburgh (Node-8) and Princeton (Node-12) are known interconnection points on the East Coast backbone; a single fiber cut between them would cause immediate bidirectional LOS at both ends and trigger AIS downstream on affected lightpaths traversing that span.
+
+Thus, root cause is a **fiber cut between Node-8 and Node-12**.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-8", "Node-12"],
+  "confidence": 0.97,
+  "reasoning": "Simultaneous critical LOS alarms at Node-8 and Node-12 indicate bidirectional signal loss on the fiber span between them; downstream AIS alarms on multiple lightpaths (LP-36, LP-20, LP-38) confirm upstream signal failure consistent with a physical fiber cut; no evidence of node-level hardware failure."
+}
+```

@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [4, 6],
+  "confidence": 0.95,
+  "reasoning": "Node-4 and Node-6 both report mutual LOS alarms pointing at each other, and the link status check confirms mutual LOS detection between them. This is the strongest indicator of a fiber cut according to reference knowledge [1]. The other LOS alarms at Node-2 and Node-12 are likely downstream effects or separate issues, but the mutual LOS between Node-4 and Node-6 is definitive evidence of a fiber cut on that specific link. No POWER-FAIL alarms are present, ruling out node failure as the primary cause."
+}
+```

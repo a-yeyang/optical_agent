@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [0, 2],
+  "confidence": 0.95,
+  "reasoning": "Node-0 (WA-Seattle) and Node-2 (CA-SanDiego) both report mutual LOS alarms pointing directly at each other, and the link status check confirms MUTUAL LOS DETECTED. This is the strongest indicator of a fiber cut between these two nodes according to reference knowledge [1]. The other LOS alarms (Node-1, Node-11, Node-10) are likely downstream effects or part of separate failure domains, but only the Node-0/Node-2 pair shows the definitive mutual LOS pattern that uniquely identifies a physical fiber break."
+}
+```

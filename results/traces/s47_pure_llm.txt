@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-1", "Node-3"],
+  "confidence": 0.92,
+  "reasoning": "Multiple geographically dispersed nodes (CA-PaloAlto, UT-SaltLakeCity, NE-Lincoln, DC-CollegePark, GA-Atlanta) simultaneously report LOS and OPR-ABNORMAL at identical microsecond timestamps, indicating a common upstream failure. AIS alarms propagate downstream from Node-0 (WA-Seattle), Node-4 (CO-Boulder), Node-7 (IL-Champaign), and Node-8 (PA-Pittsburgh) on lightpaths LP-12, LP-13, and LP-16 — suggesting those lightpaths originate from or traverse a common fiber segment. Node-1 and Node-3 are the westernmost nodes reporting LOS; no alarms occur west of Node-1 (e.g., Node-0 shows only AIS, not LOS), and Node-3 is adjacent to Node-1 in typical transcontinental optical topology (e.g., CA → UT). The simultaneous, synchronized LOS across multiple independent paths strongly implies a physical fiber cut between Node-1 and Node-3, severing all lightpaths traversing that span."
+}
+```

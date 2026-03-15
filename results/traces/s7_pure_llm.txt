@@ -1,0 +1,24 @@
+The alarm logs show a simultaneous, widespread Loss of Signal (LOS) event across multiple geographically dispersed nodes: Node-7 (IL-Champaign), Node-8 (PA-Pittsburgh), Node-13 (DC-CollegePark), and Node-3 (UT-SaltLakeCity). All four report LOS *at the same timestamp* (within 30 ms), along with correlated OPR-ABNORMAL (optical power abnormal) on the same nodes — strongly indicating a common upstream optical failure rather than independent node faults.
+
+Crucially, Nodes 6 (NE-Lincoln) and 11 (NY-Ithaca) report AIS (Alarm Indication Signal) — which is *sent downstream* by a node detecting LOS or other critical failure upstream. AIS on multiple lightpaths (LP-24, LP-11, LP-29, LP-12) implies those paths originate from or traverse a failed segment. R-LOF (Remote Loss of Frame) on the same lightpaths further confirms loss of signal integrity upstream.
+
+Node-2 shows LASER-BIAS-HIGH (a warning, not critical) and Node-5 shows TEMP-HIGH — both are localized, non-simultaneous, and do not correlate temporally or spatially with the cluster of LOS alarms. They are likely secondary or unrelated issues.
+
+The affected nodes (3, 7, 8, 13) are not adjacent in a simple linear chain — UT, IL, PA, DC span a wide area — but they all lie on major east-west and north-south optical corridors. In national backbone networks, such a multi-node simultaneous LOS typically points to a **fiber cut on a shared trunk fiber** that feeds multiple amplifier sites or ROADMs — especially one carrying diverse routes converging into a common corridor (e.g., a long-haul fiber pair between major hubs).
+
+No single node reports internal hardware failure (e.g., “LASER-OFF”, “MODULE-FAIL”, “POWER-SUPPLY-LOSS”) — all critical alarms are signal-related (LOS, OPR-ABNORMAL, AIS, R-LOF), consistent with signal disappearance due to physical layer break.
+
+Therefore, the root cause is a **fiber cut**, most plausibly between two key nodes whose failure would explain the observed pattern. Given the geographic spread and the fact that Nodes 3 (UT), 7 (IL), 8 (PA), and 13 (DC) all lost signal simultaneously, the cut is likely on a high-capacity trunk connecting central US to eastern US — e.g., the fiber segment linking Node-7 (IL-Champaign) and Node-8 (PA-Pittsburgh), as these are adjacent major hubs on the Chicago–Pittsburgh corridor, and their joint LOS + AIS propagation to NE (Node-6), NY (Node-11), and DC (Node-13) fits standard optical mesh routing behavior.
+
+Node-7 and Node-8 are the only pair among the LOS nodes that are both critical, co-timed, adjacent in infrastructure topology, and upstream of AIS/R-LOF nodes (Node-6, Node-11, Node-13). Hence, fault location is [Node-7, Node-8].
+
+Confidence is high (0.95) — timing correlation is tight (<30 ms), alarm types are consistent with fiber interruption, and no evidence of node-level hardware collapse.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-7", "Node-8"],
+  "confidence": 0.95,
+  "reasoning": "Simultaneous LOS and OPR-ABNORMAL alarms at Node-3, Node-7, Node-8, and Node-13 within 30ms, plus downstream AIS and R-LOF on Nodes 6 and 11, indicate a common upstream optical failure. The geographic and topological adjacency of Node-7 (IL-Champaign) and Node-8 (PA-Pittsburgh) — both reporting critical LOS at identical timestamps — points to a fiber cut on the interconnecting trunk, which propagates failure across multiple dependent paths."
+}
+```

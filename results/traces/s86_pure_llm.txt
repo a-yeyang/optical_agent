@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-1"],
+  "confidence": 0.98,
+  "reasoning": "Node-1 (CA-PaloAlto) reports a Critical POWER-FAIL alarm at the exact same timestamp as all downstream LOS and AIS alarms begin. POWER-FAIL is a root-level equipment failure that would immediately terminate transmission, causing immediate LOS at adjacent nodes (Node-0, Node-2, Node-3) and propagating AIS alarms downstream across multiple lightpaths (LP-9, LP-10, LP-27, LP-36) — consistent with upstream signal loss from Node-1, which likely serves as a hub or upstream transmitter for those paths. No concurrent fiber-cut indicators (e.g., bidirectional LOS on a single link pair without power/LOS at an endpoint) are present; all LOS/AIS originate downstream of Node-1, and no other node shows primary hardware failure (e.g., POWER-FAIL or LASER-OFF)."
+}
+```

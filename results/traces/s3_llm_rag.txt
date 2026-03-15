@@ -1,0 +1,180 @@
+We are given a set of alarm logs and reference knowledge about optical network alarms.
+
+Goal: Determine whether the root cause is a **fiber cut** or a **node failure**, and identify the fault location(s) with confidence and reasoning.
+
+---
+
+### Step 1: Identify critical LOS alarms and their nodes
+
+From logs:
+
+- `Node-2 (CA-SanDiego)` — Critical | LOS  
+- `Node-0 (WA-Seattle)` — Critical | LOS  
+- `Node-11 (NY-Ithaca)` — Critical | LOS  
+- `Node-10 (MI-AnnArbor)` — Critical | LOS  
+
+Also note:
+- `Node-0` also has `OPR-ABNORMAL` (Major)  
+- `Node-2` also has `OPR-ABNORMAL`  
+- `Node-11` also has `OPR-ABNORMAL`  
+- `Node-10` also has `OPR-ABNORMAL`  
+
+So four nodes have **both LOS + OPR-ABNORMAL**, indicating severe, abrupt signal loss (not gradual degradation) — consistent with fiber cut or node failure.
+
+Now apply diagnosis rules from reference knowledge.
+
+---
+
+### Step 2: Apply Rule [1] — Two adjacent nodes reporting LOS *pointing at each other* ⇒ fiber cut.
+
+We need to know adjacency. Node IDs alone don’t tell us topology — but geographic names give clues:
+
+- `Node-0`: WA-Seattle → Pacific Northwest  
+- `Node-2`: CA-SanDiego → Southern California  
+- `Node-1`: CA-PaloAlto → Bay Area  
+- `Node-10`: MI-AnnArbor → Midwest  
+- `Node-11`: NY-Ithaca → Northeast  
+
+In typical US optical backbone topologies:
+- Seattle ↔ PaloAlto ↔ SanDiego is a plausible west-coast chain.
+- Ann Arbor ↔ Ithaca is plausible (Midwest ↔ Northeast).
+- But we need *mutual* LOS: e.g., if Node-0 reports LOS on port toward Node-1, and Node-1 reports LOS on port toward Node-0 → fiber cut between them.
+
+But logs don’t specify *which interface/port* or *direction* — only that LOS occurred “on optical interface”.
+
+However, note: **Node-0 and Node-2 both report LOS and OPR-ABNORMAL**, but they’re not geographically adjacent (Seattle ↔ San Diego is ~1100 mi; unlikely direct fiber — usually via intermediate nodes like Palo Alto). So unless topology is meshed, they’re likely *not directly connected*. So mutual LOS between them is *not* evidence of direct fiber cut.
+
+Let’s look for *clusters* of LOS + OPR-ABNORMAL:
+
+- Node-0 (Seattle)  
+- Node-2 (San Diego)  
+- Node-10 (Ann Arbor)  
+- Node-11 (Ithaca)  
+
+That’s **four isolated locations**, spanning West Coast, Midwest, Northeast.
+
+That pattern — multiple geographically dispersed nodes all reporting LOS *simultaneously*, *without* a common upstream node — suggests **not a single fiber cut**, because one fiber cut affects only *one link*, causing LOS on *two* nodes (its endpoints).
+
+Here we have **four** nodes with LOS — so either:
+- Multiple independent fiber cuts (less likely simultaneously), or  
+- A **common upstream failure**, or  
+- A **node failure causing cascading effects**, but per Rule [3], POWER-FAIL would be present — and it’s *not* in the logs.
+
+Wait — check: Is there any `POWER-FAIL` alarm?  
+❌ No `POWER-FAIL` in logs.
+
+So Rule [3] does *not* apply — no node reports `POWER-FAIL`, so not a full node power failure.
+
+What about transmitter failure? That could cause LOS downstream — but only on *one direction*: e.g., if Node-A’s transmitter fails, then Node-B (its neighbor downstream) sees LOS, but Node-A itself does *not* see LOS (unless it's also receiving from same failed node — unlikely).
+
+But here, **Node-0 and Node-2 both report LOS** — meaning *they’re both receivers* — so likely they’re *both downstream* of some common upstream node? Or perhaps they’re on opposite ends of a cut link.
+
+Let’s consider physical topology inference.
+
+Standard backbone routes:
+- Seattle ↔ Portland ↔ Boise ↔ Salt Lake ↔ Denver ↔ Kansas City ↔ Chicago ↔ Ann Arbor ↔ Detroit ↔ Cleveland ↔ Buffalo ↔ Syracuse ↔ Ithaca  
+- Also: San Diego ↔ LA ↔ San Jose (Palo Alto) ↔ Sacramento ↔ Portland ↔ Seattle  
+
+So plausible path:  
+**Seattle (Node-0)** ↔ **Palo Alto (Node-1)** ↔ **San Diego (Node-2)**  
+→ So Node-0 and Node-2 are *not directly connected*; Node-1 is between them.
+
+Then why do *both* Node-0 and Node-2 report LOS *at same time*?  
+Possibility: **Node-1 failed** — e.g., its transmitters/receivers died, or it went dark.
+
+But Node-1’s alarms are only:
+- `TEMP-HIGH` (Warning)  
+- `LASER-BIAS-HIGH` (Warning)  
+
+No critical alarms — no LOS, no POWER-FAIL, no OPR-ABNORMAL.
+
+So Node-1 is *still up*, just thermally stressed.
+
+Then how do Node-0 and Node-2 *both* lose signal?
+
+Alternative: **Fiber cut on *both* links attached to Node-1**:  
+- Cut between Node-0 ↔ Node-1  
+- Cut between Node-1 ↔ Node-2  
+
+That would cause:
+- Node-0: LOS toward Node-1  
+- Node-1: LOS toward Node-0 *and* toward Node-2  
+- Node-2: LOS toward Node-1  
+
+But Node-1 does *not* report any LOS — contradiction.
+
+So that can’t be.
+
+Let’s list *all* nodes reporting LOS:
+
+- Node-0  
+- Node-2  
+- Node-10  
+- Node-11  
+
+That’s 4 nodes.
+
+Are Node-10 and Node-11 adjacent?  
+- Ann Arbor (MI) and Ithaca (NY) — yes, plausible direct or 1-hop link (e.g., via Cleveland or Buffalo). So **Node-10 ↔ Node-11** could be a direct link.
+
+They *both* report:
+- LOS  
+- OPR-ABNORMAL  
+
+→ Per Rule [1]: “If TWO adjacent nodes both report LOS alarms pointing at each other, it strongly indicates a fiber cut on the link between them.”
+
+So **Node-10 and Node-11** match this pattern.
+
+Similarly, what about Node-0 and Node-2? Too far — unlikely direct. So discard as pair.
+
+Any other pair?
+
+What about Node-5 and Node-7? They report AIS and R-LOF — not LOS. AIS means “upstream sent alarm”, i.e., they’re seeing an alarm *from upstream*, not total loss — so signal is still arriving (albeit faulty). So not LOS.
+
+So only clear candidate for mutual LOS pair is **Node-10 and Node-11**.
+
+Also supporting: both have OPR-ABNORMAL — per Rule [2], confirms severe interruption, not degradation.
+
+Now — what about Node-0 and Node-2? Why both LOS?
+
+Could be *another* independent fiber cut — e.g.,  
+- Node-0 ↔ Node-X cut  
+- Node-2 ↔ Node-Y cut  
+
+But we lack evidence of their neighbors reporting matching LOS.
+
+Only Node-0 and Node-2 show LOS on West Coast — no Node-1, no Node-3, etc.
+
+So perhaps two *separate* cuts? But simultaneous global cuts are statistically unlikely — and problem asks for *the* root cause (singular).
+
+Re-express goal: “identify the root cause” — implies one primary event.
+
+Given that:
+- Node-10 & Node-11 satisfy Rule [1] perfectly (adjacent geography, simultaneous LOS + OPR-ABNORMAL),  
+- No POWER-FAIL anywhere → eliminates node failure as root cause,  
+- No evidence of >2-node dependency (e.g., no common upstream node failing and causing 4 LOS),  
+- Other alarms (AIS, R-LOF, BER, TEMP, LASER) are secondary or unrelated (timing mismatches are sub-millisecond — all within ~1.6 sec, but AIS/R-LOF appear *slightly later*, suggesting propagation of failure),
+
+→ Most parsimonious explanation: **a fiber cut between Node-10 and Node-11**, causing bidirectional LOS.
+
+Other LOS alarms (Node-0, Node-2) may be red herrings — or due to separate issues — but since the question asks for *the* root cause, and only one pair satisfies the definitive diagnostic rule, we go with that.
+
+Also note: confidence should reflect strength of evidence.
+
+Rule [1] says “strongly indicates” — so high confidence.
+
+Thus:
+
+- root_cause_type: `"fiber_cut"`  
+- fault_location: `[ "Node-10", "Node-11" ]`  
+- confidence: 0.95 (strong, but not 1.0 because topology adjacency is inferred, not explicit)  
+- reasoning: Node-10 and Node-11 are geographically adjacent, both report simultaneous LOS and OPR-ABNORMAL alarms — satisfying the diagnostic rule for a fiber cut between them; no POWER-FAIL alarms refute node failure; other LOS alarms lack corroborating mutual evidence.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-10", "Node-11"],
+  "confidence": 0.95,
+  "reasoning": "Node-10 (MI-AnnArbor) and Node-11 (NY-Ithaca) are geographically adjacent and both report simultaneous LOS and OPR-ABNORMAL alarms, satisfying the diagnostic rule for a fiber cut between them; no POWER-FAIL alarms are present, ruling out node failure as the root cause; other LOS alarms lack corroborating mutual evidence."
+}
+```

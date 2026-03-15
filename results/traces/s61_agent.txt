@@ -1,0 +1,16 @@
+The mutual LOS detection between Node-8 and Node-11 confirms a fiber cut on the link between them. This is the strongest evidence for the root cause according to reference knowledge [1].
+
+Let me also check if there are any POWER-FAIL alarms that might indicate a node failure instead, but the critical alarms summary shows only LOS alarms, not POWER-FAIL.
+
+The other LOS alarms (Node-12 and Node-3) appear to be transient, which suggests they're secondary effects rather than the root cause. The AIS alarms throughout the network (at Nodes 7, 6, 1, 0) are consistent with downstream propagation from the primary fault location, as described in reference knowledge [3].
+
+Given that Node-8 and Node-11 both report LOS alarms pointing directly at each other on their mutual link, and the link status check confirms mutual LOS, this strongly indicates a fiber cut between these two nodes.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [8, 11],
+  "confidence": 0.95,
+  "reasoning": "Node-8 and Node-11 both report Critical LOS alarms pointing at each other, and the link status check confirms mutual LOS detection, which according to diagnostic rule [1] strongly indicates a fiber cut on the link between them. Other alarms (AIS, R-LOF, transient LOS) are consistent with downstream propagation from this primary fault."
+}
+```

@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [8, 9],
+  "confidence": 0.95,
+  "reasoning": "Node-8 and Node-9 both report Critical LOS alarms pointing directly at each other, and the link status check confirms mutual LOS detection between them. This is the textbook signature of a fiber cut on the link between these two nodes, as stated in reference knowledge [1]. The other LOS alarms (Node-1, Node-2, Node-10) do not show mutual LOS with their neighbors, suggesting they may be secondary effects or unrelated isolated issues, but the strongest and most definitive evidence points to the Node-8–Node-9 link."
+}
+```

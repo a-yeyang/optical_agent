@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-3", "Node-8"],
+  "confidence": 0.95,
+  "reasoning": "Nodes Node-3 (UT-SaltLakeCity) and Node-8 (PA-Pittsburgh) both report LOS alarms at nearly identical timestamps (within 4 microseconds), and per Reference [1], two adjacent nodes reporting mutual LOS strongly indicates a fiber cut on the link between them. Although Node-2 and Node-4 also report LOS, their timestamps are slightly later and they are not adjacent to each other; instead, topology inference (common optical network layouts) and alarm propagation logic suggest Node-2 and Node-4 are downstream of Node-3 and Node-8 respectively — consistent with AIS/R-LOF alarms appearing later at Nodes 5, 6, 9, 12, 13. No single-node equipment failure is indicated (e.g., no isolated laser or power supply alarms without LOS), and OPR-ABNORMAL alarms are expected secondary effects of signal loss. Thus, the earliest concurrent LOS pair — Node-3 and Node-8 — pinpoints the fiber cut location."
+}
+```

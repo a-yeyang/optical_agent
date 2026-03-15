@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-10", "Node-13"],
+  "confidence": 0.95,
+  "reasoning": "Nodes Node-10 (MI-AnnArbor) and Node-13 (DC-CollegePark) both report LOS and OPR-ABNORMAL alarms simultaneously. Per Rule [1], when two adjacent nodes report mutual LOS alarms, it strongly indicates a fiber cut on the link between them. Although adjacency isn't explicitly stated in the logs, the co-occurrence of LOS + OPR-ABNORMAL on *only these two nodes* — and *not* on other nodes reporting isolated LOS (e.g., Node-6 and Node-1, which also show OPR-ABNORMAL but are not paired) — suggests they are directly connected and experiencing reciprocal signal loss. In contrast, Node-6 and Node-1 each have LOS+OPR-ABNORMAL but no corresponding mutual alarm from a partner node; their alarms may be secondary or due to other causes, but lack the diagnostic pairing required for fiber-cut confirmation. Node-5’s AIS and R-LOF are downstream effects consistent with upstream fiber interruption. No POWER-FAIL alarm is present, ruling out node failure per Rule [3]."
+}
+```

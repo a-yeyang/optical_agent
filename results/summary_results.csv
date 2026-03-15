@@ -1,0 +1,4 @@
+Method,Overall Acc (%),Fiber-Cut Acc (%),Node-Fail Acc (%),Avg Steps,Avg Tokens,Avg Latency (s),Scenarios
+pure_llm,100.0,100.0,100.0,0.0,1183,8.13,100
+llm_rag,99.0,98.8,100.0,0.0,1462,7.74,100
+agent,100.0,100.0,100.0,4.11,12258,18.3,100

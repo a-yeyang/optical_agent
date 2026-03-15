@@ -1,0 +1,12 @@
+The link status confirms that Node-11 has LOS pointing at Node-8, but Node-8 itself doesn't have LOS (it has POWER-FAIL instead). This is consistent with a node failure scenario, not a fiber cut. In a fiber cut scenario, both ends would typically report LOS toward each other.
+
+Since Node-8 has POWER-FAIL and all its 4 neighbors (7, 9, 11, 12) report LOS toward it, this is a classic node failure case.
+
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": [8],
+  "confidence": 0.98,
+  "reasoning": "Node-8 (PA-Pittsburgh) reports POWER-FAIL alarm, and all 4 of its physical neighbors (Nodes 7, 9, 11, 12) report LOS alarms specifically pointing toward Node-8. This matches the diagnostic pattern for node equipment failure where power loss causes signal loss on all outgoing links."
+}
+```

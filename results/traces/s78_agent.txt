@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [12, 13],
+  "confidence": 0.95,
+  "reasoning": "Node-12 (NJ-Princeton) and Node-13 (DC-CollegePark) are direct neighbors and both report mutual LOS alarms — each detecting Loss of Signal on the port facing the other. This is the strongest diagnostic indicator of a fiber cut between them, per Reference Knowledge [1]. The check_link_status confirmed MUTUAL LOS DETECTED. Other LOS alarms (Node-6, Node-8) are transient and lack mutual confirmation with their neighbors, making them likely secondary effects or unrelated intermittent issues. AIS alarms downstream (e.g., on LP-7 and LP-20) are consistent with upstream signal loss propagating through the network, further supporting that the root fault is localized to the Node-12–Node-13 link."
+}
+```

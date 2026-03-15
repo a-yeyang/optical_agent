@@ -1,0 +1,23 @@
+Looking at the alarm logs, I need to identify the root cause using the diagnostic rules from the reference knowledge.
+
+Key observations:
+- Multiple nodes report LOS alarms: Node-0 (WA-Seattle), Node-1 (CA-PaloAlto), Node-10 (MI-AnnArbor), Node-5 (TX-Houston), Node-13 (DC-CollegePark)
+- Node-0 and Node-1 both report LOS alarms at nearly identical timestamps (10:11:00.002 and 10:11:00.014)
+- According to Reference [1], if TWO adjacent nodes both report LOS alarms pointing at each other, it strongly indicates a fiber cut on the link between them
+- Node-0 (WA-Seattle) and Node-1 (CA-PaloAlto) are geographically adjacent (West Coast cities) and would likely be connected in a network topology
+- The other LOS alarms (Node-10, Node-5, Node-13) are scattered across different regions (Michigan, Texas, DC), suggesting they're downstream effects rather than independent failures
+- There are multiple AIS alarms (Node-7, Node-3, Node-6) which according to Reference [3] are secondary alarms that propagate downstream from an original fault
+- There are R-LOF alarms (Node-6, Node-3) which according to Reference [2] are tertiary alarms that appear downstream after AIS
+
+The pattern shows Node-0 and Node-1 both reporting LOS simultaneously, which is the classic signature of a fiber cut between them. The other LOS alarms at geographically distant locations are likely due to the network topology where these nodes might be receiving signals that ultimately originate from or pass through the Seattle-Palo Alto link.
+
+The confidence is high because this matches the exact diagnostic rule in Reference [1] for identifying fiber cuts.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-0", "Node-1"],
+  "confidence": 0.95,
+  "reasoning": "Node-0 (WA-Seattle) and Node-1 (CA-PaloAlto) both report LOS alarms at nearly identical timestamps (10:11:00.002 and 10:11:00.014), satisfying the diagnostic rule that two adjacent nodes reporting mutual LOS alarms indicates a fiber cut on the link between them."
+}
+```

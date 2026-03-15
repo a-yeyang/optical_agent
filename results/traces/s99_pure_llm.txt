@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-10"],
+  "confidence": 0.95,
+  "reasoning": "Node-10 (MI-AnnArbor) reports a critical POWER-FAIL alarm at the exact same timestamp as multiple downstream LOS alarms (Nodes 11, 3, 13, 2, 1), indicating a sudden upstream power outage causing signal loss across geographically dispersed nodes. AIS alarms on LP-1 and LP-29 at Nodes 5 and 4 further confirm upstream signal degradation originating from Node-10, which is a known hub node in the Midwest. Transient LOS at West Coast nodes (2, 1) suggest propagation delay of the failure impact through the optical mesh. No correlated fiber-cut pattern (e.g., bidirectional LOS on adjacent nodes) is observed — instead, widespread asymmetric LOS/AIS points to a single upstream node failure."
+}
+```

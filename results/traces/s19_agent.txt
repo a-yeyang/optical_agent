@@ -1,0 +1,14 @@
+The mutual LOS detection between Node-2 and Node-5 confirms a fiber cut on the link between them. This explains why we see cascading AIS and R-LOF alarms downstream - these are secondary alarms propagating from the original fiber cut.
+
+The other critical LOS alarms at nodes 4, 6, and 12 are likely due to the same fiber cut affecting multiple lightpaths that traverse this critical link, or they could be secondary effects. But the mutual LOS between Node-2 and Node-5 is the clearest and most direct evidence of a fiber cut.
+
+According to the reference knowledge, LOS is the most critical alarm and mutual LOS between adjacent nodes is the strongest indicator of a fiber cut. The AIS and R-LOF alarms are downstream propagation effects and should not be treated as root causes.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [2, 5],
+  "confidence": 0.95,
+  "reasoning": "Node-2 and Node-5 both report mutual LOS alarms pointing directly at each other, and topology confirms they are adjacent neighbors. The check_link_status tool confirmed mutual LOS detection, which is the strongest indicator of a fiber cut according to diagnostic rules."
+}
+```

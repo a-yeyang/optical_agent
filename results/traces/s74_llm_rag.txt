@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-0", "Node-1"],
+  "confidence": 0.95,
+  "reasoning": "Node-0 and Node-1 both report mutual LOS alarms at nearly identical timestamps, and both also report OPR-ABNORMAL on the same ports — satisfying the diagnosis rule in [1] for a fiber cut between two adjacent nodes. The transient LOS on Node-5 and unrelated warnings (TEMP-HIGH, LASER-BIAS-HIGH, BER-TH-CROSS) on other nodes are not correlated in time or type, indicating they are secondary or coincidental events."
+}
+```

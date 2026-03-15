@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-5", "Node-6"],
+  "confidence": 0.95,
+  "reasoning": "Nodes Node-5 (TX-Houston) and Node-6 (NE-Lincoln) both report simultaneous, time-synchronized Critical LOS alarms — a hallmark of a bidirectional fiber cut between them per Reference [2]. No other pair of adjacent nodes shows mutual LOS; all other LOS alarms (e.g., Node-13, Node-11, Node-2) are isolated and likely downstream effects or unrelated faults. AIS and R-LOF alarms appear downstream (e.g., Node-12, Node-10, Node-4) and are secondary per References [1] and [3], confirming propagation from an upstream root fault. OPR-ABNORMAL and temperature/bias warnings are consistent with signal loss aftermath, not root cause."
+}
+```

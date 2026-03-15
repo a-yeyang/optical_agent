@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-1", "Node-2"],
+  "confidence": 0.92,
+  "reasoning": "Multiple geographically dispersed nodes (CA-PaloAlto, CA-SanDiego, CO-Boulder, NE-Lincoln) simultaneously report LOS and OPR-ABNORMAL at identical microsecond-level timestamps, indicating a common upstream failure. Node-1 and Node-2 are both in California and adjacent on typical west-coast optical routes; their simultaneous LOS strongly suggests a severed fiber span between them. Node-10 (MI-AnnArbor) shows only BER-TH-CROSS — a downstream degradation consistent with surviving but impaired signal after a partial or upstream fault — not LOS, implying it's beyond the break point. Node-0’s LASER-BIAS-HIGH is isolated and non-critical (warning only), likely unrelated transient behavior."
+}
+```

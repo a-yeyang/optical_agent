@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-8", "Node-12"],
+  "confidence": 0.92,
+  "reasoning": "LOS alarms occur simultaneously at Node-8 (PA-Pittsburgh) and Node-12 (NJ-Princeton), both critical and time-synchronized to the millisecond (T10:15:00.045), indicating a shared fiber segment failure between them. Additional downstream nodes (Node-3, Node-0) show cascading LOS/OPR-ABNORMAL, consistent with upstream signal loss — not local node failure. Node-7 reports AIS and R-LOF on LP-25, confirming upstream signal degradation. Isolated warnings (LASER-BIAS-HIGH, BER-TH-CROSS) at Nodes 4 and 6 are secondary effects or unrelated; no concurrent critical alarms there. The co-occurrence of bidirectional LOS at two geographically distant but likely interconnected nodes (Pittsburgh ↔ Princeton is a known high-capacity interconnect route) strongly points to a cut in the fiber span linking them."
+}
+```

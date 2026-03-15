@@ -1,0 +1,14 @@
+The mutual LOS detection confirms the fiber cut hypothesis. Both nodes are reporting LOS alarms specifically pointing at each other, which is the classic signature of a fiber cut on the link between them.
+
+Node-11 also has a Critical LOS alarm, but it's marked as "transient" and there's no indication that any of its neighbors have corresponding LOS alarms pointing back at it. The other alarms (LASER-BIAS-HIGH, BER-TH-CROSS, TEMP-HIGH) are warning-level and not critical, so they're likely secondary effects or unrelated issues.
+
+The OPR-ABNORMAL alarms at Node-1 and Node-3 further support this diagnosis, as reference knowledge [3] states that when OPR-ABNORMAL and LOS appear together, it confirms a severe signal interruption rather than gradual degradation.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [1, 3],
+  "confidence": 0.95,
+  "reasoning": "Node-1 and Node-3 both report mutual LOS alarms pointing at each other, and the link status check confirms mutual LOS detection. This is the classic signature of a fiber cut on the link between them, supported by co-occurring OPR-ABNORMAL alarms."
+}
+```

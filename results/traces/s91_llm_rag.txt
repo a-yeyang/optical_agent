@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-12"],
+  "confidence": 0.98,
+  "reasoning": "Node-12 reports POWER-FAIL at the earliest timestamp (11:31:00.000), and all its physical neighbors — Node-7, Node-13, Node-8, Node-11, and Node-5 — report LOS alarms pointing toward it within milliseconds, consistent with the POWER-FAIL diagnosis rule: a single node failure causes LOS at all connected neighbors. No pair of nodes shows mutual LOS (ruling out fiber cut), and the temporal clustering and alarm pattern match the node_failure signature."
+}
+```

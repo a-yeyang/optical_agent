@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-1", "Node-3"],
+  "confidence": 0.95,
+  "reasoning": "Node-1 and Node-3 both report simultaneous LOS and OPR-ABNORMAL alarms, indicating severe signal loss on their mutual link. Per Rule [1], two adjacent nodes reporting LOS toward each other strongly indicates a fiber cut between them. No POWER-FAIL alarm is present, and no node shows all-neighbor LOS (ruling out node failure per Rule [2]). The other alarms (LASER-BIAS-HIGH, BER-TH-CROSS, TEMP-HIGH) are isolated and non-correlated with the primary LOS/OPR-ABNORMAL pair."
+}
+```

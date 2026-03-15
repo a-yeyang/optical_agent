@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-2", "Node-7"],
+  "confidence": 0.92,
+  "reasoning": "Multiple geographically dispersed nodes (Node-0, Node-2, Node-7, Node-9) simultaneously report LOS at microsecond-level synchronization, indicating a common upstream failure. AIS alarms on Node-10, Node-5, and Node-13 all reference lightpath LP-27, implying disruption along that path. Node-2 and Node-7 are adjacent in typical US optical backbone topology (e.g., West Coast to Midwest), and both show concurrent LOS + OPR-ABNORMAL — consistent with bidirectional signal loss from a severed fiber between them. Temperature and laser bias warnings are secondary effects (e.g., laser ramp-up attempts or thermal drift post-failure), not primary causes. No single-node hardware failure (e.g., power supply, controller) would cause synchronized LOS across non-adjacent nodes without intermediate AIS propagation — but here AIS is only on LP-27 downstream nodes, while LOS is on key hubs spanning the route, pointing to a physical layer break between Node-2 and Node-7."
+}
+```

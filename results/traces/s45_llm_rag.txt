@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-6", "Node-12"],
+  "confidence": 0.95,
+  "reasoning": "Nodes Node-6 (NE-Lincoln) and Node-12 (NJ-Princeton) both report simultaneous LOS alarms — a hallmark diagnostic signature of a fiber cut between them per Reference [1]. Additional supporting evidence: both nodes also report OPR-ABNORMAL (optical power abnormal), consistent with bidirectional signal loss. Other LOS alarms (Node-4, Node-0) are likely downstream effects or part of a larger cascade, but only Node-6 and Node-12 exhibit mutual, time-synchronized LOS — the strongest indicator of an inter-node fiber break. AIS and R-LOF alarms at Nodes 3, 5, and 13 are downstream propagation artifacts (per References [2] and [3]) and not root causes."
+}
+```

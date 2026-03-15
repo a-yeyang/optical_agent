@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-8", "Node-13"],
+  "confidence": 0.92,
+  "reasoning": "Multiple geographically dispersed nodes (PA-Pittsburgh, DC-CollegePark, NJ-Princeton, TX-Houston) simultaneously report LOS and OPR-ABNORMAL at microsecond-level synchronization, indicating a common upstream failure. Node-7 reports AIS and R-LOF on LP-32 — a downstream indication of upstream signal loss. Crucially, Node-8 and Node-13 are adjacent in the logical topology (common in East Coast metro/core rings), and their simultaneous critical LOS with no intermediate node reporting partial degradation suggests a severed fiber span between them. Laser bias and BER warnings at Node-8 are secondary effects due to attempted recovery or reflected power, not root cause."
+}
+```

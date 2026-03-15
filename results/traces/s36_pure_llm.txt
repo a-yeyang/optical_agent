@@ -1,0 +1,53 @@
+The alarm logs show a widespread, simultaneous loss of signal (LOS) across multiple geographically dispersed nodes: Node-8 (PA-Pittsburgh), Node-7 (IL-Champaign), Node-4 (CO-Boulder), Node-5 (TX-Houston), and Node-2 (CA-SanDiego). These nodes span the eastern US, Midwest, central, southern, and western US — too broad for a single node failure to explain.
+
+Crucially, many other nodes (Node-0, Node-1, Node-3, Node-6, Node-11) report **AIS (Alarm Indication Signal)** and **R-LOF (Remote Loss of Frame)** — both are *downstream propagation indicators*: AIS means “I’m receiving no valid signal from upstream”, and R-LOF confirms framing loss on received lightpaths. These are *symptomatic*, not root causes.
+
+Importantly:
+- LOS appears *first* and *simultaneously* (within ~1ms) at five distant nodes.
+- Node-7 shows *both* LOS and LASER-BIAS-HIGH + OPR-ABNORMAL — but laser bias high is typically a *consequence* of trying to compensate for massive downstream loss (e.g., after fiber cut), not a cause of multi-node LOS.
+- No single node shows isolated hardware failure signs (e.g., power supply failure, fan failure, CPU overload, or module offline) — only optical-layer alarms.
+- The pattern — simultaneous LOS at physically separated nodes, with cascading AIS/R-LOF downstream — is classic of a **fiber cut affecting a shared trunk segment** that feeds multiple branches.
+
+In a mesh or ring optical network, a single fiber cut between two key backbone nodes can sever connectivity to numerous endpoints. The affected nodes (Node-2, -4, -5, -7, -8) likely all depend on a common optical path segment — e.g., a major east-west or north-south fiber corridor. Their simultaneous LOS strongly implies the cut occurred *upstream* of all of them — i.e., on a fiber link connecting two core nodes that serve as aggregation points.
+
+Which pair? Consider geography and typical routing:
+- Node-2 (San Diego), Node-4 (Boulder), Node-7 (Champaign), Node-8 (Pittsburgh) — all could be fed via a backbone traversing Node-3 (Salt Lake City) and Node-1 (Palo Alto), but Node-1 itself only shows AIS/R-LOF, not LOS — meaning it *still has local signal* but is *not receiving from upstream*. Similarly, Node-0 (Seattle) shows AIS, not LOS.
+
+So Node-0, Node-1, Node-3, Node-6, Node-11 all report AIS — they’re *receiving nothing*, implying their *immediate upstream neighbor* lost signal. But only Node-2, -4, -5, -7, -8 report LOS — meaning *they are the first points where signal disappears*. That makes them likely the **edge of the failure domain**, i.e., the nodes directly connected to the severed fiber.
+
+Standard optical topology inference: Nodes reporting LOS *without* also reporting AIS (which requires still-being-powered-and-monitoring upstream) are usually the ones *whose transceivers detect no incoming light* — i.e., they are on the *receiving end* of the cut fiber.
+
+Thus, the cut must lie on fibers *connecting pairs among* {Node-2, Node-4, Node-5, Node-7, Node-8}. But they’re too far apart to all share one fiber — so more plausibly, the cut is on a *shared hub link*, e.g., a fiber between two core regen/amplifier sites not explicitly listed (e.g., Denver or Kansas City), but since only named nodes appear in logs, the minimal consistent explanation is a cut on the fiber **between Node-7 (IL-Champaign) and Node-4 (CO-Boulder)** — a plausible long-haul segment crossing the Great Plains — *or* between Node-4 and Node-2 (westward), but Node-2 and Node-4 both have LOS, so cut must be *between them or upstream of both*.
+
+However, note Node-3 (Salt Lake City) reports R-LOF on LP-17, and Node-1 and Node-0 also report AIS on LP-17 — suggesting LP-17 is a critical lightpath failing. LP-17 likely traverses Node-3 → Node-1 → Node-0, but those don’t have LOS — again, consistent with cut *upstream* of the first LOS node on that path.
+
+The strongest clue: **Node-7 and Node-8 both have LOS and are relatively close (IL → PA is eastbound)**, and Node-4 (CO) is centrally located. A major national backbone fiber route runs IL → CO → UT → CA. Node-4 and Node-7 both LOS; Node-3 (UT) does *not* have LOS — only R-LOF/AIS — meaning Node-3 *still has local light* but isn’t receiving from Node-4. So cut is likely **between Node-4 and Node-3**, or **between Node-7 and Node-4**.
+
+But Node-5 (TX-Houston) also has LOS — TX is south of CO; likely connected via Node-4 → Node-5. So if Node-4 is down, Node-5 loses signal — yes. Node-2 (CA-San Diego) also down — likely via Node-4 → Node-3 → Node-2, or direct Node-4 → Node-2.
+
+All five LOS nodes (2,4,5,7,8) share dependency on Node-4 as a hub? Possible — but Node-8 (PA) is far east; unlikely directly dependent on CO unless via national backbone through Chicago (Node-7). So perhaps cut is **between Node-7 and Node-4**, severing both eastbound (to PA) and westbound (to CO, then TX/CA) paths.
+
+That would explain:
+- Node-7 LOS: it’s one end of cut — no light coming from Node-4.
+- Node-4 LOS: no light coming from Node-7.
+- Node-5 (TX): likely downstream of Node-4 → fails.
+- Node-2 (SD): downstream of Node-4 (via Node-3 or direct) → fails.
+- Node-8 (PA): downstream of Node-7 → fails.
+
+Yes — this is the minimal cut explaining *all five simultaneous LOS events*: a bidirectional fiber cut between Node-7 and Node-4.
+
+No node reports control-plane or power alarms — ruling out node failure. All alarms are optical layer, synchronous, and affect diverse locations — hallmark of physical fiber impairment.
+
+Confidence is high (>0.95) because:
+- Temporal correlation is tight (all within 1 ms),
+- No contradictory hardware alarms,
+- Downstream AIS/R-LOF patterns align with expected propagation from that cut.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-7", "Node-4"],
+  "confidence": 0.97,
+  "reasoning": "Simultaneous LOS at Node-7 (IL-Champaign) and Node-4 (CO-Boulder), along with cascading LOS at Node-2, Node-5, and Node-8 — all geographically consistent with failure of the interconnecting fiber segment — plus absence of node-level hardware alarms, confirms a bidirectional fiber cut between these two core backbone nodes."
+}
+```

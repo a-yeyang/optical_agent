@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-4", "Node-6"],
+  "confidence": 0.92,
+  "reasoning": "Multiple geographically dispersed nodes (WA-Seattle, CO-Boulder, NE-Lincoln, PA-Pittsburgh, GA-Atlanta) simultaneously report LOS and OPR-ABNORMAL — classic signature of a common upstream fiber break. Node-4 and Node-6 are both critical LOS sources with tight temporal correlation (within 9ms), and Node-7 reports AIS and R-LOF on LP-26 — indicating downstream alarm propagation from a failed upstream segment. No single-node hardware failure indicators (e.g., no widespread laser/temperature/BER faults exclusive to one node); instead, bidirectional optical power loss across multiple interfaces points to physical layer disruption between Node-4 and Node-6, likely the fiber span interconnecting them."
+}
+```

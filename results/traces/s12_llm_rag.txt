@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-8", "Node-11"],
+  "confidence": 0.95,
+  "reasoning": "Node-8 (PA-Pittsburgh) and Node-11 (NY-Ithaca) both report simultaneous LOS alarms — a hallmark of a bidirectional fiber cut between them per Rule [1]. Both also show OPR-ABNORMAL, consistent with total signal loss. Other LOS alarms (Node-3, Node-9) are isolated and lack reciprocal LOS partners; they are likely downstream effects propagated via AIS (e.g., Node-7, Node-6, Node-10 all report AIS, confirming upstream fault origin). R-LOF and LASER-BIAS-HIGH/TEMP-HIGH are secondary/cascading or non-critical warnings, not root causes per Rules [2] and [3]."
+}
+```

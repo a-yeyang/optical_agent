@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-9"],
+  "confidence": 0.98,
+  "reasoning": "Node-9 reports POWER-FAIL at the exact same timestamp as multiple neighbor nodes (Node-8, Node-0, Node-5) report LOS alarms pointing toward it — consistent with Rule [3]. AIS alarms at Node-7, Node-13, and Node-10 are downstream propagations from the upstream fault, confirming they are secondary. No pair of adjacent nodes reports mutual LOS (ruling out fiber cut per Rule [1]), and TEMP-HIGH/BER-TH-CROSS/LASER-BIAS-HIGH are non-critical warnings unrelated to the primary outage."
+}
+```

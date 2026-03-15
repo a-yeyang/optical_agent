@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-8"],
+  "confidence": 0.95,
+  "reasoning": "Node-8 (PA-Pittsburgh) reports a Critical POWER-FAIL alarm at the exact same timestamp (11:34:00.000) as multiple downstream LOS alarms (Nodes 11, 7, 12, 9, 10) and widespread AIS alarms across the network (Nodes 6, 0, 1, 3). POWER-FAIL is a root-level hardware failure that would immediately terminate all optical transmission from Node-8, causing immediate LOS at nodes directly receiving its signal and propagating AIS upstream/downstream via dependent lightpaths. The temporal synchronicity, severity, and centrality of Node-8 (a major East Coast hub in a typical US backbone topology) strongly indicate it as the single point of failure — not a fiber cut, which would typically cause paired LOS on two adjacent nodes, not one node failing and many others losing signal simultaneously."
+}
+```

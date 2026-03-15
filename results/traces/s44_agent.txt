@@ -1,0 +1,14 @@
+The mutual LOS detection between Node-7 and Node-8 confirms a fiber cut on the link between them. This is the strongest evidence for a root cause according to reference knowledge [2], which states that when two adjacent nodes both report LOS alarms pointing at each other, it strongly indicates a fiber cut on the link between them.
+
+Let me also check if there are any POWER-FAIL alarms that might indicate node failure instead, but the critical alarms summary shows only LOS alarms, and the mutual LOS pattern is definitive for a fiber cut.
+
+The other LOS alarms at nodes 13, 10, and 5 are likely downstream effects or secondary failures caused by the primary fiber cut disrupting the network topology.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [7, 8],
+  "confidence": 0.95,
+  "reasoning": "Node-7 and Node-8 both report mutual LOS alarms pointing at each other, which according to diagnostic rules strongly indicates a fiber cut on the link between them. The check_link_status tool confirmed mutual LOS detection, making this the most probable root cause."
+}
+```

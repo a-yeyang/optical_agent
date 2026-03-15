@@ -1,0 +1,26 @@
+Node-4 (CO-Boulder) is connected to Nodes 3, 5, and 6 — **all three of which report Critical LOS alarms**, matching exactly the expected pattern for a POWER-FAIL: all neighbors lose signal from Node-4.
+
+That accounts for LOS at Nodes 3, 5, and 6.
+
+What about Node-2’s LOS? It's also Critical, but Node-2 is *not* a neighbor of Node-4 (per topology above), so its LOS must have another cause — or perhaps it’s spurious/transient (log says “transient”), and less reliable.
+
+Also note: Node-2’s LOS timestamp is identical to others (11:25:00.389), but marked transient — likely a secondary effect or false positive; we’ll treat it as non-root.
+
+Now check if any *other* node has POWER-FAIL — only Node-4 does (per logs). No other POWER-FAILs.
+
+Also, no pair of adjacent nodes both report mutual LOS (e.g., Node-A reports LOS on link to Node-B *and* Node-B reports LOS on link to Node-A) — which would indicate fiber cut per reference [2]. But here, Node-4 is silent (POWER-FAIL), so neighbors see LOS *from* Node-4, but Node-4 itself isn’t reporting anything — consistent with total outage.
+
+AIS alarms downstream (e.g., at Node-13, Node-10, Node-11, Node-8, Node-7) are explained by cascading signal loss propagating through paths that ultimately depend on Node-4 — e.g., via Node-3 → Node-7 → Node-8 → Node-10 → Node-11 → Node-13, etc.
+
+So root cause is **Node-4 equipment power failure**, causing immediate LOS at its three neighbors and cascading AIS further downstream.
+
+Confidence is high: POWER-FAIL + all neighbors showing LOS + no contradictory mutual LOS pairs.
+
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": [4],
+  "confidence": 0.98,
+  "reasoning": "Node-4 reports POWER-FAIL, and all its three physical neighbors (Nodes 3, 5, 6) report Critical LOS — matching the signature of a complete node outage. No mutual LOS pairs exist between other adjacent nodes, ruling out fiber cut. Downstream AIS alarms are consistent with cascading signal loss from Node-4."
+}
+```

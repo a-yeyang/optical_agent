@@ -1,0 +1,24 @@
+Similarly, Node-12’s LOS is *only* toward Node-8 — not Node-11. And Node-11’s LOS is not directed at either neighbor — meaning its affected port is likely toward Node-10 (its third neighbor, which is unalarmed). But Node-10 isn’t reporting alarms, so that seems inconsistent.
+
+Wait — reconsider: the original critical alarm log for Node-11 says “Loss of Signal detected on optical interface” with no direction, but `check_link_status` tells us it’s *not* on the links to Node-8 or Node-12. So it must be on its link to Node-10.
+
+But Node-10 has no alarms — so if Node-11 has LOS toward Node-10, Node-10 *should* report LOS toward Node-11 (unless Node-10 is down — but it’s not alarming). That suggests Node-11’s issue may be local (e.g., receiver failure), *or* the fiber cut is more complex.
+
+However, recall the diagnostic priority: mutual LOS is the gold standard for fiber cut. We have one confirmed mutual pair: Node-8 ↔ Node-12. All other LOS alarms lack mutual confirmation and may be red herrings or secondary.
+
+Also note: Node-3 is far away and topologically disconnected from the East Coast cluster (8/11/12) — its alarms are almost certainly an independent incident. But the question asks for *the* root cause — implying a single dominant cause. Since only one mutual LOS pair exists, and it’s high-confidence, that’s our strongest candidate.
+
+Moreover, no POWER-FAIL alarms exist anywhere → rules out node failure per [3].
+
+Thus, root cause is a **fiber cut between Node-8 and Node-12**.
+
+Confidence is high (0.95): mutual LOS is definitive; no contradictory evidence (e.g., POWER-FAIL or upstream transmitter alarms); OPR-ABNORMAL co-occurrence reinforces signal loss.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [8, 12],
+  "confidence": 0.95,
+  "reasoning": "Node-8 and Node-12 both report mutual LOS on their interconnecting link, which is the definitive signature of a fiber cut. No POWER-FAIL alarms are present, ruling out node failure. Other LOS alarms (Node-3, Node-11) lack mutual confirmation and are likely unrelated or secondary."
+}
+```

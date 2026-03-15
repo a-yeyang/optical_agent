@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-3", "Node-4"],
+  "confidence": 0.95,
+  "reasoning": "Nodes Node-3 (UT-SaltLakeCity) and Node-4 (CO-Boulder) both report simultaneous, time-aligned LOS alarms — a hallmark diagnostic pattern for a fiber cut between them per Rule [1]. All other LOS alarms (e.g., Node-7, Node-8, Node-11) occur slightly later and are downstream of this pair; they are consistent with cascading failure due to AIS propagation (e.g., Node-5, Node-13, Node-2 report AIS from upstream lightpaths), not independent failures. OPR-ABNORMAL and R-LOF alarms are secondary effects (per Rules [2] and [3]) and appear later or at lower severity. No node shows isolated LOS without a corresponding adjacent LOS — ruling out isolated transmitter failure. Thus, the earliest correlated LOS pair (Node-3 & Node-4) pinpoints the fiber cut location."
+}
+```

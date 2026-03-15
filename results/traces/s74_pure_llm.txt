@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-0", "Node-1"],
+  "confidence": 0.95,
+  "reasoning": "Simultaneous critical LOS and OPR-ABNORMAL alarms at Node-0 (WA-Seattle) and Node-1 (CA-PaloAlto) within milliseconds indicate a bidirectional fiber break between them — the most common cause of co-occurring, time-synchronized LOS on adjacent nodes. Transient LOS at Node-5 (TX-Houston) and non-critical warnings elsewhere (TEMP-HIGH, LASER-BIAS-HIGH, BER-TH-CROSS) are likely downstream effects or unrelated aging issues, not primary faults."
+}
+```

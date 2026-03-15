@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-1", "Node-2"],
+  "confidence": 0.95,
+  "reasoning": "Nodes Node-1 (CA-PaloAlto) and Node-2 (CA-SanDiego) both report simultaneous LOS alarms — a key diagnostic indicator of a fiber cut between them per [2]. Node-5 (TX-Houston) also reports LOS, but it is geographically distant and likely affected via cascading failure or shared upstream path; however, the pair Node-1/Node-2 are adjacent and co-located in California, making their mutual LOS the strongest localized evidence. All AIS and R-LOF alarms downstream (e.g., Node-0, Node-10, Node-13) are secondary, per [1] and [3], propagating from this root fault. Node-2’s TEMP-HIGH and OPR-ABNORMAL are consistent with post-fault thermal drift or failed recovery attempts, not root causes."
+}
+```

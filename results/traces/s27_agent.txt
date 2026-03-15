@@ -1,0 +1,18 @@
+Node-1 also has LOS and OPR-ABNORMAL alarms, but it's connected to Node-0, Node-2, and Node-3 in the western US, which are completely separate from the Node-12/Node-8/Node-11 cluster in the eastern US.
+
+This suggests we might have multiple independent issues, but the question asks for the root cause, and the mutual LOS between Node-12 and Node-8 is the strongest evidence of a specific fiber cut.
+
+Looking at the pattern: Node-12 and Node-8 have mutual LOS pointing at each other, confirming a fiber cut between them. Node-11 has LOS but we don't know which interface - it could be affected by the same event if it's on the interface toward Node-12 or Node-8, but the critical evidence is the mutual LOS pair.
+
+The POWER-FAIL alarm isn't present in any of the critical alarms, so reference [3] about node failure doesn't apply here.
+
+Therefore, the root cause is a fiber cut between Node-12 and Node-8.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [12, 8],
+  "confidence": 0.95,
+  "reasoning": "Node-12 and Node-8 both report mutual LOS alarms pointing at each other, and they are direct physical neighbors. The link status check confirmed mutual LOS, which according to diagnostic rule [2] strongly indicates a fiber cut on the link between them."
+}
+```

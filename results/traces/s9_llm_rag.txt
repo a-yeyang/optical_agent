@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-8", "Node-9"],
+  "confidence": 0.95,
+  "reasoning": "Node-8 and Node-9 both report LOS alarms at the exact same timestamp (10:09:00.002), and both also report OPR-ABNORMAL alarms shortly after — consistent with a bidirectional signal loss. Per Reference [1], two adjacent nodes reporting mutual LOS is a strong indicator of a fiber cut on the link between them. Other LOS alarms (e.g., Node-1/Node-2, Node-10) are isolated and lack mutual pairing or supporting evidence (e.g., no corresponding LOS at their presumed neighbors), suggesting they may be secondary or unrelated. Node-12’s AIS and R-LOF point to upstream signal loss but do not indicate local node failure; Node-5’s LASER-BIAS-HIGH is a warning-level, non-critical anomaly and unrelated to the widespread LOS events."
+}
+```

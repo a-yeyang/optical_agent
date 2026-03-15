@@ -1,0 +1,16 @@
+The mutual LOS detection confirms a fiber cut between Node-0 (WA-Seattle) and Node-2 (CA-SanDiego). This explains the cascade of AIS and R-LOF alarms downstream, as AIS propagates downstream from the fault location.
+
+The other critical LOS alarms at Node-8 and Node-10 are likely secondary effects or may indicate additional issues, but the mutual LOS between Node-0 and Node-2 is the strongest evidence of a root cause fiber cut.
+
+Let me also check if there are any POWER-FAIL alarms that might suggest node failure instead, but the critical alarms summary only shows LOS alarms, not POWER-FAIL.
+
+Based on the evidence, the root cause is a fiber cut between Node-0 and Node-2.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [0, 2],
+  "confidence": 0.95,
+  "reasoning": "Node-0 and Node-2 are direct neighbors in the topology and both report mutual LOS alarms pointing at each other, which is the definitive signature of a fiber cut according to diagnostic rule [2]. The check_link_status tool confirmed mutual LOS detection on this link."
+}
+```

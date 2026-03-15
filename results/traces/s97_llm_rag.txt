@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-11"],
+  "confidence": 0.98,
+  "reasoning": "Node-11 reports POWER-FAIL, and all its immediate physical neighbors — Node-8, Node-10, Node-12, and Node-9 — report LOS alarms pointing toward Node-11 (consistent with upstream signal loss). This matches the POWER-FAIL diagnosis rule: a single node failure causing LOS at all neighbors. AIS at Node-13 is secondary, propagated downstream from the fault origin. Other warnings (LASER-BIAS-HIGH, BER-TH-CROSS) are non-critical and unrelated to the simultaneous critical LOS cascade."
+}
+```

@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-5"],
+  "confidence": 0.98,
+  "reasoning": "Node-5 reports POWER-FAIL at exactly the same timestamp as multiple neighbor nodes (Node-13, Node-9, Node-4, Node-2) report LOS alarms pointing toward it — consistent with Reference Knowledge [3]. All these LOS alarms occur within 100ms of the POWER-FAIL, and no pair of adjacent nodes shows mutual LOS (ruling out fiber cut per [1]). The AIS alarms downstream (e.g., Node-12, Node-0, Node-6, Node-7) are secondary and trace back to this upstream failure. Transient LOS on Node-10/Node-1 and other warnings (LASER-BIAS-HIGH, BER-TH-CROSS) are collateral effects, not root causes."
+}
+```

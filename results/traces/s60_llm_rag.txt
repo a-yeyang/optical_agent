@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-1", "Node-2"],
+  "confidence": 0.95,
+  "reasoning": "Node-1 (CA-PaloAlto) and Node-2 (CA-SanDiego) both report simultaneous LOS alarms at nearly identical timestamps (t=0.014s and t=0.030s), and they are geographically adjacent (both in California). Per Reference [1], two adjacent nodes reporting mutual LOS is a strong indicator of a fiber cut on the link between them. All AIS and R-LOF alarms downstream (e.g., at Node-5, Node-10, Node-13, Node-9) are consistent with cascading effects propagating from this upstream break. No upstream transmitter failure is indicated — Node-0 shows only a warning (LASER-BIAS-HIGH), not critical failure, and no LOS at Node-0 or Node-11 beyond its transient LOS (likely spurious or secondary). Node-11’s transient LOS may reflect brief instability during the event but lacks corroborating adjacent LOS, so it's not part of the primary fault pair."
+}
+```

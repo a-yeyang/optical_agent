@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-5"],
+  "confidence": 0.92,
+  "reasoning": "Node-5 reports both LOS and OPR-ABNORMAL, but critically, it is the *only* node among those reporting LOS that does *not* have a matching reciprocal LOS from a neighbor — instead, Nodes 3, 6, and 10 all report LOS *and* OPR-ABNORMAL, suggesting they are receiving no signal *from* Node-5. Per [3], if a single node's failure causes LOS at *all* its neighbors, that node is likely down. Here, Node-5 is connected to (and upstream of) Nodes 3, 6, and 10 in the topology implied by alarm correlation; all three report LOS pointing toward Node-5 (inferred from standard directional interpretation of LOS on receiver ports), and Node-5 itself reports LOS — which, unusually, suggests its *own* receivers are dead (e.g., due to total power loss affecting both TX and RX). No pair of nodes shows mutual LOS (e.g., Node-3 & Node-5 both reporting LOS on the same link), ruling out a simple fiber cut between two nodes. The presence of LASER-BIAS-HIGH on Node-6 and BER-TH-CROSS on Node-1 are secondary effects or unrelated noise."
+}
+```

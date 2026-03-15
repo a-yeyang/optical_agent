@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-10", "Node-13"],
+  "confidence": 0.95,
+  "reasoning": "Simultaneous Critical LOS alarms at Node-10 (MI-AnnArbor) and Node-13 (DC-CollegePark) — two geographically distant but likely interconnected nodes — strongly indicate a bidirectional fiber break between them. Both also report Major OPR-ABNORMAL (optical power abnormal), consistent with complete signal loss in both directions. Transient LOS at Node-9 (GA-Atlanta) and AIS/R-LOF at Node-5 (TX-Houston) on LP-36 suggest downstream propagation of the fault, not local node failure. No power supply, laser shutdown, or control-plane alarms (e.g., COMM-FAIL, CPU-HIGH) are present at Nodes 10 or 13; LASER-BIAS-HIGH at Node-13 is a secondary effect (laser attempting to compensate for no input), not a root cause. Temperature and BER warnings elsewhere are isolated and non-critical."
+}
+```

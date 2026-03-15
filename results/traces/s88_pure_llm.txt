@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-4"],
+  "confidence": 0.95,
+  "reasoning": "Node-4 (CO-Boulder) reports a Critical POWER-FAIL alarm at the exact same timestamp (11:28:00.000) as multiple downstream LOS alarms (Nodes 5, 3, 6, 0) and upstream AIS alarms (Nodes 13, 10) — indicating a sudden, common upstream failure point. POWER-FAIL is a root-level equipment fault that would immediately terminate all optical transmission from Node-4, causing immediate LOS at directly connected nodes and propagating AIS upstream where bidirectional paths exist. No correlated fiber-cut pattern (e.g., paired symmetric LOS on adjacent nodes without power failure) is observed; transient LOS at Node-0 and Node-9 are consistent with ripple effects or brief path re-routes failing due to loss of Node-4 as a hub. Temperature, BER, and laser warnings are secondary/late-arriving indicators, not root causes."
+}
+```

@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-9"],
+  "confidence": 0.95,
+  "reasoning": "Node-9 (GA-Atlanta) reports a critical POWER-FAIL alarm at the exact same timestamp as widespread LOS alarms at Nodes-8, -0, and -5, and cascading AIS alarms downstream (Nodes-7, -13, -10). POWER-FAIL is a root-level hardware failure that would immediately terminate all optical transmission from Node-9, causing immediate LOS at its directly connected downstream nodes and propagating AIS upstream/downstream along affected lightpaths (e.g., LP-28, LP-14). The transient LOS at Node-0 and temperature/BER/laser warnings elsewhere are secondary effects consistent with network-wide signal disruption—not independent failures. No pair of nodes shows reciprocal LOS (which would indicate a bidirectional fiber cut), and the temporal correlation centers on Node-9's power failure."
+}
+```

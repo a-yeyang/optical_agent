@@ -1,0 +1,20 @@
+Confirmed: Node-1 reports LOS toward Node-3, but Node-3 does *not* report LOS — it reports POWER-FAIL. This rules out a fiber cut on that link (which would require both ends to report LOS *if both were powered*). Instead, Node-3 is unpowered and silent — so Node-1 sees no signal → LOS.
+
+Same logic applies to Node-4 ↔ Node-3 and Node-10 ↔ Node-3.
+
+Also, the widespread AIS alarms across many nodes (Node-0, 2, 5, 7, 8, 12, 13) are downstream propagation of the upstream failure — consistent with Node-3 being a hub whose outage disrupts multiple lightpaths (LP-1, LP-4, LP-23, LP-32), as seen in the AIS logs.
+
+No evidence of fiber cut: no pair of adjacent nodes both reporting mutual LOS; all LOS point to Node-3; Node-3 itself is dead (POWER-FAIL).
+
+Therefore, root cause is **node failure** at Node-3.
+
+Confidence is high (>0.95): topology matches, alarm semantics align perfectly with reference knowledge [1]–[3], and no contradictory evidence exists.
+
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": [3],
+  "confidence": 0.98,
+  "reasoning": "Node-3 (UT-SaltLakeCity) reports POWER-FAIL, and its three direct neighbors (Nodes 1, 4, 10) all report LOS toward it — consistent with a complete node outage. No mutual LOS is observed between any node pair, ruling out fiber cut. All AIS alarms downstream are cascading effects of this upstream node failure."
+}
+```

@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-10", "Node-13"],
+  "confidence": 0.95,
+  "reasoning": "Critical LOS alarms occur simultaneously at Node-10 (MI-AnnArbor) and Node-13 (DC-CollegePark), indicating bidirectional signal loss between them — a hallmark of a severed fiber link. Multiple downstream nodes (e.g., Node-5, Node-9, Node-4, Node-8, Node-11) report AIS and R-LOF on shared lightpaths (LP-18, LP-15, LP-24, LP-8, LP-37, LP-2, LP-5), consistent with upstream signal failure propagating from the break. Node-8 shows transient LOS twice, suggesting it's downstream of the fault but still receiving intermittent reflections or residual signals. No node reports local hardware failure (e.g., laser OFF, power supply fail) or sustained temperature/laser bias faults that would indicate node-level failure; Node-6’s TEMP-HIGH and Node-3’s LASER-BIAS-HIGH are warnings, not critical, and isolated — insufficient to cause widespread LOS/AIS cascade. The spatial and temporal correlation of LOS at Node-10 and Node-13 — geographically plausible adjacent or interconnected nodes in a linear or ring segment — strongly points to an inter-node fiber cut."
+}
+```

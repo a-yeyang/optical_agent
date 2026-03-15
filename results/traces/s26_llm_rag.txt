@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-4", "Node-5"],
+  "confidence": 0.95,
+  "reasoning": "Node-4 and Node-5 both report simultaneous LOS alarms (within 5ms), and per Reference [1], when two adjacent nodes report mutual LOS, it strongly indicates a fiber cut on the link between them. No other pair of adjacent nodes shows this pattern. All AIS and R-LOF alarms are downstream effects (per References [2] and [3]), and OPR-ABNORMAL/TEMP-HIGH/LASER-BIAS-HIGH are secondary or unrelated symptoms. Node-4 and Node-5 are geographically adjacent (CO-Boulder ↔ TX-Houston is a plausible direct fiber link in US backbone topology), reinforcing the fiber-cut hypothesis."
+}
+```

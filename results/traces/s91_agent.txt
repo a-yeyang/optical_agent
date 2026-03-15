@@ -1,0 +1,19 @@
+Now I can see the pattern clearly:
+- Node-12 has a POWER-FAIL alarm (equipment power failure)
+- Node-8, Node-11, and Node-13 (all three of Node-12's neighbors) have LOS alarms specifically pointing toward Node-12
+- Node-7 has a LOS alarm but it's described as "transient" and doesn't specify direction - since Node-7's neighbors are Node-0, Node-6, and Node-8, and Node-8 is also reporting LOS, this could be a cascading effect or secondary issue
+
+The key diagnostic pattern from the reference knowledge is: "If a single node reports POWER-FAIL and all its physical neighbors report LOS alarms pointing toward that node, the root cause is a node equipment failure."
+
+Node-12 has POWER-FAIL, and all three of its physical neighbors (Node-8, Node-11, Node-13) report LOS alarms pointing toward Node-12. This perfectly matches the node failure pattern.
+
+The additional LOS at Node-5 and Node-7 are likely secondary effects or transient issues not directly related to the primary root cause.
+
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": [12],
+  "confidence": 0.95,
+  "reasoning": "Node-12 reports POWER-FAIL alarm, and all three of its physical neighbors (Node-8, Node-11, Node-13) report LOS alarms specifically pointing toward Node-12, which matches the diagnostic pattern for node equipment failure."
+}
+```

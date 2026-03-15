@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-0", "Node-7"],
+  "confidence": 0.92,
+  "reasoning": "Critical LOS alarms occur simultaneously at Node-0 (WA-Seattle) and Node-7 (IL-Champaign), both endpoints of a long-haul fiber span. Multiple downstream nodes (Node-2, Node-8, Node-9, Node-11, Node-13) report AIS and R-LOF — classic symptoms of upstream signal loss due to a break in the fiber between the two farthest affected nodes. OPR-ABNORMAL on both Node-0 and Node-7 confirms bidirectional optical power collapse, consistent with a physical fiber cut rather than node failure. Transient LOS at intermediate nodes (e.g., Node-9, Node-13) suggests propagation of the fault effect through the mesh, not local failures. No isolated node-specific hardware alarms (e.g., laser failure, PSU fault) dominate — temperature and bias warnings at Node-2 and Node-13 are secondary effects from signal recovery attempts or residual traffic rerouting."
+}
+```

@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-11", "Node-12"],
+  "confidence": 0.92,
+  "reasoning": "LOS alarms occurred simultaneously (within ~40ms) at Node-11 (NY-Ithaca) and Node-12 (NJ-Princeton), which are geographically adjacent and likely directly interconnected. Node-3 and Node-8 also show LOS and OPR-ABNORMAL, but with slight delays and additional symptoms (e.g., LASER-BIAS-HIGH at Node-3, BER-TH-CROSS at Node-8), indicating they are downstream of the primary failure. Simultaneous bidirectional LOS on two adjacent nodes is characteristic of a fiber cut between them, causing immediate signal loss in both directions; other nodes experience cascading effects due to traffic rerouting or amplifier chain disruption."
+}
+```

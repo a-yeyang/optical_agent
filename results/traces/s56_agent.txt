@@ -1,0 +1,16 @@
+The mutual LOS detection between Node-1 and Node-2 confirms a high probability of a fiber cut on the link between them. This matches Rule [1] from the reference knowledge: "If TWO adjacent nodes both report LOS alarms pointing at each other, it strongly indicates a fiber cut on the link between them."
+
+Let me also check if there are any POWER-FAIL alarms that might indicate node failure instead, but the critical alarms summary only showed LOS alarms, not POWER-FAIL.
+
+The other LOS alarms at Node-3 and Node-4 are likely cascading effects from the primary fiber cut at the Node-1/Node-2 link, since Node-3 is connected to Node-1 and Node-4 is connected to Node-3, so the failure propagates through the network.
+
+The AIS alarms at downstream nodes (Node-5, Node-10, Node-13) and R-LOF alarms are consistent with Rule [2] and [3] - these are downstream-propagated maintenance signals triggered by the upstream LOS alarms.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [1, 2],
+  "confidence": 0.95,
+  "reasoning": "Node-1 and Node-2 are direct physical neighbors and both report mutual LOS alarms (Node-1 pointing at Node-2 and Node-2 pointing at Node-1), which is the definitive signature of a fiber cut according to diagnostic rule [1]. The check_link_status tool confirmed mutual LOS detection on this link."
+}
+```

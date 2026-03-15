@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-13"],
+  "confidence": 0.95,
+  "reasoning": "Node-13 reports POWER-FAIL at the earliest timestamp (11:24:00.000), which is a critical equipment-level failure. All LOS alarms (Node-12, Node-10, Node-5, Node-8, Node-9) occur within milliseconds after and are downstream of Node-13 in the network topology — consistent with a central upstream node failure starving multiple downstream paths of signal. AIS alarms appear later (from 11:24:00.181 onward) and are widespread across geographically dispersed nodes (e.g., WA, NY, IL, CA), confirming cascading propagation from a common upstream source. No pair of adjacent nodes report mutual LOS (ruling out localized fiber cut), and transient LOS at Node-8/Node-9 plus laser/temp warnings are secondary effects. POWER-FAIL at Node-13 (DC-CollegePark) is the only primary hardware fault alarm and aligns with its role as a likely hub or optical line terminal."
+}
+```

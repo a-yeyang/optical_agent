@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-3", "Node-4"],
+  "confidence": 0.92,
+  "reasoning": "Node-3 (UT-SaltLakeCity) and Node-4 (CO-Boulder) both report simultaneous LOS alarms, and both also report co-occurring OPR-ABNORMAL alarms — consistent with a complete signal loss (not gradual degradation). Per Rule [1], two adjacent nodes reporting mutual LOS strongly indicates a fiber cut on the link between them. No other adjacent node pair shows this exact pattern: Node-6 and Node-13 are not adjacent in the reported logs (no mutual LOS pointing at each other), and AIS/R-LOF alarms at Nodes 5, 1, 9, etc., are downstream cascading effects (per Rules [2] and [3]), confirming propagation from an upstream break. The tight timestamp correlation (all within ~1ms) further supports a single-point physical fault."
+}
+```

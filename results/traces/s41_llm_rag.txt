@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-7", "Node-11"],
+  "confidence": 0.95,
+  "reasoning": "Nodes Node-7 (IL-Champaign) and Node-11 (NY-Ithaca) both report simultaneous LOS alarms at identical timestamps (10:41:00.035 and 10:41:00.047 — within 12ms, well within synchronization tolerance), and per Rule [1], two adjacent nodes reporting mutual LOS strongly indicates a fiber cut on the link between them. No other pair of adjacent nodes shows co-occurring LOS. All AIS and R-LOF alarms downstream (e.g., Node-2, Node-13, Node-5, Node-6, Node-8) are consistent with cascading propagation from this primary fault. OPR-ABNORMAL alarms are secondary effects of signal loss, not root causes. Laser bias, temperature, and BER warnings are unrelated transient or pre-fault conditions."
+}
+```

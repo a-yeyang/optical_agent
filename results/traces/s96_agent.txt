@@ -1,0 +1,24 @@
+Great — Node-2 (CA-SanDiego) is physically connected to exactly **Node-0**, **Node-1**, and **Node-5**, and **all three report Critical LOS alarms**, matching the POWER-FAIL at Node-2.
+
+That satisfies the diagnostic rule for **node failure**:  
+✅ Single node with POWER-FAIL  
+✅ All its physical neighbors report LOS *toward it* (i.e., their incoming signal from Node-2 is lost)
+
+Also note:
+- Node-9 (GA-Atlanta) reports LOS, but it’s *not* a neighbor of Node-2 → so its LOS must be due to another upstream fault or propagation (e.g., via AIS chain). But since Node-9 also appears twice with transient LOS and no POWER-FAIL nearby, and its LOS is not corroborated by mutual LOS on a shared link (e.g., no LOS reported by its neighbors like Node-7 or Node-13), it's likely a secondary effect — possibly due to cascading AIS or mis-synchronization. Not the root cause.
+- AIS alarms at Nodes 7, 13, 10 are downstream propagations — consistent with upstream failure at Node-2 disrupting lightpaths (e.g., LP-19, LP-30, LP-3), further supporting Node-2 as the origin.
+
+No evidence of mutual LOS between any *pair* of adjacent nodes (e.g., Node-0 & Node-2 both reporting LOS toward each other) — but Node-2 doesn’t report LOS (it reports POWER-FAIL), which is expected: a dead node can’t report LOS; its neighbors do.
+
+Thus, root cause is **node failure at Node-2**, not a fiber cut.
+
+Confidence is high (0.95): all direct neighbors show LOS, only one POWER-FAIL exists, and topology + alarm pattern align perfectly.
+
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": [2],
+  "confidence": 0.95,
+  "reasoning": "Node-2 reports POWER-FAIL, and all its three physical neighbors (Nodes 0, 1, and 5) report Critical LOS alarms — consistent with complete node outage. No mutual LOS pair exists to indicate a fiber cut, and downstream AIS alarms propagate from this origin."
+}
+```

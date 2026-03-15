@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-2", "Node-3"],
+  "confidence": 0.95,
+  "reasoning": "LOS alarms occur simultaneously at Node-2 (CA-SanDiego), Node-3 (UT-SaltLakeCity), Node-1 (CA-PaloAlto), and Node-4 (CO-Boulder), indicating a widespread signal loss across geographically dispersed nodes — typical of a fiber cut affecting a shared trunk segment. Node-2 and Node-3 are adjacent in the likely west-to-east optical path (San Diego → Salt Lake City → Boulder → Palo Alto), and both show LOS *and* OPR-ABNORMAL, suggesting bidirectional failure. AIS and R-LOF alarms downstream (e.g., TX-Houston, MI-AnnArbor, DC-CollegePark) on lightpaths LP-29/LP-36 confirm upstream signal collapse — consistent with a physical break between Node-2 and Node-3, severing the primary optical path before it propagates further east. Node-9’s LASER-BIAS-HIGH is isolated and non-critical; it's a secondary symptom or unrelated aging issue."
+}
+```

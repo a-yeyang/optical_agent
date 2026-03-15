@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-4", "Node-6"],
+  "confidence": 0.92,
+  "reasoning": "Multiple geographically dispersed nodes (Node-2, Node-4, Node-6, Node-12) simultaneously report LOS and OPR-ABNORMAL at the same microsecond-level timestamp, indicating a common upstream failure. Critically, Node-4 and Node-6 both show LOS *and* OPR-ABNORMAL — consistent with bidirectional signal loss on a shared fiber span between them. Supporting evidence: AIS alarms on Node-5, Node-10, and Node-13 all reference lightpath LP-12, which likely traverses the Node-4–Node-6 link; R-LOF and BER-TH-CROSS downstream further confirm signal degradation originating upstream. Node-3’s LASER-BIAS-HIGH is isolated and non-critical, ruling out widespread node failure."
+}
+```

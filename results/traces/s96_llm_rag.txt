@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-2"],
+  "confidence": 0.98,
+  "reasoning": "Node-2 reports POWER-FAIL at the exact same timestamp as multiple neighbor nodes (Node-5, Node-1, Node-0, Node-9) report LOS alarms pointing toward it — consistent with Rule [3]: a powered-down node causes immediate LOS at all its physical neighbors. AIS alarms downstream (e.g., Node-7, Node-13, Node-10) are secondary and trace back to this upstream failure. No pair of adjacent nodes shows mutual LOS (ruling out fiber cut per Rule [1]), and transient/secondary alarms (TEMP-HIGH, LASER-BIAS-HIGH, BER-TH-CROSS) are not root causes."
+}
+```

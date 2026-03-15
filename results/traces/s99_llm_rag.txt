@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-10"],
+  "confidence": 0.98,
+  "reasoning": "Node-10 reports POWER-FAIL at the exact same timestamp as multiple neighbor nodes (Node-11, Node-3, Node-13) report LOS alarms pointing toward it — consistent with Reference [3] diagnosis rule. Additionally, Node-2 and Node-1 show transient LOS, which may be secondary effects or unrelated noise; their timing is slightly later and lacks corroborating bidirectional LOS, so they don’t indicate a local fiber cut. AIS alarms at Node-5 and Node-4 are downstream propagations from the upstream fault (per [2]), further supporting that the root cause originated at Node-10. No pair of adjacent nodes shows mutual LOS, ruling out fiber cut per [1]."
+}
+```

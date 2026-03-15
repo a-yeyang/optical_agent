@@ -1,0 +1,20 @@
+The alarm logs show simultaneous Critical LOS (Loss of Signal) at Node-5 (TX-Houston) and Node-4 (CO-Boulder) at nearly identical timestamps (~11:19:00.034–0.040), indicating a bidirectional signal loss between them. This is the strongest indicator of a physical fiber cut on the link connecting these two nodes.
+
+Supporting evidence:
+- Both nodes report LOS *and* OPR-ABNORMAL (optical power abnormal) at the same time — consistent with complete signal interruption, not gradual degradation.
+- Downstream nodes (Node-13, Node-10, Node-3, Node-8) report AIS (Alarm Indication Signal) and R-LOF — classic symptoms of upstream signal failure propagating downstream along lightpaths (e.g., LP-17, LP-25), implying the fault originates upstream of them.
+- Node-8 reports transient LOS — likely a ripple effect or brief reflection during the event, not primary cause.
+- Isolated warnings (LASER-BIAS-HIGH, TEMP-HIGH, BER-TH-CROSS) are secondary effects (e.g., lasers compensating or modules overheating due to loss of lock), not root causes.
+
+No single node shows isolated hardware failure indicators (e.g., laser OFF, module offline, power supply failure, or control plane crash). All critical alarms are synchronized and spatially localized to the Node-4 ↔ Node-5 span.
+
+Thus, the root cause is a fiber cut between Node-4 and Node-5.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-4", "Node-5"],
+  "confidence": 0.98,
+  "reasoning": "Simultaneous Critical LOS and OPR-ABNORMAL alarms at Node-4 and Node-5 indicate bidirectional signal loss on their interconnecting fiber; downstream AIS/R-LOF alarms confirm propagation of upstream failure, ruling out isolated node failure."
+}
+```

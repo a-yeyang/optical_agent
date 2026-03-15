@@ -1,0 +1,14 @@
+The alarm logs show a simultaneous Loss of Signal (LOS) at Node-1 (CA-PaloAlto) and Node-2 (CA-SanDiego) at the exact same microsecond (11:16:00.012), followed immediately by optical power abnormal (OPR-ABNORMAL) on both — strongly indicating a bidirectional fiber break between them. LOS is a physical-layer failure that propagates upstream/downstream; when two adjacent nodes report LOS *simultaneously*, it is diagnostic of a fiber cut in the span connecting them — not a node failure (which would typically cause asymmetric alarms, e.g., one node shows LOS while the other shows AIS or R-LOF *after* the fact, or shows no signal on transmit but may still receive).
+
+All downstream AIS (Alarm Indication Signal) alarms (e.g., at Node-13, Node-5, Node-9, Node-12) across multiple lightpaths (LP-8, LP-11, LP-31) are consistent with traffic disruption originating upstream — i.e., the fiber cut between Node-1 and Node-2 has severed the primary optical path feeding eastward routes. The transient LOS at Node-6 and scattered minor/low-severity alarms (R-LOF, TEMP-HIGH, LASER-BIAS-HIGH) are secondary effects — likely due to rerouting attempts, power transients, or thermal responses — not root causes.
+
+No node reports internal hardware failure (e.g., “LASER-FAULT”, “MODULE-OFFLINE”, “POWER-SUPPLY-FAIL”) — only signal loss and its cascading indicators. Therefore, the root cause is a fiber cut between Node-1 and Node-2.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-1", "Node-2"],
+  "confidence": 0.98,
+  "reasoning": "Simultaneous LOS and OPR-ABNORMAL at Node-1 and Node-2 indicates bidirectional fiber break between them; all downstream AIS/R-LOF alarms are consistent with upstream path failure, and no node reports internal hardware fault."
+}
+```

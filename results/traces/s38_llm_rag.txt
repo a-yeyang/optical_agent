@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-0", "Node-1"],
+  "confidence": 0.95,
+  "reasoning": "Nodes Node-0 (WA-Seattle) and Node-1 (CA-PaloAlto) both report LOS alarms at nearly identical timestamps (10:38:00.047–0.060), and they are adjacent in the geographic/optical topology (West Coast chain: Seattle → Palo Alto → San Diego). Node-2 (San Diego) also reports LOS — consistent with being downstream of Node-1, and its LOS is likely triggered by AIS propagation from Node-1. Critically, Node-0 and Node-1 report mutual LOS (i.e., each sees loss from the other direction), satisfying the diagnostic rule in [1]: 'TWO adjacent nodes both report LOS alarms pointing at each other' strongly indicates a fiber cut on the link between them. All other alarms (AIS, R-LOF, OPR-ABNORMAL) are downstream or cascading effects — e.g., AIS at Node-7, Node-5, Node-13 trace back to upstream LOS sources, and R-LOF appears later per [2], confirming it's not root cause. No evidence of broad transmitter failure (e.g., Node-3 has only warnings, not critical LOS), supporting localized physical fault."
+}
+```

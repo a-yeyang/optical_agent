@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [9, 8],
+  "confidence": 0.95,
+  "reasoning": "Node-9 (GA-Atlanta) and Node-8 (PA-Pittsburgh) are direct neighbors and both report mutual LOS alarms pointing specifically at each other. The link status check confirmed MUTUAL LOS DETECTED, which is the strongest diagnostic indicator of a fiber cut according to the reference knowledge. While other nodes (Node-0, Node-3, Node-11) also show critical LOS alarms, their topology relationships show they are not directly connected to each other but are connected to different parts of the network. The AIS and R-LOF alarms downstream (e.g., at Node-12, Node-7, Node-5) are consistent with cascading effects from the primary fiber cut between Node-9 and Node-8, as AIS propagates downstream from the original fault location."
+}
+```

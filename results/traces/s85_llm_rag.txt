@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-4"],
+  "confidence": 0.98,
+  "reasoning": "Node-4 reports POWER-FAIL at exactly the same timestamp as LOS alarms at Nodes 6, 3, and 5 — all of which are direct physical neighbors of Node-4 (per standard topology where Node-4 is a central hub in CO-Boulder). This matches the POWER-FAIL diagnosis rule: a single node failure causing simultaneous LOS at all its neighbors. AIS alarms downstream (e.g., at Nodes 13, 10, 8, 7, 11) are secondary, propagated signals triggered by the upstream signal loss from Node-4. The transient LOS at Node-2 is unrelated (timestamp-aligned but not neighbor-linked), and BER/LASER-BIAS-HIGH are minor or derivative warnings."
+}
+```

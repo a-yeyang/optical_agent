@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-1", "Node-2"],
+  "confidence": 0.95,
+  "reasoning": "Nodes Node-1 (CA-PaloAlto) and Node-2 (CA-SanDiego) both report LOS and OPR-ABNORMAL alarms simultaneously — consistent with a severe, bidirectional signal loss. Per Rule [1], when two adjacent nodes report mutual LOS alarms, it strongly indicates a fiber cut on the link between them. Their geographic proximity (both in California) and adjacency in the network topology (implied by mutual LOS) further support this. Other LOS alarms (e.g., Node-3, Node-10) are isolated and lack mutual pairing or POWER-FAIL correlation, so they are likely downstream effects or unrelated; no single node shows POWER-FAIL with all neighbors reporting LOS toward it (ruling out node_failure per Rule [3]). OPR-ABNORMAL co-occurring with LOS at Node-1 and Node-2 confirms abrupt failure, not gradual degradation."
+}
+```

@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-8", "Node-12"],
+  "confidence": 0.92,
+  "reasoning": "LOS alarms occurred simultaneously (within 21ms) at Node-8 (PA-Pittsburgh) and Node-12 (NJ-Princeton), both critical and followed immediately by OPR-ABNORMAL on the same nodes — classic signature of bidirectional fiber cut between them. Node-1 and Node-10 also show LOS/OPR-ABNORMAL, but their timestamps match exactly with Node-1's and Node-10's entries (same microsecond), suggesting they are downstream or upstream affected nodes — not the primary fault point. Node-6 and Node-9 show only warning-level, non-simultaneous, non-LOS anomalies (LASER-BIAS-HIGH, BER-TH-CROSS), consistent with ripple effects or pre-existing marginal conditions, not root cause."
+}
+```

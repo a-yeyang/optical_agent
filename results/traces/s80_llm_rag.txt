@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-6"],
+  "confidence": 0.98,
+  "reasoning": "Node-6 reports POWER-FAIL at exactly the same timestamp as multiple neighbor nodes (Node-7, Node-4, Node-10) report LOS alarms pointing toward it — consistent with the POWER-FAIL diagnosis rule: all physical neighbors lose signal simultaneously when a node loses power. The AIS alarms downstream (e.g., Node-2, Node-3, Node-0, Node-5) are secondary and propagate from this root failure. Transient LOS at Node-1 and warnings (LASER-BIAS-HIGH, TEMP-HIGH, BER-TH-CROSS) are non-critical and temporally later or unrelated to the primary event."
+}
+```

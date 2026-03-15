@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-6", "Node-10"],
+  "confidence": 0.92,
+  "reasoning": "Multiple geographically dispersed nodes (Node-10, Node-6, Node-3, Node-5) simultaneously report LOS and OPR-ABNORMAL at microsecond-level synchronization, indicating a common upstream failure rather than independent node failures. Node-6 and Node-10 both show LOS *and* laser bias warnings — consistent with receivers detecting no signal (LOS) while transmitters on the far end may still be active but unconnected (e.g., due to severed fiber between them). Node-1 (CA-PaloAlto) shows only BER-TH-CROSS — a downstream effect likely from degraded signal propagation post-cut, not a local fault. The absence of node-specific hardware alarms (e.g., PSU-FAIL, FAN-FAIL, CPU-HIGH) and presence of correlated optical power loss across multiple nodes strongly points to a physical fiber break between Node-6 and Node-10, which are adjacent in typical US backbone topology (Lincoln ↔ Ann Arbor)."
+}
+```

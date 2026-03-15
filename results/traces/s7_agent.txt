@@ -1,0 +1,24 @@
+The evidence is conclusive:
+
+- Node-7 and Node-8 are direct physical neighbors.
+- Both report Critical LOS *specifically on the interface facing each other*.
+- `check_link_status` confirms mutual LOS — a hallmark of a fiber cut (not node failure).
+- Neither node reports POWER-FAIL or any other equipment-level critical alarm — only signal-loss and optical power issues on that single link.
+- The OPR-ABNORMAL alarms on both ends further support a physical layer disruption (e.g., severed fiber), not transmitter burnout or power loss.
+
+The other Critical LOS alarms at Node-3 and Node-13 are likely secondary effects or independent — but notably:
+- Node-3’s LOS has no reciprocal report from its neighbors (e.g., Node-2 or Node-4) in the critical list, and Node-2 only has a Warning (LASER-BIAS-HIGH), not Critical.
+- Node-13’s LOS similarly lacks mutual confirmation; its neighbors (e.g., Node-9, Node-12) aren’t reporting Critical LOS.
+
+Thus, the dominant, highest-confidence root cause is the fiber cut between Node-7 and Node-8.
+
+Confidence is high (0.95) because mutual LOS is a definitive diagnostic signature per optical network standards, and all corroborating data (topology, absence of POWER-FAIL, link-specific OPR-ABNORMAL) align.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [7, 8],
+  "confidence": 0.95,
+  "reasoning": "Node-7 and Node-8 are direct neighbors and both report mutual LOS on their interconnecting interface, which is the definitive signature of a fiber cut. No POWER-FAIL or other node-level failures are present, and supporting OPR-ABNORMAL alarms are link-specific."
+}
+```

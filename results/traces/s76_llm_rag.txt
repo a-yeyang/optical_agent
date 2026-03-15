@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-1", "Node-2"],
+  "confidence": 0.98,
+  "reasoning": "Both Node-1 (CA-PaloAlto) and Node-2 (CA-SanDiego) report simultaneous LOS alarms at identical timestamps (2026-03-15T11:16:00.012), pointing at each other per standard bidirectional fiber links. This satisfies the diagnostic rule in [1]: 'If TWO adjacent nodes both report LOS alarms pointing at each other, it strongly indicates a fiber cut on the link between them.' All other alarms (AIS, R-LOF, OPR-ABNORMAL, etc.) are downstream or cascading effects — AIS propagates downstream from the fault origin, and R-LOF appears later as a tertiary symptom. The transient LOS on Node-6 is isolated and non-simultaneous, ruling out widespread node failure. No upstream transmitter failure is indicated since both ends lost signal concurrently — consistent with physical medium interruption, not equipment outage."
+}
+```

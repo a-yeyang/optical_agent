@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-1"],
+  "confidence": 0.98,
+  "reasoning": "Node-1 reports POWER-FAIL at the earliest timestamp (11:26:00.000), and all its immediate physical neighbors — Node-0 (WA-Seattle), Node-2 (CA-SanDiego), and Node-3 (UT-SaltLakeCity) — simultaneously report LOS alarms pointing toward Node-1. This pattern matches the POWER-FAIL diagnosis rule: a single node failure causing LOS at all adjacent nodes. The widespread AIS alarms downstream (e.g., at Node-5, Node-7, Node-12, Node-13) are secondary effects propagated from upstream LOS conditions, consistent with AIS being a downstream maintenance signal — not root cause. No pair of adjacent nodes reports mutual LOS (ruling out fiber cut), and no other node shows POWER-FAIL."
+}
+```

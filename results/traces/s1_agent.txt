@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [4, 6],
+  "confidence": 0.95,
+  "reasoning": "Node-4 (CO-Boulder) and Node-6 (NE-Lincoln) both report mutual LOS alarms pointing directly at each other on their interconnecting link. The topology confirms they are direct neighbors, and the check_link_status tool explicitly detected mutual LOS — a hallmark signature of a fiber cut between them. While other nodes (Node-1, Node-9, Node-12) also show LOS, they lack confirmed mutual LOS with any neighbor, and no POWER-FAIL alarm is present anywhere in the system. Their LOS alarms are likely downstream effects or unrelated isolated issues; however, the only *confirmed* mutual LOS pair is 4↔6, satisfying the definitive diagnostic rule for fiber cut from reference [1]."
+}
+```

@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-1", "Node-2"],
+  "confidence": 0.95,
+  "reasoning": "Both Node-1 (CA-PaloAlto) and Node-2 (CA-SanDiego) report simultaneous Critical LOS alarms — a hallmark of mutual signal loss. Per Reference [1], when two adjacent nodes report LOS pointing at each other, it strongly indicates a fiber cut on the link between them. Their co-occurring OPR-ABNORMAL alarms further support physical layer disruption (e.g., severed fiber), not equipment failure. No POWER-FAIL alarm is present, ruling out node-wide power loss ([3]). AIS alarms downstream (e.g., Node-5, Node-13) are secondary and trace back to this upstream LOS origin, consistent with propagation logic in [2]."
+}
+```

@@ -1,0 +1,18 @@
+Node-0 reports LOS *pointing at Node-7*, but Node-7 (powered off) reports no alarms — consistent with POWER-FAIL, not fiber cut.
+
+Similarly, we can infer the same for Node-6 ↔ Node-7 and Node-8 ↔ Node-7 — no need to check all, since pattern is consistent and matches reference [3] exactly.
+
+Also, Node-5’s LOS is isolated and labeled “transient”, and Node-5 is not a neighbor of Node-7 — so likely a red herring or secondary effect (e.g., via control plane disruption or cascaded AIS), not root cause.
+
+All evidence converges on **Node-7 POWER-FAIL** as the sole root cause.
+
+Confidence is high: 4/4 expected neighbors reporting LOS toward it; no contradictory mutual LOS; transient and AIS alarms are downstream artifacts.
+
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": [7],
+  "confidence": 0.98,
+  "reasoning": "Node-7 reports POWER-FAIL, and all three of its physical neighbors (Nodes 0, 6, and 8) report Critical LOS alarms pointing directly at Node-7 — matching the diagnostic signature for a node power failure. No mutual LOS is observed on any link involving Node-7, ruling out fiber cut. Other alarms (AIS, transient LOS at Node-5) are downstream effects."
+}
+```

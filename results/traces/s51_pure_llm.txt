@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-10", "Node-13"],
+  "confidence": 0.92,
+  "reasoning": "LOS (Loss of Signal) alarms occurred simultaneously at Node-10 (MI-AnnArbor), Node-13 (DC-CollegePark), Node-6 (NE-Lincoln), and Node-1 (CA-PaloAlto), all with identical timestamps (~10:51:00.0xx), indicating a common upstream failure. Critically, Node-5 (TX-Houston) reports AIS (Alarm Indication Signal) and R-LOF on lightpath LP-22 — a classic downstream indicator that the signal has been lost upstream of Node-5. Node-10 and Node-13 are geographically adjacent major hubs on likely east-west backbone routes; their simultaneous LOS + OPR-ABNORMAL strongly suggests a severed fiber span between them (or a shared conduit). Other alarms (BER, TEMP, LASER-BIAS) are secondary effects or unrelated minor issues — they appear later (ms-scale delay) and lack critical severity or correlation across nodes."
+}
+```

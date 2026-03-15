@@ -1,0 +1,14 @@
+The link status check confirms mutual LOS between Node-7 and Node-8, with both nodes reporting LOS specifically pointing at each other. This is the definitive signature of a fiber cut on the link between them.
+
+The other Critical LOS alarms at Nodes 2, 5, and 10 are likely secondary effects or separate issues, but the mutual LOS between 7 and 8 is the clearest and most direct evidence of a root cause. According to the reference knowledge, when two adjacent nodes both report LOS alarms pointing at each other, it strongly indicates a fiber cut on the link between them.
+
+The confidence is very high because this is the textbook case for fiber cut diagnosis - mutual directional LOS alarms on a confirmed physical link.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [7, 8],
+  "confidence": 0.95,
+  "reasoning": "Node-7 and Node-8 are direct neighbors in the topology and both report mutual LOS alarms pointing specifically at each other (Node-7 has LOS toward Node-8, Node-8 has LOS toward Node-7). The link status check confirms mutual LOS detection, which is the definitive signature of a fiber cut according to optical network diagnostic principles."
+}
+```

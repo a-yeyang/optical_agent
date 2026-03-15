@@ -1,0 +1,20 @@
+Confirmed: mutual LOS on the Node-6 ↔ Node-7 link, with explicit directionality — diagnostic signature of a **fiber cut** (Reference [1]).
+
+Now, what about Node-5 and Node-11? Their LOS alarms are unexplained by mutual evidence — but note: they *also* have co-occurring OPR-ABNORMAL, which supports abrupt signal loss (not gradual). However, without mutual LOS or a common upstream failure (e.g., POWER-FAIL at a shared neighbor), these may be secondary effects — e.g., due to protection switching overload, misconfiguration, or transient sync loss. But the *root cause* must explain the most definitive, highest-severity, and earliest-occurring alarms.
+
+The earliest Critical alarms (timestamps ~10:05:00.016–00.022) are precisely Node-7 and Node-6 — simultaneous, mutual, and topologically adjacent. This is the canonical fiber cut signature.
+
+No POWER-FAIL is present → node failure is ruled out (Reference [3]).
+
+Therefore, the root cause is a **fiber cut between Node-6 and Node-7**.
+
+Confidence is high (0.95): mutual LOS is the gold-standard indicator; topology confirms adjacency; no contradictory evidence (e.g., POWER-FAIL or widespread LOS beyond this pair).
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [6, 7],
+  "confidence": 0.95,
+  "reasoning": "Node-6 and Node-7 are direct physical neighbors and both report mutual LOS alarms pointing at each other, which is the definitive signature of a fiber cut per diagnostic reference [1]. No POWER-FAIL alarms exist, ruling out node failure. Node-5 and Node-11 LOS alarms lack mutual evidence and are likely secondary or isolated events not driving the primary alarm storm."
+}
+```

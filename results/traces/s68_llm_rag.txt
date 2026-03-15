@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-8", "Node-12"],
+  "confidence": 0.95,
+  "reasoning": "Both Node-8 (PA-Pittsburgh) and Node-12 (NJ-Princeton) report simultaneous, critical LOS alarms — a hallmark diagnostic pattern for a fiber cut between them per Rule [1]. Their LOS alarms are the earliest and most severe (Critical), and no upstream transmitter failure is indicated (e.g., no corresponding laser or bias alarms at either node that would suggest local transmitter fault). OPR-ABNORMAL at both nodes supports signal loss due to physical break. AIS and R-LOF alarms downstream (e.g., at Node-7, Node-9) are consistent with cascading effects of the primary fiber fault, per Rules [2] and [3]. Transient LOS at Node-10/Node-13 and LASER-BIAS-HIGH at Node-5 are unrelated outliers (timing, severity, and lack of mutual adjacency)."
+}
+```

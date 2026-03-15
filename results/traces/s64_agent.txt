@@ -1,0 +1,16 @@
+The mutual LOS detection between Node-1 and Node-2 confirms a fiber cut on the link between them. This is the most critical issue in the alarm storm.
+
+Let me also check if there are any POWER-FAIL alarms that might indicate a node failure instead, but from the critical alarms summary, I only see LOS alarms, no POWER-FAIL alarms.
+
+The other LOS alarms (Node-6 and Node-8) are marked as "transient" which suggests they might be secondary effects or less severe issues, but the mutual LOS between Node-1 and Node-2 is the clearest root cause.
+
+Based on the reference knowledge [1], mutual LOS between adjacent nodes is the strongest indicator of a fiber cut.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [1, 2],
+  "confidence": 0.95,
+  "reasoning": "Node-1 (CA-PaloAlto) and Node-2 (CA-SanDiego) are direct neighbors and both report mutual LOS alarms pointing at each other, which is the classic signature of a fiber cut according to the diagnostic rules. The link status check confirmed mutual LOS detection."
+}
+```

@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-3", "Node-4"],
+  "confidence": 0.95,
+  "reasoning": "Nodes 3 (UT-SaltLakeCity) and 4 (CO-Boulder) both report simultaneous LOS alarms — a hallmark of a bidirectional fiber cut between them per Rule [1]. Node-7 also reports a transient LOS, but it's isolated and followed by BER-TH-CROSS (a symptom, not root cause); Node-7’s LOS is likely spurious or due to signal degradation from the same upstream fault, but lacks a reciprocal LOS from its neighbors. All AIS and R-LOF alarms downstream (e.g., Nodes 2, 5, 12, 13) are cascading effects — AIS propagates downstream from the fault origin, and R-LOF appears later at destinations (per Rules [2] and [3]). No node reports upstream transmitter failure (e.g., no laser-off or power-supply alarms at Node-3 or Node-4), and OPR-ABNORMAL at Nodes 3 and 4 supports signal loss rather than equipment failure. Thus, the fiber link between Node-3 and Node-4 is the most probable location of the cut."
+}
+```

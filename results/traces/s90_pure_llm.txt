@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-0"],
+  "confidence": 0.98,
+  "reasoning": "Node-0 (WA-Seattle) reports a Critical POWER-FAIL alarm at the exact same timestamp as all downstream LOS and AIS alarms begin. LOS at Nodes 7, 1, 2, and 11 indicates loss of optical signal across geographically dispersed nodes — inconsistent with a localized fiber cut. Multiple AIS alarms (on LP-1, LP-6, LP-9, LP-22, LP-25) across diverse paths (TX, PA, NE, DC, CO, MI, GA) strongly suggest a common upstream failure point. Node-0 is the westernmost node in the topology and likely serves as a key ingress or hub node; its power failure would collapse upstream transmission to the entire core network, explaining the cascade of LOS (at nodes directly dependent on Node-0’s transmit) and AIS (at nodes downstream of those, receiving only alarm-indicating frames). No concurrent fiber-cut signatures (e.g., bidirectional LOS on adjacent nodes) are present, and TEMP-HIGH/LASER-BIAS-HIGH/BER-TH-CROSS are secondary effects or unrelated warnings."
+}
+```

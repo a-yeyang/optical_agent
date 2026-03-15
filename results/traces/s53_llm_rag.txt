@@ -1,0 +1,144 @@
+We are given a set of alarm logs and reference knowledge about optical network alarms.
+
+Goal: Determine root cause — either **fiber_cut** or **node_failure**, with precise fault location and confidence.
+
+---
+
+### Step 1: Identify patterns in LOS alarms
+
+LOS alarms (critical) occur at:
+- Node-12 (NJ-Princeton)
+- Node-13 (DC-CollegePark)
+- Node-3 (UT-SaltLakeCity)
+- Node-0 (WA-Seattle)
+- Node-6 (NE-Lincoln)
+
+That’s **5 nodes**, all reporting LOS simultaneously (~same timestamp, within ~1.5 sec), suggesting a common root cause affecting multiple links.
+
+But per Reference [1]:  
+> If TWO adjacent nodes both report LOS alarms pointing at each other, it strongly indicates a fiber cut on the link between them.
+
+So we need to check for *pairs* of adjacent nodes both reporting LOS — especially if they’re pointing at each other.
+
+However, the logs don’t explicitly say *which port/interface* or *which neighbor* is affected — but the naming convention and domain knowledge help.
+
+Let’s infer adjacency from node IDs and locations:
+
+- Node-12: NJ-Princeton  
+- Node-13: DC-CollegePark → geographically adjacent (East Coast, ~200 mi). Very likely directly connected.
+
+Both Node-12 and Node-13 report:
+- LOS (critical)
+- OPR-ABNORMAL (major) → per [2], this confirms severe signal interruption (not gradual degradation).
+
+✅ This matches the “two adjacent nodes both report LOS pointing at each other” pattern → strong indicator of **fiber cut between Node-12 and Node-13**.
+
+Now check others:
+
+- Node-0: WA-Seattle  
+- Node-3: UT-SaltLakeCity  
+→ Seattle ↔ Salt Lake City is a known major fiber route (e.g., via I-84/I-15 corridor). Also plausible adjacency.
+
+Both report:
+- LOS  
+- OPR-ABNORMAL (Node-0 and Node-3 both have OPR-ABNORMAL)
+
+✅ Another candidate pair: **Node-0 and Node-3**
+
+- Node-6: NE-Lincoln  
+Any neighbor? Node-3 is UT; Node-6 is NE — not adjacent directly (CO/KS would be in between). But let’s hold.
+
+Also note:
+- Node-8 (PA-Pittsburgh) reports AIS and R-LOF — these are *downstream effects*: AIS means upstream has failed (e.g., LOS or signal loss); R-LOF confirms frame sync lost due to upstream issue.
+- Node-10 (MI-AnnArbor) also reports AIS and R-LOF — again, downstream impact.
+
+So AIS/R-LOF at Node-8 and Node-10 suggest their *upstream nodes* (likely Node-12 or Node-13 or Node-6) are failing — consistent with a break propagating.
+
+But crucially: **No POWER-FAIL alarm appears anywhere**.
+
+Reference [3] says:
+> If a single node reports POWER-FAIL and all its physical neighbors report LOS pointing toward that node → node failure.
+
+But here:  
+❌ No POWER-FAIL alarm in logs.  
+✅ Multiple *pairs* of geographically adjacent nodes reporting LOS + OPR-ABNORMAL.
+
+Also, the alarms are *not* all centered on one node’s neighbors — e.g., Node-12’s neighbors would likely include Node-13 and maybe Node-8 or Node-11 — but Node-8 shows AIS, not LOS. So Node-8 is *not* reporting LOS — only AIS/R-LOF — meaning it still has power and local laser, but upstream signal gone. That fits a fiber cut *upstream of Node-8*, not at Node-8 itself.
+
+Similarly, Node-10 reports AIS, not LOS — again, downstream effect.
+
+So the primary LOS reports are at:
+- Node-0 & Node-3 → likely cut between them  
+- Node-12 & Node-13 → likely cut between them  
+
+Are these two independent cuts? Possibly — but timing is identical (all within 10ms), suggesting a common event (e.g., regional disaster, backhoe incident on multiple routes). However, per diagnostic rules, we go by strongest evidence.
+
+Which pair has strongest support?
+
+- Node-12 and Node-13: both LOS + both OPR-ABNORMAL → ✅ per [1] and [2]  
+- Node-0 and Node-3: same → ✅  
+- Node-6 reports LOS + OPR-ABNORMAL, but no *adjacent partner* reporting LOS — Node-3 is far; Node-6’s likely neighbors could be Node-5 (TX-Houston? too far), Node-7, or Node-11 — none reported. So Node-6 alone doesn’t confirm a cut — could be isolated failure, but no POWER-FAIL, and it has OPR-ABNORMAL+LOS → suggests it’s *on the same broken span* as one of the pairs.
+
+Wait — what if Node-6 is connected to Node-12 or Node-13? Unlikely (geography: NE-Lincoln to NJ/DC is cross-country; would go through Chicago/Denver). So Node-6 LOS may indicate *another* cut — but then why no other neighbors reporting LOS? That weakens multi-cut hypothesis.
+
+Alternative: Could Node-6 be *the upstream node* for Node-12 or Node-13? Let's test topology plausibility.
+
+Standard US optical backbone:
+- West: WA-Seattle (Node-0) → ID-Boise? → UT-SaltLakeCity (Node-3) → CO-Denver → NE-Lincoln (Node-6) → IA-DesMoines → IL-Chicago → IN-Indianapolis → OH-Columbus → PA-Pittsburgh (Node-8) → NJ-Princeton (Node-12) → DC-CollegePark (Node-13)
+
+So linear path:  
+Node-0 → Node-3 → Node-6 → … → Node-8 → Node-12 → Node-13
+
+If that’s the case, then:
+- Node-0 LOS: input lost → but it’s an endpoint? Could be transmitter failure or cut before it — but no upstream node logged.
+- Node-3 LOS + OPR-ABNORMAL: likely cut *between Node-0 and Node-3*, OR *between Node-3 and Node-6*.
+- Node-6 LOS + OPR-ABNORMAL: if cut between Node-3 and Node-6, then Node-6 loses signal from Node-3 → Node-6 reports LOS. Node-3 would *not* report LOS from Node-6 unless bidirectional fiber — but LOS is per receiver. So Node-3 would report LOS only on its *west-facing* port (if cut to Node-0) or *east-facing* port (if cut to Node-6).
+
+But Node-3 reports **one** LOS — unspecified port. However, it *also* reports OPR-ABNORMAL — which, per [2], when co-occurring with LOS, confirms severe interruption (i.e., not just low power — full loss). So likely the port where it expects signal is dead.
+
+Same for Node-6.
+
+So if Node-3 and Node-6 both have LOS, and they’re adjacent in the chain, then cut *between them* would cause:
+- Node-6: LOS on west port (expecting signal from Node-3)  
+- Node-3: LOS on east port (expecting signal from Node-6)? No — wait, LOS is *incoming* signal. So if fiber is cut between them, Node-3’s east port loses signal from Node-6 → Node-3 reports LOS on east port. Node-6’s west port loses signal from Node-3 → Node-6 reports LOS on west port.
+
+So yes — **Node-3 and Node-6 being adjacent and both reporting LOS + OPR-ABNORMAL would also satisfy the fiber-cut rule**.
+
+But do we know they’re adjacent? Location-wise: UT-SaltLakeCity → NE-Lincoln is ~600 mi — typically not direct; usually via Denver (CO). So perhaps Node-4 or Node-5 is in between — but not in logs.
+
+Given data, safest pairs with strongest geographic and alarm correlation are:
+
+- Node-12 & Node-13: NJ ↔ DC — very likely direct link (common metro/core interconnect). Both LOS + OPR-ABNORMAL → high-confidence fiber cut.
+
+- Node-0 & Node-3: Seattle ↔ SLC — also a major long-haul route, often direct or 1-hop. Both LOS + OPR-ABNORMAL → also high-confidence.
+
+But the question asks for **the root cause**, singular — implying one dominant event.
+
+However, the logs show **five LOS nodes**, not just two pairs — so possibly *multiple cuts*, but diagnostic rules prioritize the *most evidentially supported*.
+
+Also note: Node-12 and Node-13 are both on East Coast, same time zone, same microsecond timestamps — highest temporal correlation.
+
+Node-0 and Node-3 are both West/Mountain — also tight timing.
+
+But the problem doesn’t require us to pick *all* cuts — just the root cause type and fault location.
+
+Per [1]: “If TWO adjacent nodes both report LOS alarms pointing at each other” → that’s sufficient for fiber cut diagnosis.
+
+We have at least one such pair: **Node-12 and Node-13**.
+
+No POWER-FAIL anywhere → eliminates node_failure per [3].
+
+Therefore:  
+- root_cause_type = "fiber_cut"  
+- fault_location = ["Node-12", "Node-13"]  
+- confidence: high — both LOS + OPR-ABNORMAL, adjacent geography, identical timestamps  
+- reasoning: Per Rule [1], co-occurring LOS on two adjacent nodes indicates fiber cut between them; confirmed by co-occurring OPR-ABNORMAL per Rule [2]; absence of POWER-FAIL rules out node failure per Rule [3].
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-12", "Node-13"],
+  "confidence": 0.95,
+  "reasoning": "Node-12 and Node-13 are geographically adjacent East Coast nodes; both report simultaneous LOS and OPR-ABNORMAL alarms, satisfying the diagnostic rule for a fiber cut between them. No POWER-FAIL alarm is present, ruling out node failure."
+}
+```

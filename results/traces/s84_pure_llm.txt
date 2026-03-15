@@ -1,0 +1,27 @@
+The alarm log shows a cascade of failures starting with a **Critical POWER-FAIL at Node-13 (DC-CollegePark)** at exactly 11:24:00.000 — the earliest and most severe alarm.
+
+Let’s analyze propagation:
+
+- Node-13 is a critical hub (DC-CollegePark), likely a major optical line system (OLS) or amplifier site, possibly on a backbone fiber route.
+- Within milliseconds, **LOS (Loss of Signal)** appears at Nodes 12 (NJ-Princeton), 10 (MI-AnnArbor), and 5 (TX-Houston). These are geographically dispersed but all experience LOS *simultaneously* — unlikely for independent node failures; more consistent with upstream signal loss.
+- Then, multiple nodes (0, 11, 7, 2, 4, 3, 6, 8, etc.) report **AIS (Alarm Indication Signal)** — meaning they’re receiving no valid signal *from upstream*, and are propagating the alarm downstream. AIS is a standard OTN/SONET/SDH behavior when LOS is detected upstream — confirming signal failure is propagating *in one direction*, not isolated.
+- Node-9 (GA-Atlanta) first reports BER-TH-CROSS (a precursor to LOS), then LOS (transient) — suggesting degradation before full failure, possibly due to power fluctuation or amplifier collapse.
+- Later, transient LASER-BIAS-HIGH (Node-8) and TEMP-HIGH (Node-1) are secondary effects — likely due to system-wide instability or thermal runaway after power loss elsewhere.
+
+Crucially:
+- No other node reports POWER-FAIL — only Node-13 does.
+- All LOS and AIS alarms occur *after* Node-13’s POWER-FAIL, within ~600 ms — consistent with optical signal decay and alarm propagation delay across the network.
+- A fiber cut would typically cause *bidirectional* LOS on adjacent nodes (e.g., if fiber between A–B is cut, both A and B see LOS on that span), but here we see LOS at non-adjacent, widely distributed nodes (NJ, MI, TX) — inconsistent with a single local fiber cut. Instead, this points to a *common upstream source failure*: Node-13 losing power → killing amplification/regeneration → signal collapse across multiple downstream paths.
+
+Also, Node-13 is in Washington, D.C. — a known interconnection hub (e.g., MAE-East, Zayo, Cogent peering point). Its failure would impact many long-haul routes.
+
+Therefore, root cause is **node failure** (power supply or equipment failure) at Node-13, causing cascading signal loss.
+
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-13"],
+  "confidence": 0.97,
+  "reasoning": "Node-13 is the first and only node reporting POWER-FAIL; all subsequent LOS and AIS alarms occur within milliseconds and are geographically dispersed, indicating upstream signal collapse rather than localized fiber damage. AIS propagation confirms downstream reaction to upstream signal loss, consistent with a critical hub node failure."
+}
+```

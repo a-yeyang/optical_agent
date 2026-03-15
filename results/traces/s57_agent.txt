@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [5, 13],
+  "confidence": 0.98,
+  "reasoning": "Node-5 (TX-Houston) and Node-13 (DC-CollegePark) are direct neighbors and both report mutual LOS alarms: Node-5's LOS is explicitly 'on port toward Node-13', and Node-13's LOS is 'on port toward Node-5'. The link status check confirms mutual LOS detection, which according to reference knowledge [2] is the strongest indicator of a fiber cut on the link between them. Other critical LOS nodes (6, 11, 2) do not show mutual LOS with any of their neighbors, indicating they are experiencing downstream cascading effects rather than independent failures."
+}
+```

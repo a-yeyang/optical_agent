@@ -1,0 +1,16 @@
+The pattern shows that Node-3 and Node-4 have mutual LOS pointing at each other, which is the classic signature of a fiber cut. The other LOS alarms (Node-7, Node-8, Node-11) are likely cascading effects or secondary issues.
+
+Looking at the alarm log again, I notice Node-5, Node-13, Node-2, Node-6, Node-1 all have AIS alarms, which according to reference knowledge [3] are downstream-propagated maintenance signals that indicate they're receiving alarm indication signals from upstream nodes. This supports the idea that there's a primary fault upstream that's causing cascading alarms.
+
+The mutual LOS between Node-3 and Node-4 is the strongest evidence of a physical layer failure - specifically a fiber cut on that link. This would explain why both ends lose signal simultaneously.
+
+The other LOS alarms at Node-7, Node-8, and Node-11 don't show mutual LOS with their neighbors, suggesting they might be experiencing equipment failures or other issues, but the fiber cut between Node-3 and Node-4 is the most definitive root cause with the highest confidence.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [3, 4],
+  "confidence": 0.95,
+  "reasoning": "Node-3 and Node-4 both report mutual LOS alarms pointing at each other, which is the definitive signature of a fiber cut according to diagnostic rule [1]. The check_link_status confirmed mutual LOS detection. Other critical LOS alarms (Node-7, Node-8, Node-11) don't show mutual LOS with their neighbors, indicating they are likely secondary effects or independent issues, but the fiber cut between Node-3 and Node-4 is the primary physical layer failure."
+}
+```

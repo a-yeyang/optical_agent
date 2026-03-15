@@ -1,0 +1,16 @@
+The `check_link_status` output confirms **mutual LOS** on the Node-12 ↔ Node-13 link — and explicitly flags it as high-probability fiber cut.
+
+No POWER-FAIL alarm is present at either node (per `get_critical_alarms`), and both nodes report other non-critical alarms (e.g., TEMP-HIGH at Node-12, LASER-BIAS-HIGH at Node-13), indicating they are powered and operational — further ruling out node failure.
+
+The other Critical LOS alarms (Node-4, Node-9) are likely downstream effects or unrelated — but since the mutual LOS between 12–13 is isolated, definitive, and matches the textbook fiber-cut signature, it is the primary root cause.
+
+Confidence is high: mutual LOS + confirmed physical adjacency + no POWER-FAIL + tool confirmation.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [12, 13],
+  "confidence": 0.98,
+  "reasoning": "Node-12 and Node-13 are physically adjacent and both report LOS specifically on the port facing each other. check_link_status confirms mutual LOS, which is the hallmark of a fiber cut. No POWER-FAIL alarms are present, and both nodes show other operational alarms (e.g., TEMP-HIGH, LASER-BIAS-HIGH), confirming they are powered and functional — ruling out node failure."
+}
+```

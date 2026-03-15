@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-12"],
+  "confidence": 0.95,
+  "reasoning": "Node-12 reports a Critical POWER-FAIL alarm at the exact same timestamp as cascading LOS alarms at Nodes 11, 8, and 13 — all downstream or adjacent in the optical path — and AIS alarms propagating westward (e.g., LP-32/LP-35 affecting Nodes 5, 0, 2). POWER-FAIL is a definitive hardware-level failure that would extinguish all outbound optical signals, causing immediate LOS at downstream nodes and AIS propagation along affected lightpaths. Transient LOS at Node-3 and BER/BIAS warnings at Node-0/Node-2 are consistent with signal degradation following upstream collapse. No paired symmetric LOS (e.g., Node-A and Node-B both reporting LOS on same fiber) suggests a unilateral source failure, not a bidirectional fiber cut."
+}
+```

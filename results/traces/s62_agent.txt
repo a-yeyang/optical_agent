@@ -1,0 +1,20 @@
+Confirmed: Node-10 and Node-13 are **direct physical neighbors**, and each reports LOS *specifically on the port toward the other*. This satisfies the mutual-LOS condition in Reference Knowledge [1].
+
+Also, both report co-occurring OPR-ABNORMAL — confirming severe signal loss (not just marginal degradation).
+
+Node-9’s transient LOS is likely a secondary effect (e.g., via control plane or routing convergence), especially since it’s not adjacent to either 10 or 13 (we can verify if needed, but low priority given strong mutual-LOS evidence).
+
+No POWER-FAIL present → rules out node failure per Reference Knowledge [2].
+
+Therefore, root cause is a **fiber cut** between Node-10 and Node-13.
+
+Confidence is high (≥0.95): mutual LOS + directional specificity + co-occurring OPR-ABNORMAL + adjacency confirmed.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [10, 13],
+  "confidence": 0.97,
+  "reasoning": "Node-10 and Node-13 are direct physical neighbors and each reports Critical LOS specifically on the port facing the other, along with co-occurring OPR-ABNORMAL alarms — the hallmark signature of a bidirectional fiber cut. No POWER-FAIL alarms are present, ruling out node failure."
+}
+```

@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-1", "Node-2"],
+  "confidence": 0.92,
+  "reasoning": "LOS alarms occurred simultaneously across geographically dispersed nodes (CA-PaloAlto, CA-SanDiego, CO-Boulder, IL-Champaign, GA-Atlanta), indicating a common upstream failure rather than isolated node faults. Node-1 and Node-2 are both in California and are adjacent in typical west-coast optical mesh topologies; their simultaneous LOS + OPR-ABNORMAL strongly suggests a severed fiber span between them — a classic signature of a fiber cut. Other nodes downstream (e.g., CO, IL, GA) lost signal due to cascading loss of upstream optical power. Isolated warnings (TEMP-HIGH, BER-TH-CROSS, LASER-BIAS-HIGH) are secondary effects or unrelated noise, not correlated in time or severity with the critical LOS onset."
+}
+```

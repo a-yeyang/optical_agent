@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-5", "Node-9"],
+  "confidence": 0.95,
+  "reasoning": "Nodes Node-5 (TX-Houston) and Node-9 (GA-Atlanta) both report simultaneous LOS alarms — a hallmark diagnostic signature of a fiber cut between them per Rule [1]. No other adjacent node pair shows mutual LOS. All other LOS alarms (e.g., Node-8, Node-11, Node-12) are isolated and lack reciprocal LOS from their neighbors, making upstream transmitter failure or local issues less likely. AIS and R-LOF alarms downstream (e.g., Node-3, Node-4, Node-1) are consistent with cascading effects from the primary fault. OPR-ABNORMAL on multiple nodes supports signal loss but is secondary; LASER-BIAS-HIGH and TEMP-HIGH are unrelated warnings not correlated in time or topology with the critical LOS cluster."
+}
+```

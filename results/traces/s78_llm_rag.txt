@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-12", "Node-13"],
+  "confidence": 0.95,
+  "reasoning": "Nodes Node-12 (NJ-Princeton) and Node-13 (DC-CollegePark) both report simultaneous, critical LOS alarms — a hallmark of a bidirectional fiber cut between them per Rule [1]. Their co-occurring OPR-ABNORMAL alarms further support physical layer disruption (e.g., severed fiber). All AIS and R-LOF alarms downstream (e.g., Node-5, Node-2, Node-1 for LP-7; Node-5, Node-4 for LP-20) are consistent with cascading propagation from this upstream fault. Transient LOS at Node-8 and Node-6, plus non-critical alarms (TEMP-HIGH, LASER-BIAS-HIGH, BER-TH-CROSS), are secondary effects or unrelated noise."
+}
+```

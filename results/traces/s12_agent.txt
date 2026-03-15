@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [8, 11],
+  "confidence": 0.95,
+  "reasoning": "Nodes 8 (PA-Pittsburgh) and 11 (NY-Ithaca) both report mutual LOS alarms pointing directly at each other, and topology confirms they are direct neighbors. The check_link_status tool confirmed MUTUAL LOS DETECTED, which according to reference knowledge [1] is the strongest indicator of a fiber cut on the link between them. The other LOS alarms at nodes 3 and 9 are isolated (no mutual LOS with any neighbor), suggesting they may be secondary effects or unrelated, but the mutual LOS between 8 and 11 is definitive and primary."
+}
+```

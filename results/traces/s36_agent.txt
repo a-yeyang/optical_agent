@@ -1,0 +1,18 @@
+The mutual LOS between Node-7 (IL-Champaign) and Node-8 (PA-Pittsburgh) is confirmed, and `check_link_status` explicitly flags it as high-probability fiber cut.
+
+Other Critical LOS alarms (Nodes 2, 4, 5) are *not* reciprocated — e.g., Node-2’s LOS has no matching LOS at its neighbors (like Node-1 or Node-3), and their timestamps align with downstream propagation (AIS/R-LOF appear shortly after at Nodes 0, 1, 3, 6, 11). This supports that the 7–8 fiber cut is the primary fault, disrupting multiple lightpaths (e.g., LP-11, LP-14, LP-17, LP-29, LP-32, LP-37), which then trigger AIS and R-LOF downstream.
+
+No POWER-FAIL alarms are present (only LOS + OPR-ABNORMAL + AIS + R-LOF), ruling out node-wide power failure.
+
+Thus, root cause is a **fiber cut** between Node-7 and Node-8.
+
+Confidence is high (0.95): mutual LOS is definitive per optical network diagnostics; topology confirms adjacency; no contradictory evidence (e.g., POWER-FAIL or upstream transmitter alarms).
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [7, 8],
+  "confidence": 0.95,
+  "reasoning": "Node-7 and Node-8 are direct physical neighbors and both report mutual LOS on the port facing each other — the canonical signature of a fiber cut. All other alarms (AIS, R-LOF, OPR-ABNORMAL) are downstream consequences consistent with this single break."
+}
+```

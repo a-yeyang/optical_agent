@@ -1,0 +1,14 @@
+The link status checks confirm the pattern: Node-1 has no LOS alarms (which makes sense since it has POWER-FAIL and is completely down), while all three of its neighbors (Node-0, Node-2, Node-3) have LOS alarms pointing specifically at Node-1.
+
+This is the classic signature of a node failure (POWER-FAIL) rather than a fiber cut. In a fiber cut scenario, we would expect to see mutual LOS alarms between two adjacent nodes (both reporting LOS toward each other), but here we only see one-way LOS alarms from multiple neighbors toward the failed node.
+
+The AIS alarms downstream (at Nodes 5, 7, 12, 13) are secondary effects propagating from the original failure at Node-1, consistent with AIS being a downstream-propagated maintenance signal.
+
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": [1],
+  "confidence": 0.98,
+  "reasoning": "Node-1 (CA-PaloAlto) reports POWER-FAIL, and all three of its physical neighbors (Node-0, Node-2, Node-3) report LOS alarms pointing specifically at Node-1. This pattern - single node power failure causing LOS at all connected neighbors - is the definitive signature of a node equipment failure, not a fiber cut."
+}
+```

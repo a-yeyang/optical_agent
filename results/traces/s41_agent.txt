@@ -1,0 +1,16 @@
+The alarm details don't specify which interfaces are affected for Node-11 and Node-10. However, given that we have a confirmed fiber cut between Node-0 and Node-7, and looking at the broader pattern of alarms (AIS alarms propagating downstream from multiple nodes), this suggests the fiber cut is the primary root cause.
+
+The AIS alarms on Nodes 2, 13, 5, 6, and 8 indicate they're receiving alarm indication signals from upstream, which is consistent with the fiber cut disrupting lightpaths that traverse through the affected area.
+
+The reference knowledge [3] states that AIS is a downstream-propagated maintenance signal, and we should trace it backward to find the original fault. The earliest critical alarms are the LOS alarms at Node-0 and Node-7 at exactly the same timestamp (10:41:00.035), which strongly points to this being the root cause.
+
+Given that we have mutual LOS between Node-0 and Node-7, this matches the fiber cut diagnosis pattern perfectly. The other LOS alarms on Node-11 and Node-10 may be secondary effects or related to other issues, but the mutual LOS between Node-0 and Node-7 is the clearest and strongest evidence of a root cause.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [0, 7],
+  "confidence": 0.95,
+  "reasoning": "Node-0 and Node-7 both report Critical LOS alarms pointing at each other, and they are direct neighbors in the topology. The check_link_status tool confirmed mutual LOS detection, which according to diagnostic rule [1] strongly indicates a fiber cut on the link between them. This is further supported by the timing (identical timestamps) and the downstream AIS alarms that propagate from this disruption."
+}
+```

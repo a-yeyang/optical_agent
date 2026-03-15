@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-6", "Node-7"],
+  "confidence": 0.92,
+  "reasoning": "LOS alarms occurred simultaneously at Node-6 (NE-Lincoln) and Node-7 (IL-Champaign), both critical and time-synchronized to microsecond precision (within 7ms), indicating a shared fiber segment failure between them. Additional LOS/OPR-ABNORMAL alarms at Node-1 (CA-PaloAlto) and Node-11 (NY-Ithaca) suggest downstream propagation, but their timestamps are slightly later and less synchronized — consistent with cascading effects from an upstream break. Node-4 (CO-Boulder) shows AIS and R-LOF on multiple lightpaths, confirming loss of upstream signal, but no LOS — implying it's downstream of the break and still receiving local power (hence TEMP-HIGH and LASER-BIAS-HIGH warnings elsewhere). The absence of LOS at Node-4 and presence of AIS strongly points to a bidirectional fiber cut between Node-6 and Node-7, the only pair showing coincident, simultaneous LOS."
+}
+```

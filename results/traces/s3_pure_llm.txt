@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-0", "Node-2"],
+  "confidence": 0.95,
+  "reasoning": "Multiple geographically dispersed nodes (WA-Seattle/Node-0, CA-SanDiego/Node-2, NY-Ithaca/Node-11, MI-AnnArbor/Node-10) simultaneously report LOS and OPR-ABNORMAL within milliseconds — indicative of a common upstream fiber break rather than isolated node failures. Node-0 and Node-2 are western edge nodes; their concurrent LOS suggests a cut in the transcontinental fiber segment linking the West Coast to the rest of the network. Supporting evidence: downstream nodes (e.g., Node-11, Node-10) show AIS and R-LOF on lightpaths, consistent with signal loss propagating eastward. No power, temperature, or laser bias alarms dominate across the board — ruling out widespread node failure. Node-1’s TEMP-HIGH and LASER-BIAS-HIGH are localized warnings, not critical failures, and Node-8’s BER-TH-CROSS is a downstream effect."
+}
+```

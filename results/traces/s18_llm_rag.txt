@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-2", "Node-1"],
+  "confidence": 0.92,
+  "reasoning": "Node-1 and Node-2 both report LOS alarms simultaneously, and per [2], when two adjacent nodes report LOS pointing at each other, it strongly indicates a fiber cut on the link between them. Additionally, both nodes report OPR-ABNORMAL (per [1]), confirming severe signal interruption—not gradual degradation. Other nodes (Node-4, Node-7, Node-9) also show LOS and OPR-ABNORMAL, but they are not pairwise adjacent with mutual LOS; their alarms are likely downstream effects or coincident issues. No single node shows POWER-FAIL, so node failure ([3]) is ruled out. TEMP-HIGH, BER-TH-CROSS, and LASER-BIAS-HIGH are warnings—not critical—and are unrelated to the widespread LOS onset at the same timestamp."
+}
+```

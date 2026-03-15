@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-4"],
+  "confidence": 0.95,
+  "reasoning": "Node-4 (CO-Boulder) reports a Critical POWER-FAIL alarm at the exact same timestamp as multiple downstream LOS and AIS alarms across geographically dispersed nodes (Node-6, Node-3, Node-5, etc.). POWER-FAIL is a root-level equipment failure that would cause immediate loss of optical transmission from Node-4, explaining the simultaneous LOS at remote nodes receiving traffic from it — especially since Node-4 is a known central hub in this topology. The widespread AIS alarms (e.g., LP-13, LP-23, LP-9) indicate upstream signal loss propagating through lightpaths originating or transiting Node-4. Transient LOS at Node-2 and BER/BIAS warnings are secondary effects consistent with network-wide signal degradation following core node outage."
+}
+```

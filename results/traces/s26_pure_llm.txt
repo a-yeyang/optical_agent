@@ -1,0 +1,27 @@
+Looking at the alarm logs, I need to identify the root cause of the network fault.
+
+Key observations:
+- Multiple nodes (Node-4, Node-5, Node-9, Node-0) have simultaneous Critical LOS (Loss of Signal) alarms at nearly identical timestamps (10:26:00.022-0.098)
+- These LOS alarms are accompanied by Major OPR-ABNORMAL (Optical Power Abnormal) alarms on the same nodes
+- Multiple other nodes (Node-13, Node-3, Node-10, Node-2) show AIS (Alarm Indication Signal) alarms, which indicate they're receiving alarms from upstream nodes
+- The AIS alarms reference specific lightpaths (LP-26, LP-9, LP-24, LP-37), suggesting these are affected paths
+- The timing is extremely synchronized across geographically dispersed nodes (CO, TX, GA, WA)
+
+This pattern indicates a widespread failure rather than isolated node failures. When multiple distant nodes simultaneously lose signal and optical power, this strongly suggests a fiber cut affecting a common trunk line that connects these locations.
+
+The nodes with LOS alarms (Node-0/Seattle, Node-4/Boulder, Node-5/Houston, Node-9/Atlanta) form a logical path across the US. The simultaneous failure suggests the fiber connecting these major hubs has been severed.
+
+The AIS alarms on downstream nodes (Node-13, Node-10, Node-3, Node-2) are consistent with them detecting the upstream failure and generating AIS to notify their downstream neighbors.
+
+The temperature and laser bias warnings (Node-13, Node-8) appear to be secondary effects or unrelated minor issues, not the root cause.
+
+Given the simultaneous, widespread LOS across geographically dispersed nodes, this is characteristic of a fiber cut rather than multiple independent node failures.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-0", "Node-4"],
+  "confidence": 0.95,
+  "reasoning": "Simultaneous Critical LOS alarms across geographically dispersed nodes (Seattle, Boulder, Houston, Atlanta) with accompanying optical power abnormalities indicate a fiber cut on the trunk line connecting these major hubs, rather than independent node failures."
+}
+```

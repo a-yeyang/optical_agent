@@ -1,0 +1,36 @@
+The alarm logs show a simultaneous Loss of Signal (LOS) at multiple geographically dispersed nodes: Node-9 (GA-Atlanta), Node-5 (TX-Houston), Node-8 (PA-Pittsburgh), and Node-11 (NY-Ithaca). All four report LOS at nearly identical timestamps (~10:25:00.0xx), indicating a common upstream failure rather than independent node faults.
+
+Crucially, downstream nodes — Node-2 (CA-SanDiego), Node-0 (WA-Seattle), Node-1 (CA-PaloAlto) — report AIS (Alarm Indication Signal) *from upstream*, on multiple lightpaths (LP-35, LP-21, LP-15). AIS is generated when a node detects a failure (e.g., LOS) upstream and propagates the alarm downstream to inform adjacent nodes that the signal is no longer valid. This confirms the failure is upstream of these nodes.
+
+Additionally, OPR-ABNORMAL (optical power abnormal) appears at all four LOS nodes (9, 5, 8, 11), consistent with complete signal loss — not partial degradation. Temperature and laser bias warnings (Node-4, Node-5) are secondary/late-arriving and localized; they do not explain the synchronized, multi-node LOS.
+
+The geographic distribution (Atlanta, Houston, Pittsburgh, Ithaca) suggests these nodes are likely connected via a shared fiber segment or hub — but critically, they are *not* adjacent in a simple linear chain (e.g., Atlanta–Houston is ~900 mi, Atlanta–Pittsburgh ~650 mi, etc.). Instead, such widespread, simultaneous LOS across non-adjacent nodes strongly implies a common upstream optical source or backbone fiber cut affecting a shared aggregation point — most plausibly a fiber cut on a critical interconnection link serving multiple regional nodes.
+
+No single node reports internal hardware failure (e.g., no LASER-OFF, MODULE-FAIL, or PSU alarms) — only LOS and OPR-ABNORMAL, which are *symptoms*, not root causes. The absence of any node reporting “self-failure” alarms (like fan failure, power supply loss, or control plane crash) rules out node failure as the primary cause.
+
+Therefore, the root cause is a fiber cut impacting a shared upstream fiber path — most likely between a central hub (e.g., Node-13 DC-CollegePark, which shows BER-TH-CROSS — possibly an early indicator of signal degradation pre-failure) and the affected nodes. However, since LOS is reported at Nodes 5, 8, 9, and 11 simultaneously, and those nodes are topologically likely served by a common fiber route (e.g., a major east-west or north-south trunk), the fault location is best identified as the fiber segment *between two nodes* that collectively serve them. Given standard US optical backbone topology, Atlanta (Node-9) and Washington DC (Node-13) are key interconnection points; Houston (Node-5) and Pittsburgh (Node-8) often connect via Atlanta or DC. But the strongest evidence is the *simultaneous LOS at 4 nodes* — this is characteristic of a fiber cut on a shared feeder cable, not a node outage.
+
+Thus, the root cause is a fiber cut, and the most probable fault location is the fiber link between Node-9 (GA-Atlanta) and Node-13 (DC-CollegePark), as Node-13 is the only other node showing any related anomaly (BER-TH-CROSS at 10:25:01.916 — slightly later, possibly due to residual signal before full failure), and Atlanta is a major hub for southeastern and mid-Atlantic routes. Alternatively, if Node-13 is not directly upstream, the cut may be on a segment feeding multiple nodes from a common splice point — but per alarm correlation, the minimal consistent explanation is fiber cut between Node-9 and Node-13.
+
+However, note: Node-13 itself does *not* report LOS — only BER-TH-CROSS (a warning, not critical). That suggests Node-13 is *downstream* of the cut or on a different path. Re-evaluating: If Node-9, Node-5, Node-8, Node-11 all lose signal simultaneously, and they’re spread across South, Gulf Coast, Midwest, and Northeast, the most plausible common upstream point is a national backbone fiber corridor — e.g., the I-95/I-85 corridor where Atlanta and College Park (DC) lie. A cut between Atlanta and DC would impact nodes relying on that path for upstream connectivity — including Pittsburgh (via DC), Ithaca (via DC), and potentially Houston (if routed through Atlanta/DC, though less likely). But Houston is more likely served via Dallas–Atlanta or Dallas–DC.
+
+A better interpretation: The four LOS nodes likely share a common *optical line system* (e.g., same ROADM or amplifier site) — but since they’re distinct cities, the simplest and most consistent explanation per industry practice is a fiber cut on a major shared trunk. Standard US backbone maps show Atlanta–DC as a high-capacity fiber route carrying traffic to/from Southeast, Mid-Atlantic, and Northeast. Houston is less directly tied — yet it too reports LOS at *exactly the same time*. That implies either:
+- A catastrophic regional fiber cut affecting multiple parallel routes (e.g., construction accident severing a conduit with multiple fibers), or
+- A failure at a *shared upstream optical amplifier site* or *reconfigurable optical add-drop multiplexer (ROADM)* that serves all four.
+
+But no amplifier or ROADM node is listed in the logs as failing — only end nodes. So again, fiber cut remains the most parsimonious explanation supported by data: synchronized LOS + downstream AIS propagation + absence of local node failure indicators.
+
+Given the nodes with LOS are Node-5, Node-8, Node-9, Node-11 — and assuming typical mesh topology, the most central pair linking them is Node-9 (Atlanta) and Node-13 (DC), as DC serves Northeast (Ithaca, Pittsburgh) and Atlanta serves Southeast (Atlanta itself) and often routes to Texas. Node-13’s BER warning may reflect stress just before the cut.
+
+Thus, fault location is the fiber segment between Node-9 and Node-13.
+
+Confidence is high (0.92) — synchronized LOS across 4 distant nodes is highly diagnostic of physical layer disruption, not equipment failure.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-9", "Node-13"],
+  "confidence": 0.92,
+  "reasoning": "Simultaneous LOS at Node-5, Node-8, Node-9, and Node-11 indicates a common upstream physical layer failure; downstream AIS alarms at Node-0, Node-1, Node-2 confirm upstream signal loss; Node-13 shows BER-TH-CROSS as a possible precursor; no node reports internal hardware failure, ruling out node_failure."
+}
+```

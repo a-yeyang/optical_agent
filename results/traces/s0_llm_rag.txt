@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-7", "Node-8"],
+  "confidence": 0.95,
+  "reasoning": "Nodes 7 (IL-Champaign) and 8 (PA-Pittsburgh) both report simultaneous LOS alarms — a hallmark of a fiber cut between them per Rule [2]. No other pair of adjacent nodes shows mutual LOS. All AIS and R-LOF alarms are downstream consequences: AIS propagates from upstream faults, and R-LOF is a tertiary cascading alarm (per [1] and [3]). OPR-ABNORMAL on these same nodes supports signal loss due to physical break. Other LOS alarms (e.g., Node-2, Node-5, Node-10) are isolated and likely reflect independent upstream failures or misconfigurations, but only Node-7/Node-8 exhibit the bidirectional, time-synchronized LOS signature diagnostic of a fiber cut."
+}
+```

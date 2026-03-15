@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [0, 1],
+  "confidence": 0.95,
+  "reasoning": "Node-0 (WA-Seattle) and Node-1 (CA-PaloAlto) both report mutual LOS alarms pointing directly at each other, which is the definitive signature of a fiber cut between them according to reference [1]. The other critical LOS alarms (Node-5, Node-10, Node-13) are not mutually paired with their neighbors — their LOS alarms do not point specifically at each other, suggesting they may be downstream effects or unrelated, but the mutual LOS between Node-0 and Node-1 is the strongest, most localized, and highest-confidence root cause. All other alarms (AIS, R-LOF, OPR-ABNORMAL) are consistent with cascading effects from this primary fiber cut."
+}
+```

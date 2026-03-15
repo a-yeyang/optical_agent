@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-0", "Node-7"],
+  "confidence": 0.95,
+  "reasoning": "Node-0 (WA-Seattle) and Node-7 (IL-Champaign) both report simultaneous, critical LOS alarms — the most definitive indicator of a fiber cut per Reference [2]. Their bidirectional LOS confirms failure on the direct link between them. All other alarms (AIS, R-LOF, OPR-ABNORMAL) are downstream or cascading effects: AIS appears at multiple nodes (e.g., Node-2, Node-8, Node-11) propagating from upstream faults; R-LOF is explicitly noted as tertiary and downstream (Ref [1]); and transient LOS at Node-9 and Node-13 are inconsistent in timing/severity and lack a paired upstream LOS, suggesting they’re secondary impacts or noise. No evidence of isolated node failure (e.g., no lone LOS without reciprocal alarm, no power/temperature faults correlating to a single node’s hardware)."
+}
+```

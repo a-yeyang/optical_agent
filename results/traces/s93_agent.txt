@@ -1,0 +1,27 @@
+Perfect — `get_critical_alarms` confirms:
+
+- Only **one POWER-FAIL**: Node-7  
+- All other Critical alarms are LOS, and crucially:
+  - Node-8’s LOS is *on port toward Node-7*  
+  - Node-0’s LOS is *on port toward Node-7*  
+  - Node-6’s LOS is *on port toward Node-7*  
+  - Node-5 and Node-4 LOS are labeled **transient**, with **no direction specified**, unlike the others.
+
+This strongly indicates:
+- Node-7 suffered a complete power failure → stopped transmitting → caused LOS at its three neighbors (0, 6, 8), each reporting LOS *specifically toward Node-7*.
+- Node-5 and Node-4 transient LOS are likely false positives or propagation artifacts (e.g., via control plane sync loss or timing disruption), not indicative of physical layer faults — especially since they’re not neighbors of Node-7 and lack directional attribution.
+
+Also note: No mutual LOS pair is reported (e.g., Node-5 & Node-4 both reporting LOS toward each other), and `check_link_status` would show asymmetry if we tested — but it's unnecessary here given the clear POWER-FAIL + directed LOS pattern.
+
+Therefore, root cause is **node failure** at Node-7.
+
+Confidence is high (>0.95): single POWER-FAIL, all three direct neighbors report directional LOS toward it, no contradictory mutual-LOS evidence, and transient alarms elsewhere lack supporting evidence.
+
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": [7],
+  "confidence": 0.97,
+  "reasoning": "Node-7 reports POWER-FAIL; its three physical neighbors (Node-0, Node-6, Node-8) all report Critical LOS alarms explicitly 'toward Node-7', consistent with total transmitter outage. Node-5 and Node-4 have transient LOS without directional attribution and are not neighbors of Node-7, indicating secondary effects. No fiber cut evidence (e.g., mutual LOS) exists."
+}
+```

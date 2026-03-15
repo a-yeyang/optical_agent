@@ -1,0 +1,12 @@
+Perfect! Node-2 also has LOS specifically on the port toward Node-0, and OPR-ABNORMAL on the same link. This is definitive evidence of a fiber cut between Node-0 and Node-2.
+
+The other LOS alarms at Node-7 and Node-9 are likely secondary effects or separate issues, but the mutual LOS between Node-0 and Node-2 is the primary root cause according to the diagnostic rules in the reference knowledge.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [0, 2],
+  "confidence": 0.95,
+  "reasoning": "Node-0 and Node-2 both report mutual LOS alarms specifically on their link to each other (Node-0: LOS toward Node-2; Node-2: LOS toward Node-0), which is the strongest indicator of a fiber cut according to the diagnostic rules. Both nodes also have co-occurring OPR-ABNORMAL alarms on the same link, confirming a severe signal interruption rather than gradual degradation."
+}
+```

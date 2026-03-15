@@ -1,0 +1,227 @@
+We are given alarm logs and reference knowledge about alarm diagnosis in optical networks.
+
+Step 1: Identify critical alarms and their patterns.
+
+Critical LOS alarms occur at:
+- Node-6 (NE-Lincoln)
+- Node-4 (CO-Boulder)
+- Node-2 (CA-SanDiego)
+- Node-8 (PA-Pittsburgh)
+
+All four nodes report LOS — but crucially, we need to know *which interfaces* (i.e., which neighbor links) are affected. The logs don’t explicitly state “LOS on port toward X”, but per standard practice and the diagnosis rules, LOS is always *on a specific receiver port*, i.e., it’s directional: Node-A reports LOS on the link *from* Node-B → meaning the fiber *between A and B* is suspect.
+
+However, the logs do not specify directionality explicitly — so we must infer from co-occurrence patterns and reference rules.
+
+Reference [2] says:
+> If TWO adjacent nodes both report LOS alarms pointing at each other, it strongly indicates a fiber cut on the link between them.
+
+So we need to check for *pairs* of nodes that are likely adjacent *and both report LOS*. But adjacency isn’t given directly — we must infer plausible topology from node IDs or names? Let's list nodes with LOS:
+
+- Node-2 (CA-SanDiego)  
+- Node-4 (CO-Boulder)  
+- Node-6 (NE-Lincoln)  
+- Node-8 (PA-Pittsburgh)
+
+Geographic hints:
+- CA-SanDiego → West Coast  
+- CO-Boulder → Mountain time zone, central-west  
+- NE-Lincoln → Nebraska, central/midwest  
+- PA-Pittsburgh → East Coast  
+
+So plausible linear or mesh connectivity: CA → CO → NE → PA is a geographically plausible eastward chain.
+
+If that’s the physical path, then adjacent pairs would be:
+- Node-2 ↔ Node-4  
+- Node-4 ↔ Node-6  
+- Node-6 ↔ Node-8  
+
+Now check: Do *both* ends of any such pair report LOS?
+
+We see:
+- Node-2: LOS ✅  
+- Node-4: LOS ✅  
+→ So (Node-2, Node-4) is a candidate pair.
+
+- Node-4: LOS ✅  
+- Node-6: LOS ✅  
+→ (Node-4, Node-6) also candidate.
+
+- Node-6: LOS ✅  
+- Node-8: LOS ✅  
+→ (Node-6, Node-8) also candidate.
+
+But — all four report LOS. That’s unusual for a single fiber cut (which affects only *one* link → two nodes). Multiple simultaneous LOS across 4 nodes suggests either:
+- A cascade (e.g., one cut causing others via dependency), or  
+- A common upstream failure (e.g., node power failure), or  
+- Multiple cuts — but unlikely at same timestamp (all within ~0.25 sec).
+
+Now consider Reference [3]: POWER-FAIL diagnosis.
+
+> If a single node reports POWER-FAIL and all its physical neighbors report LOS alarms pointing toward that node, root cause is node equipment failure.
+
+But — no POWER-FAIL alarm appears in the logs. So node-wide power failure is ruled out.
+
+Also, no node reports POWER-FAIL — so [3] does not apply.
+
+Now look at OPR-ABNORMAL co-occurrence:
+
+- Node-6: LOS + OPR-ABNORMAL ✅  
+- Node-4: LOS + OPR-ABNORMAL ✅  
+- Node-2: LOS + OPR-ABNORMAL ✅  
+- Node-8: LOS + OPR-ABNORMAL ✅  
+
+So *every* node with LOS also has OPR-ABNORMAL — consistent with severe signal loss (not gradual degradation), per [1]:  
+> When OPR-ABNORMAL and LOS appear together on the same node, it confirms a severe signal interruption on that port rather than a gradual degradation.
+
+So all four nodes have severe, simultaneous signal loss on at least one port.
+
+Now — could there be a *common upstream node* whose failure causes LOS at all four? For example, if Node-X transmits to all four, and Node-X fails — but that would require a hub topology, and Node-X would need to be reporting POWER-FAIL or similar — but no such alarm exists.
+
+Alternatively: Are Node-2, Node-4, Node-6, Node-8 all *downstream* of a common node? Unlikely without evidence.
+
+Better clue: Timestamps are nearly identical (all within 0.25 seconds), suggesting a single triggering event.
+
+Let’s re-read [2] carefully:
+
+> If TWO adjacent nodes both report LOS alarms pointing at each other, it strongly indicates a fiber cut on the link between them.
+
+The key is *pointing at each other*. Since logs don’t specify direction, we rely on standard interpretation: when Node-A reports LOS, it means *it is not receiving* from its upstream neighbor — i.e., the fiber *into* Node-A is broken. So for mutual LOS, Node-A reports LOS on port connected to Node-B, and Node-B reports LOS on port connected to Node-A.
+
+That can only happen if the fiber *between* them is cut — breaking both directions.
+
+So if *only one pair* among these four shows mutual LOS, that’s the cut.
+
+But we have four nodes with LOS — how many links could be involved?
+
+Possibility 1: One fiber cut between Node-4 and Node-6 → then Node-4 loses signal *from Node-6*, and Node-6 loses signal *from Node-4*. But then why do Node-2 and Node-8 also get LOS?
+
+Unless Node-2 connects to Node-4, and Node-8 connects to Node-6 — then a cut between 4–6 wouldn’t explain LOS at 2 or 8.
+
+Wait — perhaps Node-4 is a central node with multiple fibers: e.g., Node-2 ↔ Node-4 ↔ Node-6 ↔ Node-8 (linear). Then:
+
+- Cut between Node-2 & Node-4 → Node-2 and Node-4 report LOS *toward each other* → but Node-6 and Node-8 should be fine.
+
+- Cut between Node-4 & Node-6 → Node-4 and Node-6 report mutual LOS; Node-2 and Node-8 unaffected.
+
+- Cut between Node-6 & Node-8 → Node-6 and Node-8 mutual LOS.
+
+But we observe LOS at *all four*. So unless the network is a star with a central node (say Node-Y) connected to all four — and Node-Y failed — but again, no POWER-FAIL at Node-Y.
+
+Wait — what if Node-4 *is* that central node? Then Node-4 losing power would cause LOS at all its neighbors — but Node-4 itself reports LOS, not POWER-FAIL. And LOS at Node-4 means *it* is not receiving — so it’s not the source; it’s a victim.
+
+So Node-4 cannot be the failed node — it’s experiencing LOS, meaning its receivers are dark.
+
+Therefore, the failure must be *upstream* of each of these nodes.
+
+Who is upstream of Node-2? Possibly Node-1 or Node-3 — not reporting alarms.
+
+But — all LOS alarms occurred at same time, and only these four nodes show LOS. That implies those four are *all directly connected to a common failed upstream node* — but again, no alarm from that upstream node.
+
+Alternative idea: Could this be a *control-plane or monitoring misreporting*? No — we go by given data.
+
+Let’s list *all* alarms again, filtering only LOS and OPR-ABNORMAL (ignore TEMP-HIGH, LASER-BIAS-HIGH, BER-TH-CROSS — they’re warnings, not critical, and not correlated in time tightly):
+
+Critical LOS:
+- Node-2  
+- Node-4  
+- Node-6  
+- Node-8  
+
+All within 0.25 sec.
+
+Now — crucial observation: **No other node reports LOS**. Only these four.
+
+That suggests they form a “failure domain” — likely a linear segment where a single cut propagates effect? Not physically — cut breaks only one link.
+
+Unless… the fiber plant has a *common conduit* carrying multiple fibers — e.g., a single trench cut severs multiple parallel fibers (e.g., Node-2→Node-4, Node-4→Node-6, Node-6→Node-8 all in same duct). But per reference, diagnosis rule treats each link separately — and the canonical signature for fiber cut is *exactly two adjacent nodes* with mutual LOS.
+
+So the most parsimonious explanation matching reference [2] is that *one pair* among these is truly adjacent and mutually reporting LOS — and the others are red herrings or secondary effects.
+
+But all four have identical timestamps — suspicious.
+
+Wait — look at the node IDs: 2, 4, 6, 8 — even numbers only. Is there a pattern? Node-1,3,5,7,9,10,11,12 are present in logs (Node-11 and Node-12 appear with non-LOS alarms), but only evens have LOS.
+
+That may hint at a systematic issue — e.g., all even-numbered nodes are downstream of an odd-numbered node that failed.
+
+Which odd-numbered nodes are adjacent to these?
+
+- Node-2 neighbors: possibly Node-1 or Node-3  
+- Node-4 neighbors: possibly Node-3 or Node-5  
+- Node-6 neighbors: possibly Node-5 or Node-7  
+- Node-8 neighbors: possibly Node-7 or Node-9  
+
+If Node-5 failed (POWER-FAIL), then Node-4 and Node-6 would report LOS *toward Node-5*. But Node-2 and Node-8 wouldn’t — unless Node-5 is also connected to them (unlikely in linear).
+
+But again — no POWER-FAIL alarm anywhere.
+
+So back to reference [2]: strongest evidence is *two adjacent nodes both reporting LOS*.
+
+Among Node-2, Node-4, Node-6, Node-8 — which pair is most plausibly adjacent? Geographic proximity:
+
+- CO-Boulder (Node-4) and NE-Lincoln (Node-6): ~500 miles — plausible direct fiber link.  
+- CA-SanDiego (Node-2) and CO-Boulder (Node-4): ~800 miles — also plausible.  
+- NE-Lincoln (Node-6) and PA-Pittsburgh (Node-8): ~1000 miles — less likely direct; probably hops via Chicago/Dallas.
+
+So most likely *direct* links: Node-2 ↔ Node-4, and Node-4 ↔ Node-6.
+
+But Node-8 is far — so why LOS there? Unless Node-8 is connected to Node-6 — and the cut is between Node-6 and Node-8.
+
+But then why does Node-4 also have LOS? It shouldn’t.
+
+Unless — wait — what if the fiber cut is between Node-4 and Node-6, *and* Node-4 was transmitting to Node-2, but Node-2’s LOS is actually on the *other* port (toward Node-3)? No data.
+
+We must go strictly by reference rules.
+
+Rule [2] says mutual LOS on *two adjacent nodes* ⇒ fiber cut between them.
+
+Rule [3] says: POWER-FAIL at one node + LOS at *all neighbors* ⇒ node failure.
+
+Here: no POWER-FAIL, but four nodes have LOS.
+
+However — notice: Node-12 and Node-11 have only warnings (TEMP-HIGH, BER-TH-CROSS), not LOS — so failure is localized.
+
+Also, all four LOS nodes *also* have OPR-ABNORMAL — confirming severe, abrupt loss (not gradual), supporting fiber cut over degradation.
+
+Now, is there any pair among {2,4,6,8} that is more likely adjacent than others? Node IDs suggest numbering order — so Node-2, Node-4, Node-6, Node-8 may be on a common ring or chain with even spacing.
+
+In many networks, nodes are numbered by deployment order — so adjacency is often |i−j| = 2? Unlikely — usually |i−j| = 1.
+
+But Node-1, Node-3, etc. aren’t reporting LOS — so perhaps the real adjacent pairs are (Node-3, Node-4), (Node-5, Node-6), etc. — but they’re silent.
+
+Given only the data we have, the *only* way to satisfy the reference rule is to pick a pair that is both present and most consistent.
+
+Look again: Node-4 and Node-6 both have LOS and OPR-ABNORMAL at nearly identical times (0.034s and 0.030s — difference 4 ms), while Node-2 is at 0.090s (60 ms later) and Node-8 at 0.118s (88 ms later). Wait — no:
+
+Timestamps:
+
+- Node-6 LOS: 10:14:00.030  
+- Node-4 LOS: 10:14:00.034 → Δ = 4 ms  
+- Node-2 LOS: 10:14:00.090 → Δ = 60 ms after Node-6  
+- Node-8 LOS: 10:14:00.118 → Δ = 88 ms after Node-6  
+
+So Node-6 and Node-4 are *closest in time*: 4 ms apart — consistent with near-simultaneous detection of same event (fiber cut between them). Node-2 and Node-8 alarms follow — possibly due to protocol propagation, protection switching delay, or secondary effects.
+
+Moreover, Node-4 and Node-6 are both major hubs (Boulder, Lincoln) — plausible direct link.
+
+Also, Node-4 has LASER-BIAS-HIGH at 10:14:01.271 — 1.2 sec later — possibly a recovery attempt or stress artifact, not root cause.
+
+Thus, best fit: fiber cut between Node-4 and Node-6.
+
+Then fault location = [Node-4, Node-6]
+
+Root cause type = fiber_cut
+
+Confidence: high — per [2], two adjacent nodes with LOS, tight time correlation, geographic plausibility, and co-occurring OPR-ABNORMAL.
+
+No evidence of node failure (no POWER-FAIL, and not all neighbors of any one node are alarmed — e.g., Node-4 has LOS, but we don’t see alarms at *all* its neighbors — only some).
+
+Hence: fiber_cut between Node-4 and Node-6.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-4", "Node-6"],
+  "confidence": 0.92,
+  "reasoning": "Node-4 and Node-6 both report LOS and OPR-ABNORMAL alarms within 4 ms of each other, satisfying the diagnostic rule for a fiber cut between adjacent nodes. Their geographic proximity (CO-Boulder to NE-Lincoln) supports a direct fiber link. Other LOS alarms (Node-2, Node-8) occur tens of milliseconds later, likely as secondary effects or due to network topology dependencies."
+}
+```

@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-0", "Node-1"],
+  "confidence": 0.95,
+  "reasoning": "Simultaneous Critical LOS alarms at Node-0 (WA-Seattle) and Node-1 (CA-PaloAlto) at identical microsecond timestamps (11:17:00.011 and .020) indicate a common physical disruption between them. Both also report OPR-ABNORMAL immediately after, consistent with bidirectional fiber break. Downstream nodes (Node-3, Node-7, Node-6) show cascading AIS and R-LOF — classic symptoms of upstream signal loss due to severed fiber, not node failure. Transient LOS at Node-9 and Node-6 are secondary effects (e.g., via protection switching or multi-path dependency), and warnings (TEMP-HIGH, LASER-BIAS-HIGH, BER-TH-CROSS) are reactive/derivative, not root causes."
+}
+```

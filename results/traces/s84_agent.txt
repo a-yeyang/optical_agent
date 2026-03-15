@@ -1,0 +1,16 @@
+The link status checks confirm the pattern: Node-13 has no LOS alarms (which makes sense since it has POWER-FAIL - the entire node is down), while all three of its neighbors (Node-5, Node-10, Node-12) have LOS alarms pointing specifically at Node-13.
+
+This is the classic signature of a node failure rather than a fiber cut. In a fiber cut scenario, we would expect both ends of the link to report LOS toward each other, but here Node-13 is not reporting any alarms at all (it's powered off), while its neighbors are losing signal from it.
+
+The other LOS alarms at Node-8 and Node-9 appear to be transient and may be secondary effects or unrelated, but the primary root cause is clearly the POWER-FAIL at Node-13.
+
+The AIS alarms throughout the network are downstream propagation of the failure, consistent with Node-13 being a critical hub node whose failure affects multiple lightpaths.
+
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": [13],
+  "confidence": 0.95,
+  "reasoning": "Node-13 has a POWER-FAIL alarm, and all three of its directly connected neighbors (Node-5, Node-10, Node-12) report LOS alarms specifically pointing at Node-13. The link status checks confirm Node-13 has no LOS alarms (consistent with complete power failure) while its neighbors do, indicating the node itself has failed rather than a fiber cut."
+}
+```

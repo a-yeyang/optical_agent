@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-7", "Node-8"],
+  "confidence": 0.95,
+  "reasoning": "Nodes 7 (IL-Champaign) and 8 (PA-Pittsburgh) both report simultaneous Critical LOS alarms — a hallmark of a bidirectional fiber cut between them per Rule [2]. No other pair of adjacent nodes shows mutual LOS. All other LOS alarms (e.g., Nodes 2, 4, 5) are downstream and likely triggered by AIS propagation from the primary fault. AIS and R-LOF alarms appear later and across multiple nodes, confirming they are secondary/cascading (per Rules [1] and [3]). Node-7’s additional LASER-BIAS-HIGH and OPR-ABNORMAL are consistent with attempting to compensate for lost signal but do not indicate self-failure as the root cause — no upstream LOS points *to* Node-7 or Node-8, and both report LOS *on incoming interfaces*, implying signal loss from each other."
+}
+```

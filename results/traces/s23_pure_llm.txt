@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-8", "Node-9"],
+  "confidence": 0.92,
+  "reasoning": "LOS alarms occur simultaneously at Node-8 (PA-Pittsburgh) and Node-9 (GA-Atlanta), along with correlated OPR-ABNORMAL on both nodes — classic signature of bidirectional fiber cut between them. Node-10 and Node-0 also show LOS/OPR-ABNORMAL, but those are downstream/upstream propagation effects (e.g., Node-10 likely receives from Node-9; Node-0 may be part of a cascaded path affected via Node-8). AIS and R-LOF at Node-12 on LP-4 further indicate upstream signal loss consistent with a break upstream of that lightpath. Temperature, BER, and laser bias warnings are secondary effects or unrelated transient conditions."
+}
+```

@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-2"],
+  "confidence": 0.95,
+  "reasoning": "Node-2 reports a critical POWER-FAIL alarm at the exact same timestamp as widespread LOS and AIS alarms across multiple geographically dispersed nodes (Node-0, Node-1, Node-5, Node-7, Node-9, Node-10, Node-13). POWER-FAIL at Node-2 (CA-SanDiego) — a likely hub or optical line system (OLS) node — would cause immediate downstream signal loss (LOS) and propagate AIS upstream/downstream along affected lightpaths (e.g., LP-19, LP-30, LP-3). The absence of correlated fiber-cut indicators (e.g., simultaneous bidirectional LOS on adjacent nodes, OTDR alerts) and presence of transient/secondary effects (TEMP-HIGH, LASER-BIAS-HIGH, BER-TH-CROSS) support a cascading failure originating from a single node power outage rather than a physical fiber break."
+}
+```

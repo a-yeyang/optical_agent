@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-1", "Node-2"],
+  "confidence": 0.95,
+  "reasoning": "Multiple geographically proximate nodes (CA-PaloAlto and CA-SanDiego) simultaneously report critical LOS and OPR-ABNORMAL alarms at identical timestamps, indicating a common upstream fiber failure. Node-3 (UT-SaltLakeCity) and Node-10 (MI-AnnArbor) also show LOS — but with slight timing offsets and additional OPR-ABNORMAL — suggesting they are downstream of the break. AIS on Node-5 and Node-9 for lightpath LP-16 confirms propagation of upstream failure along that path. No single node shows isolated hardware faults (e.g., laser or temp warnings occur later and on non-LOS nodes), ruling out node failure as primary cause."
+}
+```

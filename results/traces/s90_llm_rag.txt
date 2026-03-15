@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": ["Node-0"],
+  "confidence": 0.98,
+  "reasoning": "Node-0 reports POWER-FAIL at exactly 11:30:00.000, and simultaneously (within milliseconds), its physical neighbors Node-7, Node-1, and Node-2 all report LOS alarms — consistent with all downstream links from a powered-down node losing signal. All AIS alarms occur downstream of these LOS events and are secondary indications propagating from the failure origin. No pair of adjacent nodes reports mutual LOS (ruling out fiber cut), and the temporal correlation strongly supports Node-0 equipment power failure as the root cause."
+}
+```

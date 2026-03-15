@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-0", "Node-1"],
+  "confidence": 0.98,
+  "reasoning": "Node-0 (WA-Seattle) and Node-1 (CA-PaloAlto) both report simultaneous, critical LOS alarms — a hallmark of a bidirectional fiber cut between them per [2]. Their mutual LOS (not upstream/downstream dependency) rules out transmitter failure at one end; if only one node had LOS, upstream failure or unidirectional cut would be possible. All AIS and R-LOF alarms downstream (e.g., at Node-3 and Node-7) are consistent with cascading effects from this primary fault. OPR-ABNORMAL on both nodes further supports physical layer disruption (e.g., severed fiber). Transient LOS at Node-9 and Node-6 are likely secondary/propagated or unrelated noise, as they lack corroborating adjacent LOS pairs. No evidence of sustained node-level hardware failure (e.g., no persistent laser shutdown, power loss, or control-plane outage)."
+}
+```

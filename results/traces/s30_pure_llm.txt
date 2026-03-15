@@ -1,0 +1,30 @@
+The alarm logs show a widespread, simultaneous occurrence of Loss of Signal (LOS) at multiple geographically dispersed nodes: Node-11 (NY-Ithaca), Node-12 (NJ-Princeton), Node-8 (PA-Pittsburgh), and Node-5 (TX-Houston). These four nodes all report LOS *at nearly identical timestamps* (within ~0.12 seconds), followed by OPR-ABNORMAL (optical power abnormal) — consistent with a sudden, catastrophic drop in received optical power.
+
+Crucially, many other nodes (Node-9, Node-6, Node-0, Node-7, Node-2) report AIS (Alarm Indication Signal) *from upstream*, referencing specific lightpaths (LP-19, LP-25, LP-28, LP-33). AIS is a downstream propagation of an upstream failure — meaning those nodes are *not* the source but are reporting that their upstream neighbor has failed.
+
+Importantly:
+- Nodes reporting LOS (11, 12, 8, 5) are all major hub nodes.
+- Their geographic distribution (Northeast, Midwest, South) rules out a localized event like a single node power outage or cooling failure.
+- No node reports internal hardware failure alarms (e.g., FAN-FAIL, PSU-FAIL, MODULE-OFFLINE) — only LOS/OPR-ABNORMAL/AIS/R-LOF.
+- Temperature and laser bias warnings (e.g., Node-7 TEMP-HIGH, Node-2 LASER-BIAS-HIGH) appear *after* the initial wave of LOS and are likely secondary effects (e.g., thermal drift due to loss of traffic load or control-plane instability), not root causes.
+
+This pattern — simultaneous LOS across multiple distant nodes, with downstream AIS propagation along multiple independent lightpaths — is the hallmark of a **fiber cut** affecting a common physical fiber plant that carries multiple diverse routes (e.g., a shared conduit or cable corridor carrying fibers used by multiple inter-node links).
+
+In optical mesh networks, such widespread correlated LOS often points to a cut in a critical backbone fiber segment that serves as a common physical layer for several logical paths. The fact that Node-11, Node-12, Node-8, and Node-5 all lose signal simultaneously suggests they are all downstream (or bidirectional endpoints) of a shared fiber segment — most plausibly between two key interconnection points.
+
+Given standard US optical backbone topology, a cut in the fiber link **between Node-11 (NY-Ithaca) and Node-12 (NJ-Princeton)** would directly impact both ends (explaining their simultaneous LOS), and — if this link is part of a larger ring or mesh feeding into Pittsburgh (Node-8) and Houston (Node-5) via cascaded amplification or ROADM switching — could cause cascading signal loss. However, Node-8 and Node-5 are not adjacent to 11/12; thus, a more central “hub” fiber segment is likelier.
+
+But note: Node-11 and Node-12 are the *first two* to alarm (t=0.026s and 0.036s), and both are in the Northeast corridor — a known high-density fiber route (e.g., along I-95). A cut there could sever multiple long-haul fibers routed together. Crucially, AIS is reported on LP-19 at Node-0 (Seattle), Node-2 (San Diego), Node-7 (Champaign) — suggesting LP-19 originates or transits through the Northeast. Same for LP-25 (Node-6, Node-7), LP-28 (Node-9), LP-33 (Node-0, Node-7). This implies a common upstream failure point affecting multiple lightpaths — i.e., a physical layer fault upstream of their ingress points.
+
+The minimal time delta (10 ms between Node-11 and Node-12 LOS) and identical symptom profile strongly indicate they are directly connected via the severed fiber. Node-8 and Node-5 LOS follow within 20–40 ms — consistent with propagation delay through optical amplifiers or control-plane detection latency in downstream segments, not direct adjacency.
+
+Hence, the root cause is a **fiber cut between Node-11 and Node-12**, which is the immediate physical link whose severance explains the simultaneous, primary LOS events at both ends — and triggers cascading AIS/R-LOF across the network as dependent lightpaths fail.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-11", "Node-12"],
+  "confidence": 0.97,
+  "reasoning": "Simultaneous LOS at Node-11 and Node-12 (within 10ms), followed by rapid propagation of AIS and R-LOF across geographically dispersed nodes, indicates a physical fiber break between these two adjacent Northeast corridor nodes — the most direct explanation for correlated primary signal loss without any node-internal hardware alarms."
+}
+```

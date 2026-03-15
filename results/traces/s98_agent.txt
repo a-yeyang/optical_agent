@@ -1,0 +1,22 @@
+The link status confirms that Node-6 has POWER-FAIL (so it's not reporting LOS, but is completely down), while both Node-4 and Node-7 report LOS pointing specifically at Node-6. This is the classic signature of a node failure rather than a fiber cut.
+
+For a fiber cut, we would expect mutual LOS alarms (both nodes reporting LOS toward each other), but here Node-6 isn't reporting any alarms at all due to complete power failure.
+
+The AIS alarms at various other nodes (Node-0, Node-1, Node-5, Node-13) are consistent with downstream propagation of the alarm from the failed Node-6, as described in reference [2].
+
+Based on the evidence:
+- Node-6 has POWER-FAIL (critical equipment failure)
+- Both of Node-6's neighbors (Node-4 and Node-7) report LOS pointing specifically at Node-6
+- Node-6 has no LOS alarms (because it's completely powered down)
+- Node-11's LOS alarms are transient and it's not connected to Node-6, so they're secondary effects
+
+This matches reference [3] perfectly: "If a single node reports POWER-FAIL and all its physical neighbors report LOS alarms pointing toward that node, the root cause is a node equipment failure."
+
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": [6],
+  "confidence": 0.98,
+  "reasoning": "Node-6 (NE-Lincoln) reports POWER-FAIL, and both of its direct neighbors (Node-4 and Node-7) report LOS alarms pointing specifically at Node-6. This matches the diagnostic pattern for node equipment failure where a powered-down node causes LOS at all connected neighbors. No mutual LOS exists (ruling out fiber cut), and Node-6 shows no signal-related alarms due to complete power loss."
+}
+```

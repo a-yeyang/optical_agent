@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-10", "Node-13"],
+  "confidence": 0.95,
+  "reasoning": "Both Node-10 (MI-AnnArbor) and Node-13 (DC-CollegePark) report simultaneous critical LOS alarms. Per Rule [1], two adjacent nodes reporting mutual LOS strongly indicates a fiber cut on the link between them. Additional supporting evidence: both report OPR-ABNORMAL (optical power abnormal), consistent with total signal loss. AIS alarms at Nodes 5, 9, and 4 are downstream propagations (Rule [3]), and R-LOF at Nodes 9 and 4 are tertiary cascading alarms (Rule [2]), confirming the upstream fault origin. No upstream transmitter failure is indicated — no LOS at nodes logically upstream of both 10 and 13 (e.g., Node-0 or Node-11 show only non-critical warnings). Thus, fiber cut between Node-10 and Node-13 is the most probable root cause."
+}
+```

@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-8", "Node-11"],
+  "confidence": 0.92,
+  "reasoning": "LOS and OPR-ABNORMAL alarms occur simultaneously at Node-8 (PA-Pittsburgh) and Node-11 (NY-Ithaca), indicating bidirectional signal loss between them — a hallmark of a severed fiber link. Additional downstream AIS and R-LOF alarms at Nodes 7, 6, 10, and 3/9 suggest propagation of failure along paths dependent on the affected span. Node-11’s TEMP-HIGH and Node-9’s LASER-BIAS-HIGH are secondary effects (e.g., laser ramp-up attempts or thermal drift due to loss of feedback), not primary causes. No single-node catastrophic failure (e.g., power loss, control plane crash) is indicated — all critical LOS events are paired across two geographically plausible endpoints (Pittsburgh ↔ Ithaca is a known east-coast backbone segment), supporting fiber cut."
+}
+```

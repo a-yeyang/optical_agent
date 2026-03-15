@@ -1,0 +1,16 @@
+Both nodes are actively reporting alarms (LOS + OPR-ABNORMAL), confirming they are powered and operational — ruling out node failure. The alarms are localized to the inter-node link.
+
+Other alarms (AIS, R-LOF) downstream (e.g., at Node-7, Node-0, Node-1, Node-10) are consistent with cascading effects from the upstream fiber cut — per Reference Knowledge [2] and [3], AIS and R-LOF are secondary indicators, not root causes.
+
+Therefore, the root cause is a **fiber cut** between Node-11 and Node-8.
+
+Confidence is high (0.95) — mutual LOS on a confirmed direct fiber link, with no evidence of node-level failure (e.g., POWER-FAIL or silence), and supporting optical power abnormalities on the same link.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [11, 8],
+  "confidence": 0.95,
+  "reasoning": "Node-11 and Node-8 are direct physical neighbors and both report mutual LOS alarms toward each other on their shared link. Both nodes are operational (no POWER-FAIL; reporting additional alarms), confirming the fault is isolated to the fiber segment between them. Downstream AIS and R-LOF alarms are consistent with cascading effects from this cut."
+}
+```

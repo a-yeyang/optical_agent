@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-6", "Node-7"],
+  "confidence": 0.92,
+  "reasoning": "Multiple geographically dispersed nodes (IL-Champaign, NE-Lincoln, NY-Ithaca, TX-Houston) simultaneously report LOS and OPR-ABNORMAL at identical timestamps, indicating a common upstream failure. Node-0 and Node-2 report AIS and R-LOF on lightpath LP-3 — consistent with downstream propagation of an upstream break. Node-6 and Node-7 are adjacent in the Midwest corridor and both show LOS *and* OPR-ABNORMAL without local hardware warnings (e.g., TEMP-HIGH or LASER-BIAS-HIGH), making localized node failure unlikely. The synchronized, bidirectional signal loss across multiple non-adjacent nodes points to a fiber cut between Node-6 and Node-7, severing the primary optical path and causing cascading AIS/LOS downstream."
+}
+```

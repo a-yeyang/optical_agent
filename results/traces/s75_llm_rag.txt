@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-4", "Node-6"],
+  "confidence": 0.95,
+  "reasoning": "Nodes Node-4 (CO-Boulder) and Node-6 (NE-Lincoln) both report simultaneous LOS alarms — a hallmark diagnostic signature of a fiber cut between them per Rule [1]. Their LOS timestamps are within 37 microseconds, indicating near-simultaneous detection. All other alarms (AIS, R-LOF, OPR-ABNORMAL) are downstream or cascading effects: AIS appears at Node-5, Node-10, Node-13 (downstream of Node-4/Node-6), and R-LOF appears later at Node-13 and Node-10 — consistent with Rule [2] and [3]. No upstream transmitter failure is indicated because both ends report LOS (not just one end), and no isolated node shows sole LOS without a counterpart. Node-11’s transient LOS is likely spurious or unrelated (isolated, non-matching pair)."
+}
+```

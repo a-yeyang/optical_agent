@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-0", "Node-7"],
+  "confidence": 0.92,
+  "reasoning": "Nodes Node-0 (WA-Seattle) and Node-7 (IL-Champaign) both report simultaneous LOS alarms — a hallmark of mutual signal loss indicating a fiber cut between them per Rule [1]. Node-8 (PA-Pittsburgh) also reports LOS and OPR-ABNORMAL, but it lies downstream of Node-7; its alarm is consistent with cascading failure from the upstream break. Node-12 and Node-13 show AIS and R-LOF — downstream symptoms per Rules [2] and [3], not root causes. No node shows isolated transmitter failure indicators (e.g., no 'LASER-OFF' or 'TX-FAULT'), and Node-1's LASER-BIAS-HIGH is unrelated and non-critical. The co-occurrence of LOS + OPR-ABNORMAL at Node-0, Node-7, and Node-8 further confirms abrupt, severe signal loss — typical of fiber cut, not gradual degradation."
+}
+```

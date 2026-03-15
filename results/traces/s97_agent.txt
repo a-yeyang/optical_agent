@@ -1,0 +1,20 @@
+Perfect — the critical alarms confirm:
+
+- Only **Node-11** has POWER-FAIL.
+- Nodes **8, 10, 12** each report LOS *specifically “on port toward Node-11”* — definitive evidence they lost signal from Node-11.
+- Node-9’s LOS is labeled *transient*, and critically, **no port direction is specified**, unlike the others. This further supports it being a secondary/indirect effect (e.g., via Node-8 instability or control-plane ripple), not a primary fiber cut.
+
+No mutual LOS pairs exist (e.g., Node-8 & Node-11 both reporting LOS at each other) — because Node-11 is powered off and only reports POWER-FAIL, as expected.
+
+Thus, root cause is **node failure** at Node-11.
+
+Confidence is high: all direct neighbors show directed LOS toward Node-11, timestamp-aligned, and no contradictory evidence (e.g., no fiber-cut signature like bidirectional LOS on any link).
+
+```json
+{
+  "root_cause_type": "node_failure",
+  "fault_location": [11],
+  "confidence": 0.98,
+  "reasoning": "Node-11 reports POWER-FAIL; its three physical neighbors (Nodes 8, 10, 12) all report Critical LOS alarms explicitly 'on port toward Node-11', with identical timestamps. Node-9's transient LOS is not directionally attributed to Node-11 and is likely secondary. No evidence of fiber cut (e.g., mutual LOS on any link)."
+}
+```

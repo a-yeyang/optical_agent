@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-0", "Node-1"],
+  "confidence": 0.95,
+  "reasoning": "Simultaneous LOS (Loss of Signal) alarms at Node-0 (WA-Seattle) and Node-1 (CA-PaloAlto) at identical microsecond timestamps (11:12:00.027–0.040) indicate a common physical break between them. All downstream AIS and R-LOF alarms (e.g., on LP-22, LP-26, LP-6 across Nodes 7, 8, 11) are consistent with upstream signal loss propagating through the optical path. Transient LOS at Nodes 2 and 3 suggest ripple effects or secondary reflections, but their later timestamps and transient nature rule out them being the origin. No node shows self-reported hardware failure (e.g., laser OFF, module offline), and warnings (TEMP-HIGH, LASER-BIAS-HIGH, BER-TH-CROSS) are downstream consequences—not root causes."
+}
+```

@@ -1,0 +1,58 @@
+We are given alarm logs and reference knowledge about optical network alarms.
+
+Step 1: Identify critical LOS alarms and their locations.
+
+LOS alarms:
+- Node-13 (DC-CollegePark) — Critical LOS  
+- Node-12 (NJ-Princeton) — Critical LOS  
+- Node-4 (CO-Boulder) — Critical LOS  
+- Node-9 (GA-Atlanta) — Critical LOS  
+
+Also note:
+- Node-13 and Node-12 both report LOS at nearly the same time (~0.037s and ~0.040s), and they are adjacent geographically (DC ↔ NJ is a typical short-haul link). This matches Reference [1]’s diagnosis rule: *If TWO adjacent nodes both report LOS alarms pointing at each other, it strongly indicates a fiber cut on the link between them.*
+
+Check adjacency: DC-CollegePark and NJ-Princeton are neighboring nodes in the US east coast backbone — highly likely directly connected. Their simultaneous LOS strongly suggests mutual signal loss → fiber cut between them.
+
+Now check other LOS nodes:
+- Node-4 (CO-Boulder) and Node-9 (GA-Atlanta) — not adjacent (CO to GA is cross-country; unlikely direct fiber). They do **not** report mutual LOS — no LOS reported on the *other end* of their presumed link (e.g., no LOS on Node-X pointing back to Node-4 or Node-9). So they are *receiving* LOS, but not reciprocated → likely downstream effects or separate issues.
+
+But wait — look at AIS (Alarm Indication Signal) alarms:
+- Node-2 (CA-SanDiego), Node-5 (TX-Houston), Node-0 (WA-Seattle) all report AIS on lightpath LP-7.
+- Node-0 also reports R-LOF on LP-7.
+
+AIS is sent *downstream* when upstream failure is detected — i.e., the node *immediately upstream* on LP-7 has failed or lost signal. Multiple nodes reporting AIS on the *same lightpath* implies a common upstream fault point on LP-7.
+
+However, none of the LOS alarms explicitly name LP-7 — only Node-2/5/0 do. So LP-7’s failure origin is upstream of all of them — possibly at a hub node feeding that lightpath.
+
+But crucially: the *only pair* of nodes with **mutual, simultaneous LOS** is Node-13 and Node-12.
+
+Also supporting evidence:
+- Both Node-13 and Node-12 report OPR-ABNORMAL on same timestamp window → confirms severe, abrupt signal loss (per [2]: co-occurrence with LOS = severe interruption, not gradual).
+- Node-12 also has TEMP-HIGH and LASER-BIAS-HIGH appears only on Node-13 — but those are warnings, not critical, and don’t explain *mutual* LOS. LASER-BIAS-HIGH on Node-13 could indicate transmitter stress, but if Node-13’s laser were failing, Node-12 would see LOS — but Node-13 would *not* see LOS from Node-12 unless *its own receiver* failed too — unlikely both transmitter *and* receiver fail simultaneously. Mutual LOS points to shared medium failure: the fiber between them.
+
+Other nodes (Node-4, Node-9) have LOS + OPR-ABNORMAL too — but no reciprocal LOS reported. That suggests they are *downstream* of a break — e.g., if Node-12/13 cut disrupts a core spine, traffic to/from west/south may be rerouted or dropped, but their LOS may stem from upstream node failure (e.g., if Node-12 is a hub and went dark, then its downstream peers like Node-4 or Node-9 lose signal *from it* — but again, we’d expect Node-12 to show POWER-FAIL or similar, and neighbors to point LOS *to Node-12*. Do they?
+
+Let’s test Reference [3]: POWER-FAIL rule.
+
+Is there any POWER-FAIL alarm? → **No POWER-FAIL alarm appears in logs.** So node-wide power failure is ruled out.
+
+Therefore, the only explanation satisfying the strongest diagnostic rule ([1]) — mutual adjacent LOS — is a fiber cut between Node-13 and Node-12.
+
+All other alarms (AIS on LP-7, R-LOF, BER-TH-CROSS, etc.) are secondary effects — e.g., LP-7 may traverse the severed link, causing cascading AIS; BER and R-LOF follow signal loss.
+
+Confidence: High — mutual LOS + co-occurring OPR-ABNORMAL is definitive per reference docs. No conflicting POWER-FAIL. No evidence of contamination/dirty connector (which would usually cause OPR-ABNORMAL alone or asymmetrically).
+
+Thus:
+- root_cause_type: fiber_cut  
+- fault_location: [“Node-13”, “Node-12”]  
+- confidence: 0.95 (very high — meets gold-standard diagnostic rule)  
+- reasoning: Node-13 and Node-12 simultaneously report mutual LOS alarms, along with co-occurring OPR-ABNORMAL — per Reference [1] and [2], this is diagnostic of a fiber cut on the link between them; no POWER-FAIL alarm rules out node failure; other alarms are consistent secondary effects.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-13", "Node-12"],
+  "confidence": 0.95,
+  "reasoning": "Node-13 and Node-12 simultaneously report mutual LOS alarms and co-occurring OPR-ABNORMAL, which per Reference [1] and [2] is diagnostic of a fiber cut on the link between them; absence of POWER-FAIL rules out node failure; other alarms are consistent secondary effects."
+}
+```

@@ -1,0 +1,8 @@
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [1, 3],
+  "confidence": 0.95,
+  "reasoning": "Node-1 (CA-PaloAlto) and Node-3 (UT-SaltLakeCity) both report mutual LOS alarms pointing directly at each other, and the link status check confirms MUTUAL LOS DETECTED. This is the definitive signature of a fiber cut between them per reference knowledge [1]. The other LOS alarms (Node-6, Node-13, Node-9) are downstream effects or unrelated isolated issues — none show mutual LOS with their neighbors, and their AIS/R-LOF alarms are consistent with cascading propagation from the primary fiber cut. The OPR-ABNORMAL alarms on Node-1 and Node-3 further support physical layer disruption on that link."
+}
+```

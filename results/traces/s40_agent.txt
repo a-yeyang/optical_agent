@@ -1,0 +1,14 @@
+The alarm details don't specify which specific neighbor the LOS is pointing toward for Node-1 and Node-11. However, given that we have a confirmed mutual LOS between Node-6 and Node-7, and the other LOS alarms are isolated (no indication of mutual LOS pairs), the most likely root cause is the fiber cut between Node-6 and Node-7.
+
+The reference knowledge [1] states that mutual LOS between adjacent nodes strongly indicates a fiber cut on the link between them. The check_link_status confirmed mutual LOS between Node-6 and Node-7, which is the strongest evidence for a fiber cut.
+
+The other LOS alarms at Node-1 and Node-11 could be secondary effects or unrelated issues, but the mutual LOS pattern is the most definitive diagnostic indicator.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": [6, 7],
+  "confidence": 0.95,
+  "reasoning": "Node-6 and Node-7 both report mutual LOS alarms pointing at each other, which according to diagnostic rule [1] strongly indicates a fiber cut on the link between them. The check_link_status confirmed mutual LOS detection, making this the most probable root cause."
+}
+```

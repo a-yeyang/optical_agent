@@ -1,0 +1,18 @@
+Looking at the evidence, I can see that Node-11 and Node-12 both have LOS alarms pointing at each other on their mutual link. This is the classic signature of a fiber cut between them (per reference [2] diagnosis rule).
+
+Additionally, both nodes have OPR-ABNORMAL alarms on the same link, which confirms severe signal interruption rather than gradual degradation.
+
+For the other critical LOS alarms at Node-7 and Node-9, I need to consider their topology. Both Node-7 and Node-9 have Node-8 (PA-Pittsburgh) as a neighbor, but Node-8 itself doesn't appear in the alarm logs. This suggests Node-8 might be the common point of failure, but there's no POWER-FAIL alarm at Node-8 in the logs.
+
+However, the most definitive evidence is the mutual LOS between Node-11 and Node-12. Since they both report LOS pointing at each other, this strongly indicates a fiber cut on the link between them, not a node failure (which would show POWER-FAIL at one node and LOS at all its neighbors).
+
+The absence of POWER-FAIL alarms at any node (all critical alarms are LOS/OPR-ABNORMAL) further supports that this is a fiber cut rather than node equipment failure.
+
+```json
+{
+  "root_cause_type": "fiber_cut",
+  "fault_location": ["Node-11", "Node-12"],
+  "confidence": 0.95,
+  "reasoning": "Node-11 and Node-12 both report mutual LOS alarms on their connecting link, which is the definitive indicator of a fiber cut according to the diagnosis rules. Both also have corresponding OPR-ABNORMAL alarms on the same link, confirming complete signal interruption rather than gradual degradation. No POWER-FAIL alarms are present, ruling out node equipment failure."
+}
+```
